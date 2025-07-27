@@ -127,9 +127,9 @@ position = Vector2(-12.5, -12.5)
 tile_set = SubResource("TileSet_jiaie")
 
 [node name="MGrassLayer" type="TileMapLayer" parent="."]
-position = Vector2(-12.5, -12.5)
+position = Vector2(-12.5, -25)
 tile_set = SubResource("TileSet_3h7tx")
 
 [node name="HGrassLayer" type="TileMapLayer" parent="."]
-position = Vector2(-12.5, -12.5)
+position = Vector2(-12.5, -37.5)
 tile_set = SubResource("TileSet_j3yku")

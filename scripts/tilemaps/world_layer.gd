@@ -23,7 +23,11 @@ func _ready():
 	for i: int in len(visual_layers):
 		world_tiles_data.append([Vector2i(i,0), visual_layers[i]])
 	
-	
+	for world_tile in world_tiles_data:
+		var world_cells := self.get_used_cells_by_id(0, world_tile[0], 0)
+		if world_cells != []:
+			for cell_coord in world_cells:
+				place_visual_tile(cell_coord, world_tile[0], world_tile[1])
 	
 	"var l_grass_cells := self.get_used_cells_by_id(0, Vector2i(0,0), 0)
 	var m_grass_cells := self.get_used_cells_by_id(0, Vector2i(1,0), 0)
@@ -36,10 +40,10 @@ func _ready():
 			place_visual_tile(cell_coord, visual_layers[1], Vector2i(1,0))
 	if h_grass_cells != []:
 		for cell_coord in h_grass_cells:
-			place_visual_tile(cell_coord, visual_layers[2], Vector2i(2,0))
-	self.clear()"
+			place_visual_tile(cell_coord, visual_layers[2], Vector2i(2,0))"
+	self.clear()
 
-func place_visual_tile(cell_coord: Vector2i, visual_layer: TileMapLayer, world_tile_atlas_coord: Vector2i):
+func place_visual_tile(cell_coord: Vector2i, world_tile_atlas_coord: Vector2i, visual_layer: TileMapLayer):
 	for x: int in range(2):
 		for y: int in range(2):
 			var quarters: Array = get_tile_quarters(cell_coord + Vector2i(x,y), world_tile_atlas_coord)
