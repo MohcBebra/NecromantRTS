@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dhs3hggjtn8wl"]
+
+[ext_resource type="Script" uid="uid://b7aes6ejywbrq" path="res://components/speed_component.gd" id="1_jrpyh"]
+
+[node name="SpeedComponent" type="Node2D"]
+script = ExtResource("1_jrpyh")

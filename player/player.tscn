@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://c4xny51du3c5h"]
+
+[ext_resource type="Script" uid="uid://dtp5utmoq8ly8" path="res://player/player.gd" id="1_3vyb7"]
+
+[node name="Player" type="Camera2D"]
+process_callback = 0
+position_smoothing_speed = 1.0
+script = ExtResource("1_3vyb7")

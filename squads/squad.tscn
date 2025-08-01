@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://degkp2y61hy8l"]
+
+[ext_resource type="Script" uid="uid://4n3h8cy4nodm" path="res://squads/squad.gd" id="1_s632e"]
+[ext_resource type="PackedScene" uid="uid://bl5dt4mif7wcp" path="res://scenes/units/b_golem.tscn" id="2_fkluq"]
+
+[node name="Squad" type="Node2D"]
+z_index = 1
+z_as_relative = false
+script = ExtResource("1_s632e")
+
+[node name="BGolem" parent="." instance=ExtResource("2_fkluq")]

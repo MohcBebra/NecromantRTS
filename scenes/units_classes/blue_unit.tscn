@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://dvw37eylahr66"]
+
+[ext_resource type="PackedScene" uid="uid://bcn72qka7i8ua" path="res://scenes/units_classes/Unit.tscn" id="1_1pcmd"]
+[ext_resource type="Script" uid="uid://b54ceqj20lajk" path="res://scripts/units_classes/blue_unit.gd" id="2_lpg7o"]
+
+[node name="BlueUnit" instance=ExtResource("1_1pcmd")]
+collision_layer = 4
+collision_mask = 15
+script = ExtResource("2_lpg7o")

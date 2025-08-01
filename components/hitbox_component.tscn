@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://c2o0a62458fl4"]
 
-[ext_resource type="Script" uid="uid://c315ns2sqwdvd" path="res://scripts/components/hitbox_component.gd" id="1_okvui"]
+[ext_resource type="Script" uid="uid://c315ns2sqwdvd" path="res://components/hitbox_component.gd" id="1_okvui"]
 
 [node name="HitboxComponent" type="Area2D"]
 monitoring = false

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwciydi3k5eeb"
-path="res://.godot/imported/skelet.png-631f8e6c0da36e024539dcd24b628f28.ctex"
+uid="uid://gt430xfl05il"
+path="res://.godot/imported/golem.png-86669d37d3b2da81466f728d897ad01e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/entitys/skelet.png"
-dest_files=["res://.godot/imported/skelet.png-631f8e6c0da36e024539dcd24b628f28.ctex"]
+source_file="res://sprites/units/golem.png"
+dest_files=["res://.godot/imported/golem.png-86669d37d3b2da81466f728d897ad01e.ctex"]
 
 [params]
 
