@@ -1,0 +1,166 @@
+[gd_scene load_steps=20 format=3 uid="uid://dxkpb5e8exjie"]
+
+[ext_resource type="PackedScene" uid="uid://bcn72qka7i8ua" path="res://scenes/Unit.tscn" id="1_dt1xs"]
+[ext_resource type="Texture2D" uid="uid://gt430xfl05il" path="res://sprites/units/golem.png" id="2_4yald"]
+[ext_resource type="Script" uid="uid://dfsmbq75ch321" path="res://scripts/units/golem.gd" id="2_ck2e0"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8seu2"]
+radius = 2.0
+height = 16.0
+
+[sub_resource type="Animation" id="Animation_8seu2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(1, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_4yald"]
+resource_name = "idle"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_fyu0h"]
+resource_name = "l_walk"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(0, 3), Vector2i(1, 3), Vector2i(2, 3), Vector2i(3, 3)]
+}
+
+[sub_resource type="Animation" id="Animation_ck2e0"]
+resource_name = "r_walk"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(0, 2), Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ftlvg"]
+_data = {
+&"RESET": SubResource("Animation_8seu2"),
+&"idle": SubResource("Animation_4yald"),
+&"l_walk": SubResource("Animation_fyu0h"),
+&"r_walk": SubResource("Animation_ck2e0")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4yald"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ck2e0"]
+animation = &"l_walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8seu2"]
+animation = &"r_walk"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_fyu0h"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_ck2e0")
+blend_point_0/pos = -0.1
+blend_point_1/node = SubResource("AnimationNodeAnimation_8seu2")
+blend_point_1/pos = 0.1
+blend_mode = 1
+sync = true
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ftlvg"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0xtvw"]
+advance_mode = 2
+advance_condition = &"is_walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yx0h7"]
+advance_mode = 2
+advance_condition = &"is_idle"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_siwob"]
+states/idle/node = SubResource("AnimationNodeAnimation_4yald")
+states/idle/position = Vector2(380, 100)
+states/walk/node = SubResource("AnimationNodeBlendSpace1D_fyu0h")
+states/walk/position = Vector2(570, 100)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_ftlvg"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_0xtvw"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_yx0h7")]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ck2e0"]
+radius = 78.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ck2e0"]
+radius = 8.0
+height = 16.0
+
+[node name="Golem" instance=ExtResource("1_dt1xs")]
+collision_mask = 15
+script = ExtResource("2_ck2e0")
+
+[node name="Sprite2D" parent="." index="0"]
+position = Vector2(0, -7)
+texture = ExtResource("2_4yald")
+hframes = 6
+vframes = 5
+frame = 13
+
+[node name="CollisionShape2D" parent="." index="1"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_8seu2")
+
+[node name="AnimationPlayer" parent="." index="2"]
+libraries = {
+&"": SubResource("AnimationLibrary_ftlvg")
+}
+
+[node name="AnimationTree" parent="." index="3"]
+tree_root = SubResource("AnimationNodeStateMachine_siwob")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/is_idle = false
+parameters/conditions/is_walk = false
+parameters/walk/blend_position = 0
+
+[node name="EnemyDetector" parent="." index="4"]
+position = Vector2(0, -6)
+disable_mode = 2
+
+[node name="CollisionShape2D" parent="EnemyDetector" index="0"]
+shape = SubResource("CircleShape2D_ck2e0")
+
+[node name="CollisionShape2D" parent="HitboxComponent" index="0"]
+position = Vector2(0, -6)
+shape = SubResource("CapsuleShape2D_ck2e0")
+debug_color = Color(1, 1, 0, 0.419608)
+
+[node name="SpeedComponent" parent="." index="7"]
+speed = 40.0

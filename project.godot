@@ -21,7 +21,6 @@ window/size/viewport_width=960
 window/size/viewport_height=540
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep_height"
-window/stretch/scale=2.0
 window/stretch/scale_mode="integer"
 
 [input]
@@ -66,10 +65,10 @@ middle_click={
 
 2d_physics/layer_1="terrain"
 2d_physics/layer_2="walls"
-2d_physics/layer_3="blue_units"
-2d_physics/layer_4="red_units"
-2d_physics/layer_5="blue_hitboxes"
-2d_physics/layer_6="red_hitboxes"
+2d_physics/layer_3="red_units"
+2d_physics/layer_4="blue_units"
+2d_physics/layer_5="red_hitboxes"
+2d_physics/layer_6="blue_hitboxes"
 
 [rendering]
 

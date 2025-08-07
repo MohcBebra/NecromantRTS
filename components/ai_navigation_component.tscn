@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://bdsyb3cwjc2cj"]
+
+[ext_resource type="Script" uid="uid://o3jawklovs1a" path="res://components/ai_navigation_component.gd" id="1_c8kbt"]
+
+[node name="AiNavigationComponent" type="NavigationAgent2D"]
+path_desired_distance = 10.0
+target_desired_distance = 20.0
+simplify_path = true
+avoidance_enabled = true
+debug_enabled = true
+script = ExtResource("1_c8kbt")

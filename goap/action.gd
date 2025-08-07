@@ -1,17 +1,26 @@
 extends Node
 class_name GoapAction
 
-var ai_component: AiComponent
+var ai_navigation_component: AiNavigationComponent
 var agent: Unit
 var squad: Squad
 
-func enter(ai: AiComponent, a: Unit, s: Squad):
-	ai_component = ai
+func _enter(ai: AiNavigationComponent, a: Unit, s: Squad):
+	#print("enter")
+	ai_navigation_component = ai
 	agent = a
 	squad = s
+	self.one_perform()
+
+func one_perform():
+	pass
 
 func perform():
 	pass
 
-func complete():
-	ai_component.action_complete()
+func _failed():
+	#print("failed")
+	ai_navigation_component.action_failed()
+func _complete():
+	#print("complete")
+	ai_navigation_component.action_complete()

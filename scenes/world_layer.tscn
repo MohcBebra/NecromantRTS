@@ -1,7 +1,7 @@
 [gd_scene load_steps=14 format=3 uid="uid://buo5etgbsq878"]
 
 [ext_resource type="Texture2D" uid="uid://crdbt3x346uyn" path="res://sprites/tilemaps/grass_worldlayer.png" id="1_s5lql"]
-[ext_resource type="Script" uid="uid://cdgdel1agc33n" path="res://scripts/tilemaps/world_layer.gd" id="2_jiaie"]
+[ext_resource type="Script" uid="uid://cdgdel1agc33n" path="res://scripts/world_layer.gd" id="2_jiaie"]
 [ext_resource type="Texture2D" uid="uid://beoe714d7o3vg" path="res://sprites/tilemaps/h_grass.png" id="3_3h7tx"]
 [ext_resource type="Texture2D" uid="uid://baw8mlv7onvky" path="res://sprites/tilemaps/l_grass.png" id="3_dlfmh"]
 [ext_resource type="Texture2D" uid="uid://cebtpd6vel4lt" path="res://sprites/tilemaps/m_grass.png" id="4_jiaie"]

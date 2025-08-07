@@ -13,6 +13,5 @@ func _physics_process(_delta: float):
 		if Input.is_action_just_pressed("middle_click"):
 			start_mouse_position = get_global_mouse_position()
 		var difference = get_global_mouse_position() - start_mouse_position
-		print(difference)
 		self.global_position = self.global_position - difference
 	
