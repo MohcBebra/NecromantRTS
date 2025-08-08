@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=4 uid="uid://cvnhdqa82ssi6"]
+[gd_scene load_steps=7 format=4 uid="uid://cvnhdqa82ssi6"]
 
 [ext_resource type="Script" uid="uid://dc36j6v7cco3g" path="res://scripts/test.gd" id="1_74lek"]
 [ext_resource type="PackedScene" uid="uid://buo5etgbsq878" path="res://scenes/world_layer.tscn" id="1_errlg"]
 [ext_resource type="PackedScene" uid="uid://c4xny51du3c5h" path="res://player/player.tscn" id="2_bl13t"]
 [ext_resource type="PackedScene" uid="uid://bevb1a2a1l4wo" path="res://squads/red_squad.tscn" id="4_j5jx5"]
+[ext_resource type="PackedScene" uid="uid://bd2aiohgw4edh" path="res://scenes/fps.tscn" id="5_j5jx5"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_iyx0m"]
 vertices = PackedVector2Array(-220.953, -96, 225.906, -96, 224.094, 96.9531, -220.039, 95.0391)
@@ -23,6 +24,11 @@ tile_map_data = PackedByteArray("AAD7//3/AAABAAAAAAD7//7/AAABAAAAAAD7////AAABAAA
 
 [node name="Player" parent="." instance=ExtResource("2_bl13t")]
 zoom = Vector2(2, 2)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Player"]
+
+[node name="FPS" parent="Player/CanvasLayer" instance=ExtResource("5_j5jx5")]
+offset_right = 59.0
 
 [node name="RedSquads" type="Node2D" parent="."]
 

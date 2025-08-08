@@ -1,5 +1,5 @@
 extends GoapSquadAction
-class_name WanderAround
+class_name SquadWanderAround
 
 func _enter(s: Squad, sai: SquadAi):
 	squad = s
@@ -20,7 +20,7 @@ func one_perform():
 	var rand_sign: Array = [-1,1]
 	var random_point: Vector2 = squad.get_squad_position() + Vector2(x * rand_sign.pick_random(), y * rand_sign.pick_random())
 	if Geometry2D.is_point_in_polygon(random_point, navigation_polygon):
-		squad.call_deferred("move", random_point)
+		squad.call_deferred("change_squad_position", random_point)
 		squad.get_node("TimerForNewWanderAround").start()
 		self._pre_complete()
 	else:

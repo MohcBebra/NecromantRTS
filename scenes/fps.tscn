@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bd2aiohgw4edh"]
+
+[ext_resource type="Script" uid="uid://47kxvfntfcde" path="res://scripts/fps.gd" id="1_jtrh3"]
+
+[node name="FPS" type="Label"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "fsdffdsf"
+script = ExtResource("1_jtrh3")

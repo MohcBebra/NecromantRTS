@@ -25,7 +25,7 @@ func _ready():
 	
 	for world_tile in world_tiles_data:
 		var world_cells := self.get_used_cells_by_id(0, world_tile[0], 0)
-		if world_cells != []:
+		if not world_cells.is_empty():
 			for cell_coord in world_cells:
 				place_visual_tile(cell_coord, world_tile[0], world_tile[1])
 	

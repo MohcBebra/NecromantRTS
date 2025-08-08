@@ -8,6 +8,9 @@ func _enter(s: Squad, sai: SquadAi):
 	squad = s
 	squad_ai = sai
 
+func get_conditions() -> Array:
+	return []
+
 func get_priority() -> int:
 	return 1
 
@@ -17,5 +20,5 @@ func get_action_list() -> Array:
 func check_goal_is_complete():
 	pass
 
-func _goal_achieved():
-	squad_ai.goal_achieved()
+func _goal_achieved(cond: String = "", value: bool = false):
+	squad_ai.goal_achieved(cond, value)

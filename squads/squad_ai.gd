@@ -4,28 +4,21 @@ class_name SquadAi
 @onready var squad: Squad = self.get_parent()
 @onready var units: Array
 
-@onready var conditions: Dictionary[String, bool] = {
-	"enemy_is_near": false,
-	"has_old_enemy_position": false
-}
-
-@onready var goals: Array = [FindEnemy.new()]
+@onready var goals: Array = [SquadFindEnemy.new(), SquadFocusEnemy.new()]
 
 var current_action: GoapSquadAction = null
 var current_goal: GoapSquadGoal = null
 var goal_action_list: Array
 var action_turn: int = 0
 
-var spotted_enemies: Dictionary[CharacterBody2D, bool]
+var conditions: Dictionary[String, bool] = {
+	"enemy_is_near": false,
+	"has_old_enemy_position": false
+}
 
 func _ready():
 	await  get_tree().physics_frame
 	units = squad.get_units()
-	
-	for u: CharacterBody2D in units:
-		var ed: Area2D = u.get_node("EnemyDetector")
-		ed.body_entered.connect(Callable(unit_detect_enemy))
-		ed.body_exited.connect(Callable(unit_undetect_enemy))
 	
 	self.choose_goal()
 
@@ -45,9 +38,20 @@ func choose_goal():
 func choose_best_goal() -> GoapSquadGoal:
 	var priority_list: Array
 	for g: GoapSquadGoal in goals:
-		priority_list.append(g.get_priority())
+		var goal_conditions: Array = g.get_conditions()
+		if self.check_goal_conditions(goal_conditions):
+			priority_list.append(g.get_priority())
 	var highest_priority_goal: GoapSquadGoal = goals[priority_list.find(priority_list.max())]
 	return highest_priority_goal
+
+func check_goal_conditions(goal_conditions: Array) -> bool:
+	if goal_conditions.is_empty():
+		return true
+	var check: bool = true
+	for c: Array in goal_conditions:
+		if conditions.get(c[0]) != c[1]:
+			check = false
+	return check
 
 func switch_action(new_action: GoapSquadAction):
 	if current_action != null:
@@ -60,7 +64,7 @@ func next_action_in_goal():
 		if action_turn <= len(goal_action_list):
 			self.switch_action(goal_action_list[action_turn].new())
 
-##################### ЗАВЕРШЕНИЯ ДЕЙСТВИЙ И ЦЕЛЕЙ ######################
+######################## ЗАВЕРШЕНИЯ ДЕЙСТВИЙ И ЦЕЛЕЙ ###########################
 func action_pre_complete():
 	current_action = null
 
@@ -76,23 +80,26 @@ func action_failed():
 
 func goal_achieved(cond: String = "", value: bool = false):
 	if not cond.is_empty():
+		conditions.erase(cond)
 		conditions[cond] = value
 	current_goal = null
 	action_turn = 0
 	self.choose_goal()
 
-#################################### СИГНАЛЫ ###################################
-func unit_detect_enemy(body: CharacterBody2D):
-	spotted_enemies[body] = true
-	print(spotted_enemies)
-func unit_undetect_enemy(body: CharacterBody2D):
-	spotted_enemies.erase(body)
-	spotted_enemies[body] = false
-	print(spotted_enemies)
+################################### СИГНАЛЫ ####################################
+func _squad_near_enemies_changed(near_enemies: Array, old_enemies_coords: Dictionary) -> void:
+	conditions.erase("enemy_is_near")
+	if not near_enemies.is_empty():
+		conditions["enemy_is_near"] = true
+	else:
+		conditions["enemy_is_near"] = false
+	conditions.erase("has_old_enemy_position")
+	if not old_enemies_coords.is_empty():
+		conditions["has_old_enemy_position"] = true
+	else:
+		conditions["has_old_enemy_position"] = false
+	print(near_enemies)
 
 #################################### RETURN ####################################
 func get_current_action() -> GoapSquadAction:
 	return current_action
-
-func get_spotted_enemies() -> Dictionary:
-	return spotted_enemies
