@@ -40,3 +40,6 @@ health_component = NodePath("../HealthComponent")
 [node name="SpeedComponent" parent="." instance=ExtResource("4_k46by")]
 
 [node name="AiNavigationComponent" parent="." instance=ExtResource("5_j6hc7")]
+
+[connection signal="body_entered" from="EnemyDetector" to="AiNavigationComponent" method="_enemy_detector_body_entered"]
+[connection signal="body_exited" from="EnemyDetector" to="AiNavigationComponent" method="_enemy_detector_body_exited"]

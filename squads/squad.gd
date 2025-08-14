@@ -3,7 +3,7 @@ class_name Squad
 
 signal squad_position_changed(squad_position: Vector2)
 signal squad_target_changed(squad_target: Node2D)
-signal near_enemies_changed(near_enemies: Array, old_enemies_coords: Dictionary)
+signal squad_enemies_info_changed(near_enemies: Array, old_enemies_coords: Dictionary)
 
 @onready var units: Array = self.get_node("Units").get_children()
 
@@ -35,29 +35,29 @@ func _ready(): #начальная настройка юнитов
 ################################### CHANGES ####################################
 func change_squad_position(coords: Vector2): #движение отряда
 	squad_position = coords
-	emit_signal("squad_position_changed")
+	emit_signal("squad_position_changed", squad_position)
 func change_squad_target(new_target: Node2D):
 	squad_target = new_target
-	emit_signal("squad_target_changed")
+	emit_signal("squad_target_changed", squad_target)
 
 ################################### СИГНАЛЫ ####################################
 func unit_detect_enemy(body: Unit):
 	near_enemies.append(body)
-	emit_signal("near_enemies_changed", near_enemies, old_enemies_coords)
+	emit_signal("squad_enemies_info_changed", near_enemies, old_enemies_coords)
 func unit_undetect_enemy(body: Unit):
 	near_enemies.erase(body)
 	old_enemies_coords[body.global_position] = 100
-	emit_signal("near_enemies_changed", near_enemies, old_enemies_coords)
+	emit_signal("squad_enemies_info_changed", near_enemies, old_enemies_coords)
 
 #################################### RETURN ####################################
+func get_units() -> Array:
+	return units
+
 func get_squad_position() -> Vector2:
 	return squad_position
 
 func get_squad_target() -> Node2D:
 	return squad_target
-
-func get_units() -> Array:
-	return units
 
 func get_near_enemies() -> Array:
 	return near_enemies

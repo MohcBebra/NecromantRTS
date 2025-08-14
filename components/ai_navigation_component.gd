@@ -7,14 +7,22 @@ class_name AiNavigationComponent
 var current_action: GoapAction
 var action_is_finished: bool = true
 
+var near_enemies: Array
+
 @export var squad_position: Vector2
 @export var squad_target: Node2D
+
+var conditions: Dictionary[String, bool] = {
+	"enemy_is_near": false,
+	"squad_has_other_enemies": false
+}
 
 func _ready():
 	agent = self.get_parent()
 	squad = agent.get_parent().get_parent()
 	squad.squad_position_changed.connect(Callable(squad_position_changed))
 	squad.squad_target_changed.connect(Callable(squad_target_changed))
+	squad.squad_enemies_info_changed.connect(Callable(squad_enemies_info_changed))
 
 func _physics_process(_delta: float):
 	if not action_is_finished:
@@ -39,3 +47,25 @@ func squad_position_changed(sp: Vector2):
 	squad_position = sp
 func squad_target_changed(st: Node2D):
 	squad_target = st
+func squad_enemies_info_changed(ne: Array, oec: Dictionary):
+	if ne.is_empty():
+		return
+	
+	var squad_near_enemies: Array = ne
+	for e in near_enemies:
+		if squad_near_enemies.has(e):
+			squad_near_enemies.erase(e)
+	conditions.erase("squad_has_other_enemies")
+	if squad_near_enemies.is_empty():
+		conditions["squad_has_other_enemies"] = false
+	else:
+		conditions["squad_has_other_enemies"] = true
+
+func _enemy_detector_body_entered(body: Unit):
+	near_enemies.append(body)
+	conditions["enemy_is_near"] = true
+func _enemy_detector_body_exited(body: Unit):
+	near_enemies.erase(body)
+	if near_enemies.is_empty():
+		conditions.erase("enemy_is_near")
+		conditions["enemy_is_near"] = false
