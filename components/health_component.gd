@@ -7,9 +7,8 @@ class_name HealthComponent
 func _ready():
 	health = max_health
 
-func decrease_health(attack: Attack):
-	health -= attack.damage
-	
+func decrease_health(damage: float):
+	health -= damage
 	if health <= 0:
 		get_parent().queue_free()
 

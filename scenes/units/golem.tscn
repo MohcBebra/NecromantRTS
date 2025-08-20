@@ -1,8 +1,9 @@
-[gd_scene load_steps=20 format=3 uid="uid://dxkpb5e8exjie"]
+[gd_scene load_steps=27 format=3 uid="uid://dxkpb5e8exjie"]
 
 [ext_resource type="PackedScene" uid="uid://bcn72qka7i8ua" path="res://scenes/Unit.tscn" id="1_dt1xs"]
 [ext_resource type="Texture2D" uid="uid://gt430xfl05il" path="res://sprites/units/golem.png" id="2_4yald"]
 [ext_resource type="Script" uid="uid://dfsmbq75ch321" path="res://scripts/units/golem.gd" id="2_ck2e0"]
+[ext_resource type="PackedScene" uid="uid://b2fsxrfgdyylq" path="res://components/attack_component.tscn" id="4_8seu2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8seu2"]
 radius = 2.0
@@ -21,6 +22,22 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [Vector2i(1, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_ftlvg"]
+resource_name = "attack"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(1, 4), Vector2i(2, 4), Vector2i(3, 4), Vector2i(4, 4), Vector2i(5, 4)]
 }
 
 [sub_resource type="Animation" id="Animation_4yald"]
@@ -76,10 +93,14 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ftlvg"]
 _data = {
 &"RESET": SubResource("Animation_8seu2"),
+&"attack": SubResource("Animation_ftlvg"),
 &"idle": SubResource("Animation_4yald"),
 &"l_walk": SubResource("Animation_fyu0h"),
 &"r_walk": SubResource("Animation_ck2e0")
 }
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fyu0h"]
+animation = &"attack"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4yald"]
 animation = &"idle"
@@ -109,12 +130,27 @@ advance_condition = &"is_walk"
 advance_mode = 2
 advance_condition = &"is_idle"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_siwob"]
+advance_mode = 2
+advance_condition = &"is_attack"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_k0kln"]
+advance_mode = 2
+advance_condition = &"is_attack"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j7mtn"]
+switch_mode = 2
+advance_mode = 2
+advance_condition = &"is_idle"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_siwob"]
+states/attack/node = SubResource("AnimationNodeAnimation_fyu0h")
+states/attack/position = Vector2(469, 179)
 states/idle/node = SubResource("AnimationNodeAnimation_4yald")
 states/idle/position = Vector2(380, 100)
 states/walk/node = SubResource("AnimationNodeBlendSpace1D_fyu0h")
 states/walk/position = Vector2(570, 100)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_ftlvg"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_0xtvw"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_yx0h7")]
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_ftlvg"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_0xtvw"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_yx0h7"), "walk", "attack", SubResource("AnimationNodeStateMachineTransition_siwob"), "idle", "attack", SubResource("AnimationNodeStateMachineTransition_k0kln"), "attack", "idle", SubResource("AnimationNodeStateMachineTransition_j7mtn")]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ck2e0"]
 radius = 78.0
@@ -122,6 +158,9 @@ radius = 78.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ck2e0"]
 radius = 8.0
 height = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fyu0h"]
+radius = 18.0
 
 [node name="Golem" instance=ExtResource("1_dt1xs")]
 collision_mask = 15
@@ -146,6 +185,7 @@ libraries = {
 [node name="AnimationTree" parent="." index="3"]
 tree_root = SubResource("AnimationNodeStateMachine_siwob")
 anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/is_attack = false
 parameters/conditions/is_idle = false
 parameters/conditions/is_walk = false
 parameters/walk/blend_position = 0
@@ -157,6 +197,9 @@ disable_mode = 2
 [node name="CollisionShape2D" parent="EnemyDetector" index="0"]
 shape = SubResource("CircleShape2D_ck2e0")
 
+[node name="HealthComponent" parent="." index="5"]
+max_health = 3.0
+
 [node name="CollisionShape2D" parent="HitboxComponent" index="0"]
 position = Vector2(0, -6)
 shape = SubResource("CapsuleShape2D_ck2e0")
@@ -164,3 +207,12 @@ debug_color = Color(1, 1, 0, 0.419608)
 
 [node name="SpeedComponent" parent="." index="7"]
 speed = 40.0
+
+[node name="AttackComponent" parent="." index="9" instance=ExtResource("4_8seu2")]
+knockback_force = 50.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackComponent" index="0"]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_fyu0h")
+disabled = true
+debug_color = Color(1, 0, 0, 0.419608)

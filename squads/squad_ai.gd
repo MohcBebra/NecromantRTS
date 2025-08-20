@@ -86,7 +86,7 @@ func goal_achieved(cond: String = "", value: bool = false):
 	self.choose_goal()
 
 ################################### СИГНАЛЫ ####################################
-func _squad_near_enemies_changed(near_enemies: Array, old_enemies_coords: Dictionary) -> void:
+func _on_squad_squad_enemies_info_changed(near_enemies: Array, old_enemies_coords: Dictionary):
 	conditions.erase("enemy_is_near")
 	if not near_enemies.is_empty():
 		conditions["enemy_is_near"] = true
@@ -97,7 +97,6 @@ func _squad_near_enemies_changed(near_enemies: Array, old_enemies_coords: Dictio
 		conditions["has_old_enemy_position"] = true
 	else:
 		conditions["has_old_enemy_position"] = false
-	print(near_enemies)
 
 #################################### RETURN ####################################
 func get_current_action() -> GoapSquadAction:

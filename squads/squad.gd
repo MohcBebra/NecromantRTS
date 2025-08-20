@@ -24,12 +24,18 @@ func _ready(): #начальная настройка юнитов
 		if squad_team == 0:
 			u.set_collision_layer_value(3, true)
 			u.get_node("HitboxComponent").set_collision_layer_value(3, true)
-			u.get_node("EnemyDetector").set_collision_mask_value(4, true)
+			ed.set_collision_mask_value(4, true)
+			if u.has_node("AttackComponent"):
+				u.get_node("AttackComponent").set_collision_mask_value(4, true)
 		else:
 			u.set_collision_layer_value(4, true)
 			u.get_node("HitboxComponent").set_collision_layer_value(4, true)
-			u.get_node("EnemyDetector").set_collision_mask_value(3, true)
+			ed.set_collision_mask_value(3, true)
+			if u.has_node("AttackComponent"):
+				u.get_node("AttackComponent").set_collision_mask_value(3, true)
+		
 		u.global_position += Vector2(randi_range(-10,10), randi_range(-10,10))
+	
 	squad_position = self.global_position
 
 ################################### CHANGES ####################################

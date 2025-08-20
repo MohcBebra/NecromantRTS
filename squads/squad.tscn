@@ -17,3 +17,5 @@ wait_time = 3.0
 one_shot = true
 
 [node name="Units" type="Node2D" parent="."]
+
+[connection signal="squad_enemies_info_changed" from="." to="SquadAi" method="_on_squad_squad_enemies_info_changed"]

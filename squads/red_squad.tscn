@@ -12,3 +12,5 @@
 [node name="Golem3" parent="Units" index="2" instance=ExtResource("2_wjjm3")]
 
 [node name="Golem4" parent="Units" index="3" instance=ExtResource("2_wjjm3")]
+
+[node name="Golem5" parent="Units" index="4" instance=ExtResource("2_wjjm3")]
