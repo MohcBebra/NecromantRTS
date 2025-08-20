@@ -4,8 +4,8 @@ class_name AiNavigationComponent
 @onready var agent: Unit
 @onready var squad: Squad
 
+var actions: Array = [MoveToSquadArea.new()]
 var current_action: GoapAction
-var action_is_finished: bool = true
 
 var near_enemies: Array
 
@@ -23,34 +23,57 @@ func _ready():
 	squad.squad_position_changed.connect(Callable(squad_position_changed))
 	squad.squad_target_changed.connect(Callable(squad_target_changed))
 	squad.squad_enemies_info_changed.connect(Callable(squad_enemies_info_changed))
+	self.choose_action()
 
 func _physics_process(_delta: float):
-	if not action_is_finished:
+	if current_action != null:
 		current_action.perform()
 
 ############################## ЦЕЛИ И ДЕЙСТВИЯ #################################
+func choose_action():
+	var best_action = choose_best_action()
+	self.switch_action(best_action)
+
+func choose_best_action() -> GoapAction:
+	var priority_list: Array
+	for a: GoapAction in actions:
+		var action_conditions: Array = a.get_conditions()
+		if self.check_action_conditions(action_conditions):
+			priority_list.append(a.get_priority())
+	var highest_priority_action: GoapAction = actions[priority_list.find(priority_list.max())]
+	return highest_priority_action
+
+func check_action_conditions(action_conditions: Array) -> bool:
+	if action_conditions.is_empty():
+		return true
+	var check: bool = true
+	for c: Array in action_conditions:
+		if conditions.get(c[0]) != c[1]:
+			check = false
+	return check
+
 func switch_action(new_action: GoapAction):
-	if not action_is_finished:
+	if current_action != null:
 		current_action._failed()
 	current_action = new_action
 	current_action._enter(self, agent, squad)
-	action_is_finished = false
 
 ######################## ЗАВЕРШЕНИЯ ДЕЙСТВИЙ И ЦЕЛЕЙ ###########################
 func action_complete():
-	action_is_finished = true
+	current_action = null
+	self.choose_action()
 func action_failed():
-	action_is_finished = true
+	current_action = null
+	self.choose_action()
 
 ################################### СИГНАЛЫ ####################################
 func squad_position_changed(sp: Vector2):
 	squad_position = sp
 func squad_target_changed(st: Node2D):
 	squad_target = st
-func squad_enemies_info_changed(ne: Array, oec: Dictionary):
+func squad_enemies_info_changed(ne: Array, _oec: Dictionary):
 	if ne.is_empty():
 		return
-	
 	var squad_near_enemies: Array = ne
 	for e in near_enemies:
 		if squad_near_enemies.has(e):

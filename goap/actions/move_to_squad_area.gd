@@ -1,7 +1,14 @@
 extends GoapAction
 class_name MoveToSquadArea
 
+func get_conditions() -> Array:
+	return []
+
+func get_priority() -> int:
+	return 1
+
 func one_perform():
+	await ai_navigation_component.get_tree().physics_frame
 	ai_navigation_component.max_speed = agent.get_node("SpeedComponent").speed
 	ai_navigation_component.velocity_computed.connect(Callable(ai_velocity_computed))
 	ai_navigation_component.set_target_position(squad.get_squad_position())

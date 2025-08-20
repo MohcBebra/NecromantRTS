@@ -12,6 +12,12 @@ func _enter(ai: AiNavigationComponent, a: Unit, s: Squad):
 	squad = s
 	self.one_perform()
 
+func get_conditions() -> Array:
+	return []
+
+func get_priority() -> int:
+	return 1
+
 func one_perform():
 	pass
 

@@ -17,7 +17,6 @@ var conditions: Dictionary[String, bool] = {
 }
 
 func _ready():
-	await  get_tree().physics_frame
 	units = squad.get_units()
 	
 	self.choose_goal()
