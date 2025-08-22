@@ -25,7 +25,7 @@ func _ready():
 	squad = agent.get_parent().get_parent()
 	squad.squad_position_changed.connect(Callable(squad_position_changed))
 	squad.squad_target_changed.connect(Callable(squad_target_changed))
-	squad.squad_enemies_info_changed.connect(Callable(squad_enemies_info_changed))
+	squad.squad_near_enemies_changed.connect(Callable(squad_near_enemies_changed))
 	
 	choose_action()
 
@@ -92,7 +92,7 @@ func squad_position_changed(sp: Vector2):
 	squad_position = sp
 func squad_target_changed(st: Node2D):
 	squad_target = st
-func squad_enemies_info_changed(ne: Array, _oec: Dictionary):
+func squad_near_enemies_changed(ne: Array):
 	if ne.is_empty():
 		return
 	var squad_near_enemies: Array = ne.duplicate()
@@ -104,6 +104,10 @@ func squad_enemies_info_changed(ne: Array, _oec: Dictionary):
 		conditions["squad_has_other_enemies"] = false
 	else:
 		conditions["squad_has_other_enemies"] = true
+
+func _on_health_component_unit_died():
+	squad.unit_died(agent)
+	agent.queue_free()
 
 #################################### RETURN ####################################
 func get_squad_target() -> Node2D:

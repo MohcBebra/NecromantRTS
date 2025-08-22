@@ -27,9 +27,13 @@ script = ExtResource("1_fkluq")
 [node name="SquadAi" type="Node2D" parent="."]
 script = ExtResource("2_0l76q")
 
-[node name="TimerForNewWanderAround" type="Timer" parent="SquadAi"]
+[node name="TimerNewWanderAround" type="Timer" parent="SquadAi"]
 process_callback = 0
 wait_time = 3.0
+one_shot = true
+
+[node name="TimerSquadChangeTarget" type="Timer" parent="SquadAi"]
+process_callback = 0
 one_shot = true
 
 [node name="Units" type="Node2D" parent="."]
@@ -43,9 +47,9 @@ texture = SubResource("GradientTexture1D_0l76q")
 
 [node name="squad_target" type="Sprite2D" parent="."]
 z_index = 10
-position = Vector2(0, -4.76837e-07)
 scale = Vector2(19.375, 19.375)
 texture = SubResource("GradientTexture1D_cxdap")
-offset = Vector2(0, -0.36129)
+offset = Vector2(0, -0.464516)
 
-[connection signal="squad_enemies_info_changed" from="." to="SquadAi" method="_on_squad_squad_enemies_info_changed"]
+[connection signal="squad_near_enemies_changed" from="." to="SquadAi" method="_on_squad_near_enemies_changed"]
+[connection signal="squad_old_enemies_coords_changed" from="." to="SquadAi" method="_on_squad_old_enemies_coords_changed"]

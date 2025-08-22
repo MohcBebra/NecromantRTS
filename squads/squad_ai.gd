@@ -13,8 +13,8 @@ var conditions: Dictionary[String, bool] = {
 }
 
 func _ready():
+	await get_tree().physics_frame
 	units = squad.get_units()
-	
 	choose_action()
 
 func _physics_process(_delta: float):
@@ -23,6 +23,10 @@ func _physics_process(_delta: float):
 
 ############################## ДЕЙСТВИЯ #################################
 func choose_action():
+	if not squad.is_squad_active():
+		print_debug("All units died. The squad stops working from now.")
+		return
+	
 	if current_action != null:
 		current_action._failed()
 		current_action = null
@@ -57,29 +61,32 @@ func check_action_conditions(action_conditions: Array) -> bool:
 
 func switch_action(new_action: GoapSquadAction):
 	current_action = new_action
-	print("_ACTION: ", current_action.get_script().resource_path.get_file())
+	#print("_ACTION: ", current_action.get_script().resource_path.get_file())
 	current_action._enter(self, squad)
 
 ######################## ЗАВЕРШЕНИЯ ДЕЙСТВИЙ ###########################
 func action_complete():
 	current_action = null
+	choose_action()
 
 func action_failed():
 	current_action = null
 
 ################################### СИГНАЛЫ ####################################
-func _on_squad_squad_enemies_info_changed(near_enemies: Array, old_enemies_coords: Dictionary):
+func _on_squad_near_enemies_changed(near_enemies: Array):
 	conditions.erase("enemy_is_near")
 	if not near_enemies.is_empty():
 		conditions["enemy_is_near"] = true
 	else:
 		conditions["enemy_is_near"] = false
+	choose_action()
+
+func _on_squad_old_enemies_coords_changed(old_enemies_coords: Dictionary):
 	conditions.erase("has_old_enemy_position")
 	if not old_enemies_coords.is_empty():
 		conditions["has_old_enemy_position"] = true
 	else:
 		conditions["has_old_enemy_position"] = false
-	choose_action()
 
 #################################### RETURN ####################################
 func get_current_action() -> GoapSquadAction:

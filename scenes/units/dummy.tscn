@@ -17,20 +17,24 @@ team = 1
 
 [node name="Sprite2D" parent="." index="0"]
 texture = ExtResource("2_t22sl")
+offset = Vector2(0, -10)
+
+[node name="team_circle" parent="." index="1"]
+scale = Vector2(2.125, 1)
 
 [node name="CollisionShape2D" parent="." index="2"]
-position = Vector2(0, 7)
+position = Vector2(0, -3)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_3aumn")
 
 [node name="HealthComponent" parent="." index="6"]
-max_health = 1000.0
+max_health = 10.0
 
 [node name="HitboxComponent" parent="." index="7"]
+position = Vector2(0, -9)
 agent_is_pushes_away = false
 
 [node name="CollisionShape2D" parent="HitboxComponent" index="0"]
-position = Vector2(0, 1)
 shape = SubResource("CircleShape2D_t22sl")
 debug_color = Color(1, 1, 0, 0.419608)
 

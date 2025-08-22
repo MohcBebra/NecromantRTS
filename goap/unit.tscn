@@ -24,10 +24,11 @@ y_sort_enabled = true
 z_index = 1
 z_as_relative = false
 y_sort_enabled = true
-position = Vector2(0, 2)
 texture = ExtResource("2_uhbcc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+z_index = 3
+z_as_relative = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
@@ -39,6 +40,8 @@ collision_mask = 0
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyDetector"]
+z_index = 3
+z_as_relative = false
 debug_color = Color(1, 1, 1, 0.0784314)
 
 [node name="HealthComponent" parent="." instance=ExtResource("2_ey3e0")]
@@ -49,6 +52,8 @@ collision_mask = 0
 health_component = NodePath("../HealthComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent"]
+z_index = 3
+z_as_relative = false
 
 [node name="SpeedComponent" parent="." instance=ExtResource("4_oknxm")]
 
@@ -56,4 +61,5 @@ health_component = NodePath("../HealthComponent")
 
 [connection signal="body_entered" from="EnemyDetector" to="." method="_enemy_detector_body_entered"]
 [connection signal="body_exited" from="EnemyDetector" to="." method="_enemy_detector_body_exited"]
+[connection signal="unit_died" from="HealthComponent" to="AiNavigationComponent" method="_on_health_component_unit_died"]
 [connection signal="velocity_computed" from="AiNavigationComponent" to="." method="_ai_navigation_component_velocity_computed"]

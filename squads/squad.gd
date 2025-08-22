@@ -3,9 +3,10 @@ class_name Squad
 
 signal squad_position_changed(squad_position: Vector2)
 signal squad_target_changed(squad_target: Node2D)
-signal squad_enemies_info_changed(near_enemies: Array, old_enemies_coords: Dictionary)
+signal squad_near_enemies_changed(near_enemies: Array)
+signal squad_old_enemies_coords_changed(old_enemies_coords: Dictionary)
 
-@onready var units: Array = self.get_node("Units").get_children()
+@onready var units: Array = $Units.get_children()
 
 enum SquadTeam {RED, BLUE}
 @export var squad_team := SquadTeam.RED
@@ -16,24 +17,26 @@ var squad_target: Node2D
 var near_enemies: Array
 var old_enemies_coords: Dictionary[Vector2, int]
 
+var squad_is_active: bool = true
+
 func _ready(): #начальная настройка юнитов
 	for u: Unit in units:
 		var hitbox: HitboxComponent = u.get_hitbox()
 		var ed: Area2D = u.get_enemy_detector()
 		var sprite: Sprite2D = u.get_node("Sprite2D")
 		var team_circle: Sprite2D = u.get_node("team_circle")
-		team_circle.scale.x = roundf(sprite.texture.get_width() / sprite.hframes / 30 * 3)
+		team_circle.scale.x = roundf(float(sprite.texture.get_width()) / float(sprite.hframes) / 20.0)
 		ed.body_entered.connect(Callable(unit_detect_enemy))
 		ed.body_exited.connect(Callable(unit_undetect_enemy))
 		if squad_team == 0:
-			team_circle.modulate = Color(1, 0.2, 0.2)
+			team_circle.modulate = Color(1, 0.4, 0.4, 0.8)
 			u.set_collision_layer_value(3, true)
 			hitbox.set_collision_layer_value(3, true)
 			ed.set_collision_mask_value(4, true)
 			if u.get_attack_component():
 				u.get_attack_component().set_collision_mask_value(4, true)
 		else:
-			team_circle.modulate = Color(0.2, 0.2, 1)
+			team_circle.modulate = Color(0.4, 0.4, 1, 0.8)
 			u.set_collision_layer_value(4, true)
 			hitbox.set_collision_layer_value(4, true)
 			ed.set_collision_mask_value(3, true)
@@ -45,7 +48,7 @@ func _ready(): #начальная настройка юнитов
 	squad_position = self.global_position
 
 func  _physics_process(_delta: float):
-	if is_instance_valid(squad_target):
+	if is_instance_valid(squad_target) and squad_is_active:
 		$squad_target.global_position = squad_target.global_position
 
 ################################### CHANGES ####################################
@@ -54,17 +57,31 @@ func change_squad_position(coords: Vector2): #движение отряда
 	emit_signal("squad_position_changed", squad_position)
 	$squad_pos.global_position = squad_position
 func change_squad_target(new_target: Node2D):
+	#print(new_target)
 	squad_target = new_target
 	emit_signal("squad_target_changed", squad_target)
 
+func unit_died(dead_unit: Unit):
+	units.erase(dead_unit)
+	if units.is_empty():
+		squad_is_active = false
+
 ################################### СИГНАЛЫ ####################################
 func unit_detect_enemy(body: Unit):
+	if near_enemies.has(body):
+		return
 	near_enemies.append(body)
-	emit_signal("squad_enemies_info_changed", near_enemies, old_enemies_coords)
+	emit_signal("squad_near_enemies_changed", near_enemies)
 func unit_undetect_enemy(body: Unit):
+	if not near_enemies.has(body):
+		return
 	near_enemies.erase(body)
+	emit_signal("squad_near_enemies_changed", near_enemies)
+	await get_tree().physics_frame
+	if not is_instance_valid(body):
+		return
 	old_enemies_coords[body.global_position] = 100
-	emit_signal("squad_enemies_info_changed", near_enemies, old_enemies_coords)
+	emit_signal("squad_old_enemies_coords_changed", old_enemies_coords)
 
 #################################### RETURN ####################################
 func get_units() -> Array:
@@ -78,3 +95,6 @@ func get_squad_target() -> Node2D:
 
 func get_near_enemies() -> Array:
 	return near_enemies
+
+func is_squad_active() -> bool:
+	return squad_is_active
