@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7jp4c6kij74f"
-path="res://.godot/imported/interfeis.png-bf31fa0849a65dc8886c2421b7e551c4.ctex"
+uid="uid://bc5bahp75hi57"
+path="res://.godot/imported/circle_under_unit.png-ac4365d930849d49f41bed0ba36e991e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/tilemaps/interfeis.png"
-dest_files=["res://.godot/imported/interfeis.png-bf31fa0849a65dc8886c2421b7e551c4.ctex"]
+source_file="res://sprites/ui/circle_under_unit.png"
+dest_files=["res://.godot/imported/circle_under_unit.png-ac4365d930849d49f41bed0ba36e991e.ctex"]
 
 [params]
 

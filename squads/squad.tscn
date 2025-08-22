@@ -1,21 +1,50 @@
-[gd_scene load_steps=3 format=3 uid="uid://degkp2y61hy8l"]
+[gd_scene load_steps=7 format=3 uid="uid://degkp2y61hy8l"]
 
-[ext_resource type="Script" uid="uid://4n3h8cy4nodm" path="res://squads/squad.gd" id="1_s632e"]
+[ext_resource type="Script" uid="uid://4n3h8cy4nodm" path="res://squads/squad.gd" id="1_fkluq"]
 [ext_resource type="Script" uid="uid://bym4hfqdvj885" path="res://squads/squad_ai.gd" id="2_0l76q"]
 
+[sub_resource type="Gradient" id="Gradient_fkluq"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 0.392157)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0l76q"]
+gradient = SubResource("Gradient_fkluq")
+width = 1
+
+[sub_resource type="Gradient" id="Gradient_0l76q"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 0, 0, 0.392157)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cxdap"]
+gradient = SubResource("Gradient_0l76q")
+width = 1
+
 [node name="Squad" type="Node2D"]
-z_index = 1
 z_as_relative = false
-script = ExtResource("1_s632e")
+y_sort_enabled = true
+script = ExtResource("1_fkluq")
 
 [node name="SquadAi" type="Node2D" parent="."]
 script = ExtResource("2_0l76q")
 
-[node name="TimerForNewWanderAround" type="Timer" parent="."]
+[node name="TimerForNewWanderAround" type="Timer" parent="SquadAi"]
 process_callback = 0
 wait_time = 3.0
 one_shot = true
 
 [node name="Units" type="Node2D" parent="."]
+z_as_relative = false
+y_sort_enabled = true
+
+[node name="squad_pos" type="Sprite2D" parent="."]
+z_index = 10
+scale = Vector2(5.47656, 5.47656)
+texture = SubResource("GradientTexture1D_0l76q")
+
+[node name="squad_target" type="Sprite2D" parent="."]
+z_index = 10
+position = Vector2(2.38419e-07, -2.38419e-07)
+scale = Vector2(12.75, 12.75)
+texture = SubResource("GradientTexture1D_cxdap")
 
 [connection signal="squad_enemies_info_changed" from="." to="SquadAi" method="_on_squad_squad_enemies_info_changed"]

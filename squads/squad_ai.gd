@@ -1,15 +1,11 @@
 extends Node2D
 class_name SquadAi
 
-@onready var squad: Squad = self.get_parent()
+@onready var squad: Squad = get_parent()
 @onready var units: Array
-
-@onready var goals: Array = [SquadFindEnemy.new(), SquadFocusEnemy.new()]
+@onready var actions: Array = [SquadWanderAround.new(), SquadChangeTarget.new()]
 
 var current_action: GoapSquadAction = null
-var current_goal: GoapSquadGoal = null
-var goal_action_list: Array
-var action_turn: int = 0
 
 var conditions: Dictionary[String, bool] = {
 	"enemy_is_near": false,
@@ -19,71 +15,57 @@ var conditions: Dictionary[String, bool] = {
 func _ready():
 	units = squad.get_units()
 	
-	self.choose_goal()
+	choose_action()
 
 func _physics_process(_delta: float):
-	if current_goal != null:
-		current_goal.check_goal_is_complete()
 	if current_action != null:
 		current_action.perform()
 
-############################## ЦЕЛИ И ДЕЙСТВИЯ #################################
-func choose_goal():
-	current_goal = choose_best_goal()
-	current_goal._enter(squad, self)
-	goal_action_list = current_goal.get_action_list()
-	self.switch_action(goal_action_list[action_turn].new())
+############################## ДЕЙСТВИЯ #################################
+func choose_action():
+	if current_action != null:
+		current_action._failed()
+		current_action = null
+	var best_action = choose_best_action()
+	if best_action == null:
+		print_debug("There are no available SQUAD actions that match the current conditions!")
+		return
+	switch_action(best_action)
 
-func choose_best_goal() -> GoapSquadGoal:
+func choose_best_action() -> GoapSquadAction:
 	var priority_list: Array
-	for g: GoapSquadGoal in goals:
-		var goal_conditions: Array = g.get_conditions()
-		if self.check_goal_conditions(goal_conditions):
-			priority_list.append(g.get_priority())
-	var highest_priority_goal: GoapSquadGoal = goals[priority_list.find(priority_list.max())]
-	return highest_priority_goal
+	for a: GoapSquadAction in actions:
+		var action_conditions: Array = a.get_conditions()
+		if check_action_conditions(action_conditions):
+			priority_list.append(a)
+	if priority_list.is_empty():
+		return null
+	var highest_priority_action: GoapSquadAction = priority_list[0]
+	for a: GoapSquadAction in priority_list:
+		if a.get_priority() > highest_priority_action.get_priority():
+			highest_priority_action = a
+	return highest_priority_action
 
-func check_goal_conditions(goal_conditions: Array) -> bool:
-	if goal_conditions.is_empty():
+func check_action_conditions(action_conditions: Array) -> bool:
+	if action_conditions.is_empty():
 		return true
 	var check: bool = true
-	for c: Array in goal_conditions:
+	for c: Array in action_conditions:
 		if conditions.get(c[0]) != c[1]:
 			check = false
 	return check
 
 func switch_action(new_action: GoapSquadAction):
-	if current_action != null:
-		current_action._failed()
 	current_action = new_action
-	current_action._enter(squad, self)
+	print("_ACTION: ", current_action.get_script().resource_path.get_file())
+	current_action._enter(self, squad)
 
-func next_action_in_goal():
-	if current_action == null:
-		if action_turn <= len(goal_action_list):
-			self.switch_action(goal_action_list[action_turn].new())
-
-######################## ЗАВЕРШЕНИЯ ДЕЙСТВИЙ И ЦЕЛЕЙ ###########################
-func action_pre_complete():
-	current_action = null
-
+######################## ЗАВЕРШЕНИЯ ДЕЙСТВИЙ ###########################
 func action_complete():
 	current_action = null
-	action_turn += 1
-	self.next_action_in_goal()
 
 func action_failed():
 	current_action = null
-	action_turn += 1
-	self.next_action_in_goal()
-
-func goal_achieved(cond: String = "", value: bool = false):
-	if not cond.is_empty():
-		conditions.erase(cond)
-		conditions[cond] = value
-	current_goal = null
-	action_turn = 0
-	self.choose_goal()
 
 ################################### СИГНАЛЫ ####################################
 func _on_squad_squad_enemies_info_changed(near_enemies: Array, old_enemies_coords: Dictionary):
@@ -97,6 +79,7 @@ func _on_squad_squad_enemies_info_changed(near_enemies: Array, old_enemies_coord
 		conditions["has_old_enemy_position"] = true
 	else:
 		conditions["has_old_enemy_position"] = false
+	choose_action()
 
 #################################### RETURN ####################################
 func get_current_action() -> GoapSquadAction:

@@ -6,11 +6,13 @@
 [node name="RedSquad" instance=ExtResource("1_dbglr")]
 
 [node name="Golem" parent="Units" index="0" instance=ExtResource("2_wjjm3")]
+z_as_relative = true
+y_sort_enabled = false
 
 [node name="Golem2" parent="Units" index="1" instance=ExtResource("2_wjjm3")]
+z_as_relative = true
+y_sort_enabled = false
 
 [node name="Golem3" parent="Units" index="2" instance=ExtResource("2_wjjm3")]
-
-[node name="Golem4" parent="Units" index="3" instance=ExtResource("2_wjjm3")]
-
-[node name="Golem5" parent="Units" index="4" instance=ExtResource("2_wjjm3")]
+z_as_relative = true
+y_sort_enabled = false

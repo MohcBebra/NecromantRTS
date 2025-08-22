@@ -1,0 +1,59 @@
+[gd_scene load_steps=7 format=3 uid="uid://bcn72qka7i8ua"]
+
+[ext_resource type="Script" uid="uid://bkheyw5suakjt" path="res://scripts/unit.gd" id="1_4nlse"]
+[ext_resource type="PackedScene" uid="uid://bonep7uc6baid" path="res://components/health_component.tscn" id="2_ey3e0"]
+[ext_resource type="Texture2D" uid="uid://bc5bahp75hi57" path="res://sprites/ui/circle_under_unit.png" id="2_uhbcc"]
+[ext_resource type="PackedScene" uid="uid://c2o0a62458fl4" path="res://components/hitbox_component.tscn" id="3_uhbcc"]
+[ext_resource type="PackedScene" uid="uid://dhs3hggjtn8wl" path="res://components/speed_component.tscn" id="4_oknxm"]
+[ext_resource type="PackedScene" uid="uid://bdsyb3cwjc2cj" path="res://components/ai_navigation_component.tscn" id="5_e2ryt"]
+
+[node name="Unit" type="CharacterBody2D"]
+z_as_relative = false
+y_sort_enabled = true
+collision_layer = 0
+collision_mask = 12
+motion_mode = 1
+script = ExtResource("1_4nlse")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 2
+z_as_relative = false
+y_sort_enabled = true
+
+[node name="team_circle" type="Sprite2D" parent="."]
+z_index = 1
+z_as_relative = false
+y_sort_enabled = true
+position = Vector2(0, 2)
+texture = ExtResource("2_uhbcc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+
+[node name="EnemyDetector" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyDetector"]
+debug_color = Color(1, 1, 1, 0.0784314)
+
+[node name="HealthComponent" parent="." instance=ExtResource("2_ey3e0")]
+
+[node name="HitboxComponent" parent="." node_paths=PackedStringArray("health_component") instance=ExtResource("3_uhbcc")]
+collision_layer = 0
+collision_mask = 0
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent"]
+
+[node name="SpeedComponent" parent="." instance=ExtResource("4_oknxm")]
+
+[node name="AiNavigationComponent" parent="." instance=ExtResource("5_e2ryt")]
+
+[connection signal="body_entered" from="EnemyDetector" to="." method="_enemy_detector_body_entered"]
+[connection signal="body_exited" from="EnemyDetector" to="." method="_enemy_detector_body_exited"]
+[connection signal="velocity_computed" from="AiNavigationComponent" to="." method="_ai_navigation_component_velocity_computed"]

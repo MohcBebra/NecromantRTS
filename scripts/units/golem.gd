@@ -30,3 +30,6 @@ func change_state(state: int):
 		$AttackComponent/CollisionShape2D.disabled = false
 	else:
 		$AttackComponent/CollisionShape2D.disabled = true
+
+func get_attack_component() -> AttackComponent:
+	return attack_component

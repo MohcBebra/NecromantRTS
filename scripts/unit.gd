@@ -6,6 +6,8 @@ signal near_enemies_changed(near_enemies: Array)
 @onready var anim_tree := $AnimationTree
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var speed_component: SpeedComponent = $SpeedComponent
+@onready var hitbox_component: HitboxComponent = $HitboxComponent
+@onready var enemy_detector: Area2D = $EnemyDetector
 @onready var ai_navigation_component: AiNavigationComponent = $AiNavigationComponent
 
 @export var physic_state = 0
@@ -48,6 +50,11 @@ func _enemy_detector_body_exited(body: Unit):
 	emit_signal("near_enemies_changed", near_enemies)
 
 #################################### RETURN ####################################
+func get_hitbox() -> HitboxComponent:
+	return hitbox_component
+func get_enemy_detector() -> Area2D:
+	return enemy_detector
+
 func get_health() -> float:
 	return health_component.health
 func get_speed() -> float:

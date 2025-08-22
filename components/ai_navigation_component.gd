@@ -19,6 +19,9 @@ func _ready():
 	agent = get_parent()
 	agent.near_enemies_changed.connect(Callable(near_enemies_changed))
 	
+	if agent.get_parent().get_parent() is not Squad:
+		return
+	
 	squad = agent.get_parent().get_parent()
 	squad.squad_position_changed.connect(Callable(squad_position_changed))
 	squad.squad_target_changed.connect(Callable(squad_target_changed))
@@ -30,9 +33,15 @@ func _physics_process(_delta: float):
 	if current_action != null:
 		current_action.perform()
 
-############################## ЦЕЛИ И ДЕЙСТВИЯ #################################
+############################## ДЕЙСТВИЯ #################################
 func choose_action():
+	if current_action != null:
+		current_action._failed()
+		current_action = null
 	var best_action = choose_best_action()
+	if best_action == null:
+		print_debug("There are no available UNIT actions that match the current conditions!")
+		return
 	switch_action(best_action)
 
 func choose_best_action() -> GoapAction:
@@ -40,8 +49,13 @@ func choose_best_action() -> GoapAction:
 	for a: GoapAction in actions:
 		var action_conditions: Array = a.get_conditions()
 		if check_action_conditions(action_conditions):
-			priority_list.append(a.get_priority())
-	var highest_priority_action: GoapAction = actions[priority_list.find(priority_list.max())]
+			priority_list.append(a)
+	if priority_list.is_empty():
+		return null
+	var highest_priority_action: GoapAction = priority_list[0]
+	for a: GoapAction in priority_list:
+		if a.get_priority() > highest_priority_action.get_priority():
+			highest_priority_action = a
 	return highest_priority_action
 
 func check_action_conditions(action_conditions: Array) -> bool:
@@ -54,12 +68,10 @@ func check_action_conditions(action_conditions: Array) -> bool:
 	return check
 
 func switch_action(new_action: GoapAction):
-	if current_action != null:
-		current_action._failed()
 	current_action = new_action
 	current_action._enter(self, agent, squad)
 
-######################## ЗАВЕРШЕНИЯ ДЕЙСТВИЙ И ЦЕЛЕЙ ###########################
+######################## ЗАВЕРШЕНИЯ ДЕЙСТВИЙ ###########################
 func action_complete():
 	current_action = null
 	choose_action()
@@ -83,7 +95,7 @@ func squad_target_changed(st: Node2D):
 func squad_enemies_info_changed(ne: Array, _oec: Dictionary):
 	if ne.is_empty():
 		return
-	var squad_near_enemies: Array = ne
+	var squad_near_enemies: Array = ne.duplicate()
 	for e: Unit in agent.get_near_enemies():
 		if squad_near_enemies.has(e):
 			squad_near_enemies.erase(e)
@@ -92,3 +104,7 @@ func squad_enemies_info_changed(ne: Array, _oec: Dictionary):
 		conditions["squad_has_other_enemies"] = false
 	else:
 		conditions["squad_has_other_enemies"] = true
+
+#################################### RETURN ####################################
+func get_squad_target() -> Node2D:
+	return squad_target
