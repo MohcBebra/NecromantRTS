@@ -11,9 +11,6 @@ var best_enemy: Unit
 
 func one_perform():
 	var near_enemies: Array = agent.get_near_enemies()
-	if near_enemies.is_empty():
-		_failed()
-		return
 	
 	best_enemy = get_best_enemy(near_enemies)
 	

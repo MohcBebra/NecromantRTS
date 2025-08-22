@@ -22,7 +22,7 @@ func _ready(): #начальная настройка юнитов
 		var ed: Area2D = u.get_enemy_detector()
 		var sprite: Sprite2D = u.get_node("Sprite2D")
 		var team_circle: Sprite2D = u.get_node("team_circle")
-		team_circle.scale.x = roundf(sprite.texture.get_width() / sprite.hframes * 3 / 30)
+		team_circle.scale.x = roundf(sprite.texture.get_width() / sprite.hframes / 30 * 3)
 		ed.body_entered.connect(Callable(unit_detect_enemy))
 		ed.body_exited.connect(Callable(unit_undetect_enemy))
 		if squad_team == 0:
@@ -45,7 +45,7 @@ func _ready(): #начальная настройка юнитов
 	squad_position = self.global_position
 
 func  _physics_process(_delta: float):
-	if squad_target != null:
+	if is_instance_valid(squad_target):
 		$squad_target.global_position = squad_target.global_position
 
 ################################### CHANGES ####################################

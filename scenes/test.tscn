@@ -49,4 +49,4 @@ y_sort_enabled = true
 [node name="BlueSquad" parent="BlueSquads" instance=ExtResource("6_lpvoh")]
 z_index = 1
 y_sort_enabled = false
-position = Vector2(-170, 58)
+position = Vector2(-171, 28)

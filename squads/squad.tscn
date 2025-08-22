@@ -43,8 +43,9 @@ texture = SubResource("GradientTexture1D_0l76q")
 
 [node name="squad_target" type="Sprite2D" parent="."]
 z_index = 10
-position = Vector2(2.38419e-07, -2.38419e-07)
-scale = Vector2(12.75, 12.75)
+position = Vector2(0, -4.76837e-07)
+scale = Vector2(19.375, 19.375)
 texture = SubResource("GradientTexture1D_cxdap")
+offset = Vector2(0, -0.36129)
 
 [connection signal="squad_enemies_info_changed" from="." to="SquadAi" method="_on_squad_squad_enemies_info_changed"]
