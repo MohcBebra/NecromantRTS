@@ -38,7 +38,7 @@ func choose_action():
 	if current_action != null:
 		current_action._failed()
 		current_action = null
-	var best_action = choose_best_action()
+	var best_action: GoapAction = choose_best_action()
 	if best_action == null:
 		print_debug("There are no available UNIT actions that match the current conditions!")
 		return
@@ -77,7 +77,6 @@ func action_complete():
 	choose_action()
 func action_failed():
 	current_action = null
-	choose_action()
 
 ################################### СИГНАЛЫ ####################################
 func near_enemies_changed(near_enemies: Array):
@@ -86,7 +85,7 @@ func near_enemies_changed(near_enemies: Array):
 		conditions["enemy_is_near"] = false
 	else:
 		conditions["enemy_is_near"] = true
-		choose_action()
+	choose_action()
 
 func squad_position_changed(sp: Vector2):
 	squad_position = sp
@@ -104,6 +103,7 @@ func squad_near_enemies_changed(ne: Array):
 		conditions["squad_has_other_enemies"] = false
 	else:
 		conditions["squad_has_other_enemies"] = true
+	choose_action()
 
 func _on_health_component_unit_died():
 	squad.unit_died(agent)

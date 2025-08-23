@@ -30,7 +30,7 @@ func choose_action():
 	if current_action != null:
 		current_action._failed()
 		current_action = null
-	var best_action = choose_best_action()
+	var best_action: GoapSquadAction = choose_best_action()
 	if best_action == null:
 		print_debug("There are no available SQUAD actions that match the current conditions!")
 		return

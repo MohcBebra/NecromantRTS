@@ -18,15 +18,15 @@ func one_perform():
 	ai_navigation_component.target_desired_distance = desired_distance
 
 func get_best_enemy(near_enemies: Array) -> Unit:
-	if near_enemies.has(ai_navigation_component.get_squad_target()):
-		return ai_navigation_component.get_squad_target()
-	
 	var low_hp_enemy: Unit = near_enemies[0]
 	for enemy: Unit in near_enemies:
 		if enemy.get_health() < low_hp_enemy.get_health():
 			low_hp_enemy = enemy
 	if low_hp_enemy.get_speed() < agent.get_speed():
 		return low_hp_enemy
+	
+	if is_instance_valid(ai_navigation_component.get_squad_target()):
+		return ai_navigation_component.get_squad_target()
 	
 	var nearest_enemy: Unit = near_enemies[0]
 	for enemy: Unit in near_enemies:
@@ -40,7 +40,9 @@ func perform():
 		return
 	var near_enemies: Array = agent.get_near_enemies()
 	if not near_enemies.has(best_enemy) or not agent.navigation_is_valid():
-		_failed()
+		best_enemy = get_best_enemy(near_enemies)
+		var desired_distance = best_enemy.get_node("HitboxComponent").get_child(0).shape.radius + agent.get_node("AttackComponent").get_child(0).shape.radius
+		ai_navigation_component.target_desired_distance = desired_distance
 		return
 	if agent.physic_state == 2:
 		return
