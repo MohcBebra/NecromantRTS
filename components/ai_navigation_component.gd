@@ -93,6 +93,8 @@ func near_enemies_changed(near_enemies: Array):
 	choose_action()
 
 func _health_component_unit_damaged() -> void:
+	if agent.physic_state == PhysicState.ATTACK:
+		return
 	current_action = null
 
 func _on_health_component_unit_died():

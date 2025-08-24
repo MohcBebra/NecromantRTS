@@ -46,7 +46,7 @@ func onready():
 	pass
 
 func _physics_process(_delta: float):
-	if physic_state == PhysicState.STUN:
+	if physic_state == PhysicState.STUN or physic_state == PhysicState.ATTACK:
 		if velocity != Vector2.ZERO:
 			velocity -= velocity.normalized()
 	
@@ -88,9 +88,9 @@ func _enemy_detector_body_exited(body: Unit):
 	emit_signal("near_enemies_changed", near_enemies)
 
 func _health_component_unit_damaged():
+	if physic_state == PhysicState.ATTACK:
+		return
 	physic_state = PhysicState.STUN
-	if attack_component != null:
-		attack_component.get_child(0).call_deferred("set_disabled", true)
 	stun_timer.start()
 func _stun_timer_timeout():
 	physic_state = PhysicState.IDLE

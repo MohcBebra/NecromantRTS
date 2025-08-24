@@ -266,11 +266,9 @@ speed = 40.0
 
 [node name="AttackComponent" parent="." index="11" instance=ExtResource("4_8seu2")]
 position = Vector2(0, -8)
-knockback_force = 30.0
+knockback_force = 50.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackComponent" index="0"]
 shape = SubResource("CircleShape2D_fyu0h")
 disabled = true
 debug_color = Color(1, 0, 0, 0.419608)
-
-[connection signal="near_enemies_changed" from="." to="AiNavigationComponent" method="near_enemies_changed"]

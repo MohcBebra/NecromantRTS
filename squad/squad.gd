@@ -28,8 +28,6 @@ func _ready(): #начальная настройка юнитов
 		u.global_position += Vector2(randi_range(-10,10), randi_range(-10,10))
 	
 	squad_position = self.global_position
-	
-	
 
 func  _physics_process(_delta: float):
 	if is_instance_valid(squad_target) and squad_is_active:
