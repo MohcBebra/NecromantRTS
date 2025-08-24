@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://dc36j6v7cco3g" path="res://scripts/test.gd" id="1_74lek"]
 [ext_resource type="PackedScene" uid="uid://buo5etgbsq878" path="res://scenes/world_layer.tscn" id="1_errlg"]
 [ext_resource type="PackedScene" uid="uid://c4xny51du3c5h" path="res://player/player.tscn" id="2_bl13t"]
-[ext_resource type="PackedScene" uid="uid://bevb1a2a1l4wo" path="res://squads/red_squad.tscn" id="4_j5jx5"]
+[ext_resource type="PackedScene" uid="uid://bevb1a2a1l4wo" path="res://squad/red_squad.tscn" id="4_j5jx5"]
 [ext_resource type="PackedScene" uid="uid://bd2aiohgw4edh" path="res://scenes/fps.tscn" id="5_j5jx5"]
-[ext_resource type="PackedScene" uid="uid://bvcwdfkqunnpr" path="res://scenes/units/dummy.tscn" id="6_lpvoh"]
+[ext_resource type="PackedScene" uid="uid://dyn8704djx3eq" path="res://squad/blue_squad.tscn" id="6_at5dv"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_iyx0m"]
 vertices = PackedVector2Array(-220.953, -96, 225.906, -96, 224.094, 96.9531, -220.039, 95.0391)
@@ -39,13 +39,11 @@ z_as_relative = false
 y_sort_enabled = true
 
 [node name="RedSquad" parent="RedSquads" instance=ExtResource("4_j5jx5")]
-z_index = 1
-y_sort_enabled = false
-position = Vector2(-180, -58)
+position = Vector2(-174, 58)
 
 [node name="BlueSquads" type="Node2D" parent="."]
 z_as_relative = false
 y_sort_enabled = true
 
-[node name="Dummy" parent="BlueSquads" instance=ExtResource("6_lpvoh")]
-position = Vector2(114, 5)
+[node name="BlueSquad" parent="BlueSquads" instance=ExtResource("6_at5dv")]
+position = Vector2(-176, -47)

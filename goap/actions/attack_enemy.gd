@@ -35,6 +35,9 @@ func get_best_enemy(near_enemies: Array) -> Unit:
 	return nearest_enemy
 
 func perform():
+	if agent.physic_state == PhysicState.ATTACK:
+		return
+	
 	if not is_instance_valid(best_enemy):
 		_complete()
 		return
@@ -43,8 +46,6 @@ func perform():
 		best_enemy = get_best_enemy(near_enemies)
 		var desired_distance = best_enemy.get_node("HitboxComponent").get_child(0).shape.radius + agent.get_node("AttackComponent").get_child(0).shape.radius
 		ai_navigation_component.target_desired_distance = desired_distance
-		return
-	if agent.physic_state == 2:
 		return
 	
 	if not is_instance_valid(ai_navigation_component): return
@@ -61,9 +62,9 @@ func perform():
 		return
 	agent.move_along_the_path()
 	
-	if agent.physic_state == 0:
-		agent.change_state(2)
-		await agent.get_node("AnimationTree").animation_finished
+	if agent.physic_state == PhysicState.IDLE:
+		agent.change_state(PhysicState.ATTACK)
+		await agent.attack_completed
 		if not is_instance_valid(agent): return
-		agent.change_state(0)
+		agent.change_state(PhysicState.IDLE)
 		_complete()

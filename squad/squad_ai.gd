@@ -24,7 +24,6 @@ func _physics_process(_delta: float):
 ############################## ДЕЙСТВИЯ #################################
 func choose_action():
 	if not squad.is_squad_active():
-		print_debug("All units died. The squad stops working from now.")
 		return
 	
 	if current_action != null:

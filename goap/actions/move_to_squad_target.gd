@@ -8,6 +8,8 @@ func get_priority() -> int:
 	return 2
 
 func one_perform():
+	if not is_instance_valid(squad.get_squad_target()):
+		_complete()
 	ai_navigation_component.set_target_position(squad.get_squad_target().global_position)
 
 func perform():

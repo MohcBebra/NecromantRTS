@@ -9,13 +9,12 @@ var current_action: GoapAction = null
 
 var conditions: Dictionary[String, bool] = {
 	"enemy_is_near": false,
-	"squad_has_other_enemies": false,
-	"squad_has_target": false
+	"squad_has_target": false,
+	"squad_has_other_enemies": false
 }
 
 func _ready():
 	agent = get_parent()
-	agent.near_enemies_changed.connect(Callable(near_enemies_changed))
 	
 	if agent.get_parent().get_parent() is not Squad:
 		squad = null
@@ -28,7 +27,7 @@ func _ready():
 	squad.squad_target_changed.connect(Callable(squad_target_changed))
 	squad.squad_near_enemies_changed.connect(Callable(squad_near_enemies_changed))
 	
-	await  get_tree().physics_frame
+	await get_tree().physics_frame
 	choose_action()
 
 func _physics_process(_delta: float):
@@ -37,6 +36,9 @@ func _physics_process(_delta: float):
 
 ############################## ДЕЙСТВИЯ #################################
 func choose_action():
+	if actions.is_empty() or agent.physic_state == PhysicState.STUN:
+		return
+	
 	if current_action != null:
 		current_action._failed()
 		current_action = null
@@ -90,6 +92,15 @@ func near_enemies_changed(near_enemies: Array):
 		conditions["enemy_is_near"] = true
 	choose_action()
 
+func _health_component_unit_damaged() -> void:
+	current_action = null
+
+func _on_health_component_unit_died():
+	if current_action != null:
+		current_action._failed()
+	if squad != null:
+		squad.unit_died(agent)
+
 func squad_target_changed(squad_target: Node2D):
 	conditions.erase("squad_has_target")
 	if squad_target == null:
@@ -110,8 +121,3 @@ func squad_near_enemies_changed(ne: Array):
 	else:
 		conditions["squad_has_other_enemies"] = true
 	choose_action()
-
-func _on_health_component_unit_died():
-	if squad != null:
-		squad.unit_died(agent)
-	agent.queue_free()

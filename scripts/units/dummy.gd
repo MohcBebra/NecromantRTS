@@ -3,7 +3,7 @@ extends Unit
 enum Team {RED, BLUE}
 @export var team: Team = Team.RED
 
-func _ready():
+func onready():
 	match team:
 		Team.RED:
 			$team_circle.modulate = Color(1, 0.4, 0.4, 0.8)

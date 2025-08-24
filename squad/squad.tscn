@@ -1,7 +1,17 @@
-[gd_scene load_steps=7 format=3 uid="uid://degkp2y61hy8l"]
+[gd_scene load_steps=10 format=3 uid="uid://degkp2y61hy8l"]
 
-[ext_resource type="Script" uid="uid://4n3h8cy4nodm" path="res://squads/squad.gd" id="1_fkluq"]
-[ext_resource type="Script" uid="uid://bym4hfqdvj885" path="res://squads/squad_ai.gd" id="2_0l76q"]
+[ext_resource type="Script" uid="uid://4n3h8cy4nodm" path="res://squad/squad.gd" id="1_fkluq"]
+[ext_resource type="Script" uid="uid://bym4hfqdvj885" path="res://squad/squad_ai.gd" id="2_0l76q"]
+[ext_resource type="Script" uid="uid://ba1052q6nmfv2" path="res://squad/visual_unit_connector.gd" id="3_0l76q"]
+
+[sub_resource type="Gradient" id="Gradient_xaia3"]
+offsets = PackedFloat32Array(0, 0.190141, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hu25m"]
+gradient = SubResource("Gradient_xaia3")
+width = 1
+fill_to = Vector2(0, 0.222222)
 
 [sub_resource type="Gradient" id="Gradient_fkluq"]
 offsets = PackedFloat32Array(1)
@@ -39,6 +49,16 @@ one_shot = true
 [node name="Units" type="Node2D" parent="."]
 z_as_relative = false
 y_sort_enabled = true
+
+[node name="VisualUnitConnector" type="Line2D" parent="."]
+visible = false
+closed = true
+width = 40.0
+default_color = Color(1, 1, 1, 0.392157)
+texture = SubResource("GradientTexture2D_hu25m")
+texture_mode = 2
+joint_mode = 2
+script = ExtResource("3_0l76q")
 
 [node name="squad_pos" type="Sprite2D" parent="."]
 z_index = 10

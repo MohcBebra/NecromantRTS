@@ -21,31 +21,15 @@ var squad_is_active: bool = true
 
 func _ready(): #начальная настройка юнитов
 	for u: Unit in units:
-		var hitbox: HitboxComponent = u.get_hitbox()
 		var ed: Area2D = u.get_enemy_detector()
-		var sprite: Sprite2D = u.get_node("Sprite2D")
-		var team_circle: Sprite2D = u.get_node("team_circle")
-		team_circle.scale.x = roundf(float(sprite.texture.get_width()) / float(sprite.hframes) / 20.0)
 		ed.body_entered.connect(Callable(unit_detect_enemy))
 		ed.body_exited.connect(Callable(unit_undetect_enemy))
-		if squad_team == 0:
-			team_circle.modulate = Color(1, 0.3, 0.3, 1)
-			u.set_collision_layer_value(3, true)
-			hitbox.set_collision_layer_value(3, true)
-			ed.set_collision_mask_value(4, true)
-			if u.has_node("AttackComponent"):
-				u.get_attack_component().set_collision_mask_value(4, true)
-		else:
-			team_circle.modulate = Color(0.3, 0.3, 1, 1)
-			u.set_collision_layer_value(4, true)
-			hitbox.set_collision_layer_value(4, true)
-			ed.set_collision_mask_value(3, true)
-			if u.has_node("AttackComponent"):
-				u.get_attack_component().set_collision_mask_value(3, true)
 		
 		u.global_position += Vector2(randi_range(-10,10), randi_range(-10,10))
 	
 	squad_position = self.global_position
+	
+	
 
 func  _physics_process(_delta: float):
 	if is_instance_valid(squad_target) and squad_is_active:
@@ -61,12 +45,16 @@ func change_squad_target(new_target: Node2D):
 		squad_target = new_target
 	else:
 		squad_target = null
+	$squad_target.visible = true
 	emit_signal("squad_target_changed", squad_target)
 
 func unit_died(dead_unit: Unit):
 	units.erase(dead_unit)
+	dead_unit.queue_free()
 	if units.is_empty():
 		squad_is_active = false
+		$squad_target.visible = false
+		print_debug("All units died. The squad stops working from now.")
 
 ################################### СИГНАЛЫ ####################################
 func unit_detect_enemy(body: Unit):

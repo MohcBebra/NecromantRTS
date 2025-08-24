@@ -59,7 +59,16 @@ z_as_relative = false
 
 [node name="AiNavigationComponent" parent="." instance=ExtResource("5_e2ryt")]
 
+[node name="StunTimer" type="Timer" parent="."]
+process_callback = 0
+wait_time = 0.5
+one_shot = true
+
+[connection signal="near_enemies_changed" from="." to="AiNavigationComponent" method="near_enemies_changed"]
 [connection signal="body_entered" from="EnemyDetector" to="." method="_enemy_detector_body_entered"]
 [connection signal="body_exited" from="EnemyDetector" to="." method="_enemy_detector_body_exited"]
+[connection signal="unit_damaged" from="HealthComponent" to="." method="_health_component_unit_damaged"]
+[connection signal="unit_damaged" from="HealthComponent" to="AiNavigationComponent" method="_health_component_unit_damaged"]
 [connection signal="unit_died" from="HealthComponent" to="AiNavigationComponent" method="_on_health_component_unit_died"]
 [connection signal="velocity_computed" from="AiNavigationComponent" to="." method="_ai_navigation_component_velocity_computed"]
+[connection signal="timeout" from="StunTimer" to="." method="_stun_timer_timeout"]
