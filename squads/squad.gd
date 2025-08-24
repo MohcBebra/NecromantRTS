@@ -29,18 +29,18 @@ func _ready(): #начальная настройка юнитов
 		ed.body_entered.connect(Callable(unit_detect_enemy))
 		ed.body_exited.connect(Callable(unit_undetect_enemy))
 		if squad_team == 0:
-			team_circle.modulate = Color(1, 0.4, 0.4, 0.8)
+			team_circle.modulate = Color(1, 0.3, 0.3, 1)
 			u.set_collision_layer_value(3, true)
 			hitbox.set_collision_layer_value(3, true)
 			ed.set_collision_mask_value(4, true)
-			if u.get_attack_component():
+			if u.has_node("AttackComponent"):
 				u.get_attack_component().set_collision_mask_value(4, true)
 		else:
-			team_circle.modulate = Color(0.4, 0.4, 1, 0.8)
+			team_circle.modulate = Color(0.3, 0.3, 1, 1)
 			u.set_collision_layer_value(4, true)
 			hitbox.set_collision_layer_value(4, true)
 			ed.set_collision_mask_value(3, true)
-			if u.get_attack_component():
+			if u.has_node("AttackComponent"):
 				u.get_attack_component().set_collision_mask_value(3, true)
 		
 		u.global_position += Vector2(randi_range(-10,10), randi_range(-10,10))
@@ -57,8 +57,10 @@ func change_squad_position(coords: Vector2): #движение отряда
 	emit_signal("squad_position_changed", squad_position)
 	$squad_pos.global_position = squad_position
 func change_squad_target(new_target: Node2D):
-	#print(new_target)
-	squad_target = new_target
+	if is_instance_valid(new_target):
+		squad_target = new_target
+	else:
+		squad_target = null
 	emit_signal("squad_target_changed", squad_target)
 
 func unit_died(dead_unit: Unit):
@@ -77,6 +79,9 @@ func unit_undetect_enemy(body: Unit):
 		return
 	near_enemies.erase(body)
 	emit_signal("squad_near_enemies_changed", near_enemies)
+	if not near_enemies.has(squad_target):
+		squad_target = null
+		emit_signal("squad_target_changed", squad_target)
 	await get_tree().physics_frame
 	if not is_instance_valid(body):
 		return

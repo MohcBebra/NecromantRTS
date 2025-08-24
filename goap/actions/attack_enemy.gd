@@ -5,7 +5,7 @@ func get_conditions() -> Array:
 	return [["enemy_is_near", true]]
 
 func get_priority() -> int:
-	return 2
+	return 3
 
 var best_enemy: Unit
 
@@ -14,7 +14,7 @@ func one_perform():
 	
 	best_enemy = get_best_enemy(near_enemies)
 	
-	var desired_distance = best_enemy.get_node("HitboxComponent").get_child(0).shape.radius + agent.get_node("AttackComponent").get_child(0).shape.radius
+	var desired_distance = best_enemy.get_node("HitboxComponent").get_child(0).shape.radius + agent.get_attack_component().get_child(0).shape.radius
 	ai_navigation_component.target_desired_distance = desired_distance
 
 func get_best_enemy(near_enemies: Array) -> Unit:
@@ -25,8 +25,8 @@ func get_best_enemy(near_enemies: Array) -> Unit:
 	if low_hp_enemy.get_speed() < agent.get_speed():
 		return low_hp_enemy
 	
-	if is_instance_valid(ai_navigation_component.get_squad_target()):
-		return ai_navigation_component.get_squad_target()
+	if is_instance_valid(squad.get_squad_target()):
+		return squad.get_squad_target()
 	
 	var nearest_enemy: Unit = near_enemies[0]
 	for enemy: Unit in near_enemies:
@@ -47,13 +47,18 @@ func perform():
 	if agent.physic_state == 2:
 		return
 	
+	if not is_instance_valid(ai_navigation_component): return
 	await ai_navigation_component.get_tree().physics_frame
-	if not is_instance_valid(agent): return
+	if not is_instance_valid(ai_navigation_component): return
+	if ai_navigation_component.current_action != self: return
+	
 	if not is_instance_valid(best_enemy):
 		_complete()
 		return
 	ai_navigation_component.set_target_position(best_enemy.global_position)
 	
+	if not agent.navigation_is_valid():
+		return
 	agent.move_along_the_path()
 	
 	if agent.physic_state == 0:

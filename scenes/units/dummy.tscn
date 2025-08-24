@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://bvcwdfkqunnpr"]
+[gd_scene load_steps=7 format=3 uid="uid://bvcwdfkqunnpr"]
 
 [ext_resource type="PackedScene" uid="uid://bcn72qka7i8ua" path="res://goap/unit.tscn" id="1_okjo2"]
 [ext_resource type="Script" uid="uid://i4ogr80h2k6y" path="res://scripts/units/dummy.gd" id="2_3aumn"]
@@ -7,6 +7,9 @@
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3aumn"]
 radius = 3.0
 height = 14.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3aumn"]
+radius = 69.1158
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_t22sl"]
 radius = 9.0
@@ -26,6 +29,10 @@ scale = Vector2(2.125, 1)
 position = Vector2(0, -3)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_3aumn")
+
+[node name="CollisionShape2D" parent="EnemyDetector" index="0"]
+position = Vector2(0, -9)
+shape = SubResource("CircleShape2D_3aumn")
 
 [node name="HealthComponent" parent="." index="6"]
 max_health = 10.0

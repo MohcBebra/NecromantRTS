@@ -20,6 +20,9 @@ func _ready():
 func _physics_process(_delta: float):
 	move_and_slide()
 
+func get_actions() -> Array:
+	return []
+
 func move_along_the_path():
 	if ai_navigation_component.is_navigation_finished():
 		velocity = Vector2.ZERO

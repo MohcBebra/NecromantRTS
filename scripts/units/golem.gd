@@ -8,6 +8,9 @@ func _ready():
 	$AttackComponent/CollisionShape2D.disabled = true
 	physic_state = PhysicState.IDLE
 
+func get_actions() -> Array:
+	return [MoveToSquadPosition.new(), AttackEnemy.new(), MoveToSquadTarget.new()]
+
 func _process(_delta: float):
 	match physic_state:
 		PhysicState.IDLE:

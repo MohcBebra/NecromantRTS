@@ -2,17 +2,15 @@ extends NavigationAgent2D
 class_name AiNavigationComponent
 
 @onready var agent: Unit
-@onready var squad: Squad
+@onready var squad: Squad = null
 
-var actions: Array = [MoveToSquadArea.new(), AttackEnemy.new()]
+var actions: Array
 var current_action: GoapAction = null
-
-var squad_position: Vector2
-var squad_target: Node2D
 
 var conditions: Dictionary[String, bool] = {
 	"enemy_is_near": false,
-	"squad_has_other_enemies": false
+	"squad_has_other_enemies": false,
+	"squad_has_target": false
 }
 
 func _ready():
@@ -20,13 +18,17 @@ func _ready():
 	agent.near_enemies_changed.connect(Callable(near_enemies_changed))
 	
 	if agent.get_parent().get_parent() is not Squad:
+		squad = null
 		return
+	if agent.get_actions().is_empty():
+		return
+	actions = agent.get_actions()
 	
 	squad = agent.get_parent().get_parent()
-	squad.squad_position_changed.connect(Callable(squad_position_changed))
 	squad.squad_target_changed.connect(Callable(squad_target_changed))
 	squad.squad_near_enemies_changed.connect(Callable(squad_near_enemies_changed))
 	
+	await  get_tree().physics_frame
 	choose_action()
 
 func _physics_process(_delta: float):
@@ -69,6 +71,7 @@ func check_action_conditions(action_conditions: Array) -> bool:
 
 func switch_action(new_action: GoapAction):
 	current_action = new_action
+	#print("_ACTION: ", current_action.get_script().resource_path.get_file())
 	current_action._enter(self, agent, squad)
 
 ######################## ЗАВЕРШЕНИЯ ДЕЙСТВИЙ ###########################
@@ -87,10 +90,13 @@ func near_enemies_changed(near_enemies: Array):
 		conditions["enemy_is_near"] = true
 	choose_action()
 
-func squad_position_changed(sp: Vector2):
-	squad_position = sp
-func squad_target_changed(st: Node2D):
-	squad_target = st
+func squad_target_changed(squad_target: Node2D):
+	conditions.erase("squad_has_target")
+	if squad_target == null:
+		conditions["squad_has_target"] = false
+	else:
+		conditions["squad_has_target"] = true
+
 func squad_near_enemies_changed(ne: Array):
 	if ne.is_empty():
 		return
@@ -106,9 +112,6 @@ func squad_near_enemies_changed(ne: Array):
 	choose_action()
 
 func _on_health_component_unit_died():
-	squad.unit_died(agent)
+	if squad != null:
+		squad.unit_died(agent)
 	agent.queue_free()
-
-#################################### RETURN ####################################
-func get_squad_target() -> Node2D:
-	return squad_target

@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://bevb1a2a1l4wo"]
+[gd_scene load_steps=4 format=3 uid="uid://bevb1a2a1l4wo"]
 
 [ext_resource type="PackedScene" uid="uid://degkp2y61hy8l" path="res://squads/squad.tscn" id="1_dbglr"]
 [ext_resource type="PackedScene" uid="uid://dxkpb5e8exjie" path="res://scenes/units/golem.tscn" id="2_wjjm3"]
+[ext_resource type="PackedScene" uid="uid://bvcwdfkqunnpr" path="res://scenes/units/dummy.tscn" id="3_m70li"]
 
 [node name="RedSquad" instance=ExtResource("1_dbglr")]
 
@@ -9,14 +10,6 @@
 z_as_relative = true
 y_sort_enabled = false
 
-[node name="Golem2" parent="Units" index="1" instance=ExtResource("2_wjjm3")]
-z_as_relative = true
-y_sort_enabled = false
-
-[node name="Golem3" parent="Units" index="2" instance=ExtResource("2_wjjm3")]
-z_as_relative = true
-y_sort_enabled = false
-
-[node name="Golem4" parent="Units" index="3" instance=ExtResource("2_wjjm3")]
-z_as_relative = true
-y_sort_enabled = false
+[node name="Dummy" parent="Units" index="1" instance=ExtResource("3_m70li")]
+position = Vector2(265, 18)
+team = 0
