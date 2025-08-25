@@ -48,7 +48,7 @@ func onready():
 func _physics_process(_delta: float):
 	if physic_state == PhysicState.STUN or physic_state == PhysicState.ATTACK:
 		if velocity != Vector2.ZERO:
-			velocity -= velocity.normalized()
+			velocity -= velocity.normalized() * 10 # * коэффициент трения | 10 - ускорение свободного падения
 	
 	move_and_slide()
 

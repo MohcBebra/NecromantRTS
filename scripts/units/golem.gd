@@ -3,8 +3,10 @@ extends Unit
 func onready():
 	attack_component = $AttackComponent
 	$AttackComponent/CollisionShape2D.disabled = true
-	attack_component.set_collision_mask_value(4, true)
-	physic_state = PhysicState.IDLE
+	if squad.squad_team == 0:
+		attack_component.set_collision_mask_value(4, true)
+	else:
+		attack_component.set_collision_mask_value(3, true)
 
 func get_actions() -> Array:
 	return [MoveToSquadPosition.new(), AttackEnemy.new(), MoveToSquadTarget.new()]

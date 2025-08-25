@@ -25,13 +25,16 @@ func get_best_enemy(near_enemies: Array) -> Unit:
 	if low_hp_enemy.get_speed() < agent.get_speed():
 		return low_hp_enemy
 	
-	if is_instance_valid(squad.get_squad_target()):
-		return squad.get_squad_target()
-	
 	var nearest_enemy: Unit = near_enemies[0]
 	for enemy: Unit in near_enemies:
 		if agent.global_position.distance_to(enemy.global_position) < agent.global_position.distance_to(nearest_enemy.global_position):
 			nearest_enemy = enemy
+	
+	if agent.get_health() < nearest_enemy.get_health():
+		return nearest_enemy
+	if is_instance_valid(squad.get_squad_target()):
+		return squad.get_squad_target()
+	
 	return nearest_enemy
 
 func perform():
