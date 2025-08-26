@@ -30,29 +30,30 @@ func _ready(): #начальная настройка юнитов
 	squad_position = self.global_position
 
 func  _physics_process(_delta: float):
-	if is_instance_valid(squad_target) and squad_is_active:
+	if not squad_is_active:
+		return
+	
+	if is_instance_valid(squad_target):
 		$squad_target.global_position = squad_target.global_position
+	if squad_target != null:
+		if squad_target.is_queued_for_deletion():
+			print(name, " signal ", squad_target)
+			squad_target = null
+			emit_signal("squad_target_changed", squad_target)
 
 ################################### CHANGES ####################################
 func change_squad_position(coords: Vector2): #движение отряда
 	squad_position = coords
 	emit_signal("squad_position_changed", squad_position)
 	$squad_pos.global_position = squad_position
-func change_squad_target(new_target: Node2D):
+func change_squad_target(new_target):
 	if is_instance_valid(new_target):
 		squad_target = new_target
+		$squad_target.visible = true
 	else:
 		squad_target = null
-	$squad_target.visible = true
 	emit_signal("squad_target_changed", squad_target)
-
-func unit_died(dead_unit: Unit):
-	units.erase(dead_unit)
-	dead_unit.queue_free()
-	if units.is_empty():
-		squad_is_active = false
-		$squad_target.visible = false
-		print_debug("All units died. The squad stops working from now.")
+	#print(name, " change: ", squad_target)
 
 ################################### СИГНАЛЫ ####################################
 func unit_detect_enemy(body: Unit):
@@ -60,19 +61,30 @@ func unit_detect_enemy(body: Unit):
 		return
 	near_enemies.append(body)
 	emit_signal("squad_near_enemies_changed", near_enemies)
+
 func unit_undetect_enemy(body: Unit):
 	if not near_enemies.has(body):
 		return
 	near_enemies.erase(body)
 	emit_signal("squad_near_enemies_changed", near_enemies)
-	if not near_enemies.has(squad_target):
+	if squad_target == body:
 		squad_target = null
 		emit_signal("squad_target_changed", squad_target)
+	
 	await get_tree().physics_frame
 	if not is_instance_valid(body):
 		return
 	old_enemies_coords[body.global_position] = 100
 	emit_signal("squad_old_enemies_coords_changed", old_enemies_coords)
+
+func unit_died(dead_unit: Unit):
+	#print(dead_unit)
+	units.erase(dead_unit)
+	dead_unit.queue_free()
+	if units.is_empty():
+		squad_is_active = false
+		$squad_target.visible = false
+		print_debug("All units died. The SQUAD (", name, ") stops working from now.")
 
 #################################### RETURN ####################################
 func get_units() -> Array:

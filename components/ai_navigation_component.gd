@@ -38,13 +38,15 @@ func _physics_process(_delta: float):
 func choose_action():
 	if actions.is_empty() or agent.physic_state == PhysicState.STUN:
 		return
+	if not is_instance_valid(agent):
+		return
 	
 	if current_action != null:
 		current_action._failed()
 		current_action = null
 	var best_action: GoapAction = choose_best_action()
 	if best_action == null:
-		print_debug("There are no available UNIT actions that match the current conditions!")
+		print_debug("There are no available UNIT (", agent.name, ") actions that match the current conditions!")
 		return
 	switch_action(best_action)
 
@@ -73,6 +75,7 @@ func check_action_conditions(action_conditions: Array) -> bool:
 
 func switch_action(new_action: GoapAction):
 	current_action = new_action
+	#print(conditions.get("squad_has_target"))
 	#print("_ACTION: ", current_action.get_script().resource_path.get_file())
 	current_action._enter(self, agent, squad)
 
@@ -82,6 +85,11 @@ func action_complete():
 	choose_action()
 func action_failed():
 	current_action = null
+
+################################### CHANGES ####################################
+func set_condition(cond: Array):
+	conditions.erase(cond[0])
+	conditions[cond[0]] = cond[1]
 
 ################################### СИГНАЛЫ ####################################
 func near_enemies_changed(near_enemies: Array):
@@ -102,8 +110,11 @@ func _on_health_component_unit_died():
 		current_action._failed()
 	if squad != null:
 		squad.unit_died(agent)
+	else:
+		agent.queue_free()
 
 func squad_target_changed(squad_target: Node2D):
+	#print("ai: ", squad_target)
 	conditions.erase("squad_has_target")
 	if squad_target == null:
 		conditions["squad_has_target"] = false

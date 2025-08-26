@@ -15,3 +15,5 @@ func _physics_process(_delta: float):
 		var difference = get_global_mouse_position() - start_mouse_position
 		self.global_position = self.global_position - difference
 	
+	if Input.is_action_just_pressed("pause"):
+		get_tree().quit()

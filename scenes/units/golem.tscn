@@ -264,6 +264,9 @@ debug_color = Color(1, 1, 0, 0.419608)
 [node name="SpeedComponent" parent="." index="8"]
 speed = 40.0
 
+[node name="StunTimer" parent="." index="10"]
+wait_time = 0.2
+
 [node name="AttackComponent" parent="." index="11" instance=ExtResource("4_8seu2")]
 position = Vector2(0, -8)
 knockback_force = 150.0

@@ -64,7 +64,6 @@ process_callback = 0
 wait_time = 0.5
 one_shot = true
 
-[connection signal="near_enemies_changed" from="." to="AiNavigationComponent" method="near_enemies_changed"]
 [connection signal="body_entered" from="EnemyDetector" to="." method="_enemy_detector_body_entered"]
 [connection signal="body_exited" from="EnemyDetector" to="." method="_enemy_detector_body_exited"]
 [connection signal="unit_damaged" from="HealthComponent" to="." method="_health_component_unit_damaged"]
