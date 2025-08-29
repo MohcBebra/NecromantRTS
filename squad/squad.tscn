@@ -23,7 +23,7 @@ width = 1
 
 [sub_resource type="Gradient" id="Gradient_0l76q"]
 offsets = PackedFloat32Array(1)
-colors = PackedColorArray(1, 0, 0, 0.392157)
+colors = PackedColorArray(1, 0, 0, 0.196078)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_cxdap"]
 gradient = SubResource("Gradient_0l76q")

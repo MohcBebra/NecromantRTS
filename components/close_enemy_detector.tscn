@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://bhij827s40gvo"]
+
+[node name="CloseEnemyDetector" type="Area2D"]

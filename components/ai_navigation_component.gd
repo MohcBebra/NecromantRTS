@@ -9,8 +9,10 @@ var current_action: GoapAction = null
 
 var conditions: Dictionary[String, bool] = {
 	"enemy_is_near": false,
+	"enemy_in_attack_area": false,
 	"squad_has_target": false,
-	"squad_has_other_enemies": false
+	"squad_has_other_enemies": false,
+	"ability_is_ready": true
 }
 
 func _ready():
@@ -22,6 +24,8 @@ func _ready():
 	if agent.get_actions().is_empty():
 		return
 	actions = agent.get_actions()
+	for a: GoapAction in actions:
+		a._start_set_own_priority()
 	
 	squad = agent.get_parent().get_parent()
 	squad.squad_target_changed.connect(Callable(squad_target_changed))
@@ -36,14 +40,13 @@ func _physics_process(_delta: float):
 
 ############################## ДЕЙСТВИЯ #################################
 func choose_action():
-	if actions.is_empty() or agent.physic_state == PhysicState.STUN:
+	if not is_instance_valid(agent) or actions.is_empty():
 		return
-	if not is_instance_valid(agent):
+	if agent.physic_state == PhysicState.STUN or agent.physic_state == PhysicState.DEATH or agent.physic_state == PhysicState.ABILITY:
 		return
 	
 	if current_action != null:
 		current_action._failed()
-		current_action = null
 	var best_action: GoapAction = choose_best_action()
 	if best_action == null:
 		print_debug("There are no available UNIT (", agent.name, ") actions that match the current conditions!")
@@ -75,21 +78,28 @@ func check_action_conditions(action_conditions: Array) -> bool:
 
 func switch_action(new_action: GoapAction):
 	current_action = new_action
-	#print(conditions.get("squad_has_target"))
+	#print("\n", conditions.get("enemy_is_close"), " ", conditions.get("ability_is_ready"))
 	#print("_ACTION: ", current_action.get_script().resource_path.get_file())
 	current_action._enter(self, agent, squad)
 
 ######################## ЗАВЕРШЕНИЯ ДЕЙСТВИЙ ###########################
 func action_complete():
 	current_action = null
+	await get_tree().physics_frame
 	choose_action()
 func action_failed():
 	current_action = null
 
 ################################### CHANGES ####################################
+func add_condition(cond: String):
+	conditions[cond] = false
+
 func set_condition(cond: Array):
 	conditions.erase(cond[0])
 	conditions[cond[0]] = cond[1]
+
+func set_action_priority(i: int, new_priority: int):
+	actions[i].set_priority(new_priority)
 
 ################################### СИГНАЛЫ ####################################
 func near_enemies_changed(near_enemies: Array):
@@ -100,18 +110,12 @@ func near_enemies_changed(near_enemies: Array):
 		conditions["enemy_is_near"] = true
 	choose_action()
 
-func _health_component_unit_damaged() -> void:
-	if agent.physic_state == PhysicState.ATTACK:
-		return
-	current_action = null
-
-func _on_health_component_unit_died():
-	if current_action != null:
-		current_action._failed()
-	if squad != null:
-		squad.unit_died(agent)
+func _unit_enemies_in_attack_area_changed(enemies_in_attack_area: Array):
+	conditions.erase("enemy_in_attack_area")
+	if enemies_in_attack_area.is_empty():
+		conditions["enemy_in_attack_area"] = false
 	else:
-		agent.queue_free()
+		conditions["enemy_in_attack_area"] = true
 
 func squad_target_changed(squad_target: Node2D):
 	#print("ai: ", squad_target)
@@ -134,3 +138,7 @@ func squad_near_enemies_changed(ne: Array):
 	else:
 		conditions["squad_has_other_enemies"] = true
 	choose_action()
+
+func _on_ability_timer_timeout():
+	conditions.erase("ability_is_ready")
+	conditions["ability_is_ready"] = true

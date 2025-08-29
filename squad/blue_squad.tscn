@@ -17,7 +17,3 @@ y_sort_enabled = false
 [node name="GolemB3" parent="Units" index="2" instance=ExtResource("2_ui5fr")]
 z_as_relative = true
 y_sort_enabled = false
-
-[node name="GolemB4" parent="Units" index="3" instance=ExtResource("2_ui5fr")]
-z_as_relative = true
-y_sort_enabled = false

@@ -1,0 +1,21 @@
+extends GoapAction
+class_name AttackAround
+
+func get_conditions() -> Array:
+	return [["enemy_in_attack_area", true]]
+
+func get_priority() -> int:
+	return 4
+
+var best_enemy: Unit
+
+func one_perform():
+	agent.change_state(PhysicState.ATTACK)
+	await agent.attack_completed
+	if not is_instance_valid(agent): return
+	
+	agent.change_state(PhysicState.IDLE)
+	_complete()
+
+func perform():
+	pass

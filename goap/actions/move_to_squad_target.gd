@@ -8,12 +8,8 @@ func get_priority() -> int:
 	return 2
 
 func one_perform():
-	#if not is_instance_valid(squad.get_squad_target()):
-		#print("TARGET = previously freed SUKA: ", squad.get_squad_target())
-		#ai_navigation_component.set_condition(["squad_has_target", false])
-		#_complete()
-		#return
 	ai_navigation_component.set_target_position(squad.get_squad_target().global_position)
+	ai_navigation_component.target_desired_distance = 20
 
 func perform():
 	if not agent.navigation_is_valid():

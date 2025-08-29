@@ -36,8 +36,7 @@ func  _physics_process(_delta: float):
 	if is_instance_valid(squad_target):
 		$squad_target.global_position = squad_target.global_position
 	if squad_target != null:
-		if squad_target.is_queued_for_deletion():
-			print(name, " signal ", squad_target)
+		if squad_target.is_queued_for_deletion() or squad_target.physic_state == PhysicState.DEATH:
 			squad_target = null
 			emit_signal("squad_target_changed", squad_target)
 
@@ -53,7 +52,6 @@ func change_squad_target(new_target):
 	else:
 		squad_target = null
 	emit_signal("squad_target_changed", squad_target)
-	#print(name, " change: ", squad_target)
 
 ################################### СИГНАЛЫ ####################################
 func unit_detect_enemy(body: Unit):
@@ -61,7 +59,6 @@ func unit_detect_enemy(body: Unit):
 		return
 	near_enemies.append(body)
 	emit_signal("squad_near_enemies_changed", near_enemies)
-
 func unit_undetect_enemy(body: Unit):
 	if not near_enemies.has(body):
 		return
@@ -72,18 +69,16 @@ func unit_undetect_enemy(body: Unit):
 		emit_signal("squad_target_changed", squad_target)
 	
 	await get_tree().physics_frame
-	if not is_instance_valid(body):
-		return
+	if not is_instance_valid(body): return
 	old_enemies_coords[body.global_position] = 100
 	emit_signal("squad_old_enemies_coords_changed", old_enemies_coords)
 
 func unit_died(dead_unit: Unit):
-	#print(dead_unit)
 	units.erase(dead_unit)
-	dead_unit.queue_free()
 	if units.is_empty():
 		squad_is_active = false
 		$squad_target.visible = false
+		$squad_pos.visible = false
 		print_debug("All units died. The SQUAD (", name, ") stops working from now.")
 
 #################################### RETURN ####################################

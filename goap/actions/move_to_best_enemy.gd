@@ -1,5 +1,5 @@
 extends GoapAction
-class_name AttackEnemy
+class_name MoveToBestEnemy
 
 func get_conditions() -> Array:
 	return [["enemy_is_near", true]]
@@ -14,7 +14,7 @@ func one_perform():
 	
 	best_enemy = get_best_enemy(near_enemies)
 	
-	var desired_distance = best_enemy.get_node("HitboxComponent").get_child(0).shape.radius + agent.get_attack_component().get_child(0).shape.radius
+	var desired_distance: float = best_enemy.get_hitbox().get_child(0).shape.radius + agent.get_attack_area().get_child(0).shape.radius - 1
 	ai_navigation_component.target_desired_distance = desired_distance
 
 func get_best_enemy(near_enemies: Array) -> Unit:
@@ -33,25 +33,20 @@ func get_best_enemy(near_enemies: Array) -> Unit:
 	if agent.get_health() < nearest_enemy.get_health():
 		return nearest_enemy
 	if is_instance_valid(squad.get_squad_target()):
-		return squad.get_squad_target()
+		if near_enemies.has(squad.get_squad_target()):
+			return squad.get_squad_target()
 	
 	return nearest_enemy
 
 func perform():
-	if agent.physic_state == PhysicState.ATTACK:
-		return
-	
 	if not is_instance_valid(best_enemy):
 		_complete()
 		return
 	var near_enemies: Array = agent.get_near_enemies()
-	if not near_enemies.has(best_enemy) or not agent.navigation_is_valid():
-		best_enemy = get_best_enemy(near_enemies)
-		var desired_distance = best_enemy.get_node("HitboxComponent").get_child(0).shape.radius + agent.get_node("AttackComponent").get_child(0).shape.radius
-		ai_navigation_component.target_desired_distance = desired_distance
+	if not near_enemies.has(best_enemy):
+		_complete()
 		return
 	
-	if not is_instance_valid(ai_navigation_component): return
 	await ai_navigation_component.get_tree().physics_frame
 	if not is_instance_valid(ai_navigation_component): return
 	if ai_navigation_component.current_action != self: return
@@ -60,14 +55,12 @@ func perform():
 		_complete()
 		return
 	ai_navigation_component.set_target_position(best_enemy.global_position)
+	agent.set_target_enemy(best_enemy)
 	
 	if not agent.navigation_is_valid():
+		_complete()
 		return
 	agent.move_along_the_path()
 	
 	if agent.physic_state == PhysicState.IDLE:
-		agent.change_state(PhysicState.ATTACK)
-		await agent.attack_completed
-		if not is_instance_valid(agent): return
-		agent.change_state(PhysicState.IDLE)
 		_complete()

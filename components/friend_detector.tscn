@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c0uy8e5dsx5j7"]
+
+[node name="FriendDetector" type="Area2D"]
+collision_layer = 0
+collision_mask = 0
+monitorable = false

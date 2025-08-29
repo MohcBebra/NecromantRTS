@@ -66,6 +66,7 @@ func switch_action(new_action: GoapSquadAction):
 ######################## ЗАВЕРШЕНИЯ ДЕЙСТВИЙ ###########################
 func action_complete():
 	current_action = null
+	await get_tree().physics_frame
 	choose_action()
 
 func action_failed():

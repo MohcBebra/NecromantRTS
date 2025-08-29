@@ -1,8 +1,8 @@
 extends Node2D
 class_name HealthComponent
 
-signal unit_damaged
-signal unit_died
+signal stun
+signal death
 
 @export var max_health: float = 1.0
 @export var health: float
@@ -10,13 +10,14 @@ signal unit_died
 func _ready():
 	health = max_health
 
-func decrease_health(damage: float):
+func decrease_health(attack: Attack):
 	if health <= 0:
 		return
-	health -= damage
+	health -= attack.damage
 	if health <= 0:
-		emit_signal("unit_died")
-	emit_signal("unit_damaged")
+		emit_signal("death")
+	if attack.is_stunning:
+		emit_signal("stun")
 
 func uprise_health(healiang: float):
 	if (health + healiang) <= max_health:

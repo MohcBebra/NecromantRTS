@@ -2,17 +2,23 @@ extends CharacterBody2D
 class_name Unit
 
 signal near_enemies_changed(near_enemies: Array)
+signal enemies_in_attack_area_changed(enemies_in_attack_area: Array)
+signal death_complete
 signal attack_completed
+signal ability_completed
 
 @onready var anim_tree := $AnimationTree
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var speed_component: SpeedComponent = $SpeedComponent
 @onready var hitbox_component: HitboxComponent = $HitboxComponent
 @onready var enemy_detector: Area2D = $EnemyDetector
+@onready var attack_area: Area2D = $AttackArea
 @onready var ai_navigation_component: AiNavigationComponent = $AiNavigationComponent
-var attack_component: AttackComponent = null
-
 @onready var stun_timer: Timer = $StunTimer
+@onready var ability_timer: Timer = $AbilityTimer
+var attack_in_area_component: AttackInAreaComponent = null
+var friend_detector: Area2D = null
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var team_circle: Sprite2D = $team_circle
 
@@ -21,22 +27,30 @@ var squad: Squad = null
 @export var physic_state = PhysicState.IDLE
 
 var near_enemies: Array
+var enemies_in_attack_area: Array
+var target_enemy: Unit = null
+
+enum UnitType {MELEE, RANGED}
+@export var unit_type: UnitType = UnitType.MELEE
 
 func _ready():
 	team_circle.scale.x = roundf(float(sprite.texture.get_width()) / float(sprite.hframes) / 20.0)
 	
 	if get_parent().get_parent() is Squad:
 		squad = get_parent().get_parent()
-		if squad.squad_team == 0:
-			set_collision_layer_value(3, true)
-			hitbox_component.set_collision_layer_value(3, true)
-			enemy_detector.set_collision_mask_value(4, true)
-			team_circle.modulate = Color(1, 0.3, 0.3, 1)
-		else:
-			set_collision_layer_value(4, true)
-			hitbox_component.set_collision_layer_value(4, true)
-			enemy_detector.set_collision_mask_value(3, true)
-			team_circle.modulate = Color(0.3, 0.3, 1, 1)
+		match squad.squad_team:
+			0:
+				set_collision_layer_value(3, true)
+				hitbox_component.set_collision_layer_value(3, true)
+				enemy_detector.set_collision_mask_value(4, true)
+				attack_area.set_collision_mask_value(4, true)
+				team_circle.modulate = Color(1, 0.3, 0.3, 1)
+			1:
+				set_collision_layer_value(4, true)
+				hitbox_component.set_collision_layer_value(4, true)
+				enemy_detector.set_collision_mask_value(3, true)
+				attack_area.set_collision_mask_value(3, true)
+				team_circle.modulate = Color(0.3, 0.3, 1, 1)
 	
 	ai_navigation_component.max_speed = speed_component.speed
 	
@@ -46,11 +60,18 @@ func onready():
 	pass
 
 func _physics_process(_delta: float):
-	if physic_state == PhysicState.STUN or physic_state == PhysicState.ATTACK:
+	if physic_state == PhysicState.STUN or physic_state == PhysicState.DEATH or physic_state == PhysicState.ATTACK or physic_state == PhysicState.ABILITY:
 		if velocity != Vector2.ZERO:
-			velocity -= velocity.normalized() * 10 # * коэффициент трения | 10 - ускорение свободного падения
-	
+			if (velocity.x < 10 and velocity.x > -10) and (velocity.y < 10 and velocity.y > -10):
+				velocity = Vector2.ZERO
+			else:
+				velocity -= velocity.normalized() * 10 # * коэффициент трения * ускорение свободного падения
 	move_and_slide()
+	
+	additional_physics_peocess()
+
+func additional_physics_peocess():
+	pass
 
 func move_along_the_path(): #физически вызывается действиями чтоб юнит двигался
 	if ai_navigation_component.is_navigation_finished():
@@ -68,11 +89,22 @@ func move_along_the_path(): #физически вызывается дейст�
 ################################### CHANGES ####################################
 func change_state(state):
 	physic_state = state
-	if attack_component != null:
+	if attack_in_area_component != null:
 		if physic_state == PhysicState.ATTACK:
-			attack_component.get_child(0).call_deferred("set_disabled", false)
+			attack_in_area_component.get_child(0).call_deferred("set_disabled", false)
 		else:
-			attack_component.get_child(0).call_deferred("set_disabled", true)
+			attack_in_area_component.get_child(0).call_deferred("set_disabled", true)
+
+func stun():
+	physic_state = PhysicState.STUN
+	ai_navigation_component.current_action = null
+func unstun():
+	physic_state = PhysicState.IDLE
+	await get_tree().physics_frame
+	ai_navigation_component.choose_action()
+
+func set_target_enemy(en: Unit):
+	target_enemy = en
 
 ################################### СИГНАЛЫ ####################################
 func _ai_navigation_component_velocity_computed(safe_velocity: Vector2):
@@ -80,24 +112,59 @@ func _ai_navigation_component_velocity_computed(safe_velocity: Vector2):
 		PhysicState.MOVE:
 			velocity = safe_velocity
 
-func _enemy_detector_body_entered(body: Unit):
-	near_enemies.append(body)
+func _enemy_detector_area_shape_entered(_area_rid: RID, area: HitboxComponent, _area_shape_index: int, _local_shape_index: int):
+	if not is_instance_valid(area): return
+	near_enemies.append(area.get_parent())
 	emit_signal("near_enemies_changed", near_enemies)
-func _enemy_detector_body_exited(body: Unit):
-	near_enemies.erase(body)
+	if friend_detector != null:
+		friend_detector.get_child(0).call_deferred("set_disabled", false)
+		friend_detector.position = Vector2.ZERO
+func _enemy_detector_area_shape_exited(_area_rid: RID, area: HitboxComponent, _area_shape_index: int, _local_shape_index: int):
+	if not is_instance_valid(area): return
+	near_enemies.erase(area.get_parent())
 	emit_signal("near_enemies_changed", near_enemies)
+	if friend_detector != null:
+		if near_enemies.is_empty():
+			friend_detector.get_child(0).call_deferred("set_disabled", true)
 
-func _health_component_unit_damaged():
-	if physic_state == PhysicState.ATTACK:
-		return
-	physic_state = PhysicState.STUN
+func _attack_area_area_shape_entered(_area_rid: RID, area: HitboxComponent, _area_shape_index: int, _local_shape_index: int):
+	if not is_instance_valid(area): return
+	enemies_in_attack_area.append(area.get_parent())
+	emit_signal("enemies_in_attack_area_changed", enemies_in_attack_area)
+func _attack_area_area_shape_exited(_area_rid: RID, area: HitboxComponent, _area_shape_index: int, _local_shape_index: int):
+	if not is_instance_valid(area): return
+	enemies_in_attack_area.erase(area.get_parent())
+	emit_signal("enemies_in_attack_area_changed", enemies_in_attack_area)
+
+func stun_with_timer():
+	stun()
+	if not stun_timer.is_stopped():
+		stun_timer.stop()
 	stun_timer.start()
-func _stun_timer_timeout():
-	physic_state = PhysicState.IDLE
-	ai_navigation_component.choose_action()
 
+func _stun_timer_timeout():
+	unstun()
+
+func death_animation_complete():
+	emit_signal("death_complete")
 func attack_animation_complete():#не общий
 	emit_signal("attack_completed")
+func ability_animation_complete():#не общий
+	emit_signal("ability_completed")
+
+func death():
+	if ai_navigation_component.current_action != null:
+		ai_navigation_component.current_action = null
+	if squad != null:
+		squad.unit_died(self)
+	hitbox_component.get_child(0).call_deferred("set_disabled", true)
+	physic_state = PhysicState.DEATH
+	velocity = Vector2.ZERO
+	if anim_tree.tree_root != null:
+		await death_complete
+		call_deferred("queue_free")
+	else:
+		call_deferred("queue_free")
 
 #################################### RETURN ####################################
 func get_actions() -> Array: #у каждого юнита свои действия
@@ -107,9 +174,10 @@ func get_hitbox() -> HitboxComponent:
 	return hitbox_component
 func get_enemy_detector() -> Area2D:
 	return enemy_detector
-
-func get_attack_component() -> AttackComponent:#не общий
-	return attack_component
+func get_ability_timer() -> Timer:
+	return ability_timer
+func get_attack_area() -> Area2D:
+	return attack_area
 
 func get_health() -> float:
 	return health_component.health

@@ -9,6 +9,7 @@ func get_priority() -> int:
 
 func one_perform():
 	ai_navigation_component.set_target_position(squad.get_squad_position())
+	ai_navigation_component.target_desired_distance = 20
 
 func perform():
 	if not agent.navigation_is_valid():

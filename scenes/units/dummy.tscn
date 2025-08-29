@@ -35,7 +35,7 @@ position = Vector2(0, -9)
 shape = SubResource("CircleShape2D_3aumn")
 
 [node name="HealthComponent" parent="." index="6"]
-max_health = 3.0
+max_health = 1000.0
 
 [node name="HitboxComponent" parent="." index="7"]
 position = Vector2(0, -9)

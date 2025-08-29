@@ -6,7 +6,7 @@ class_name HitboxComponent
 
 func take_attack(attack: Attack):
 	if health_component:
-		health_component.decrease_health(attack.damage)
+		health_component.decrease_health(attack)
 	
 	if agent_is_pushes_away:
 		var agent: Unit = get_parent()
