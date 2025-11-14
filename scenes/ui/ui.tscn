@@ -1,0 +1,165 @@
+[gd_scene load_steps=15 format=3 uid="uid://cnylm4ca0xb5c"]
+
+[ext_resource type="Texture2D" uid="uid://7jp4c6kij74f" path="res://sprites/ui/interfeis.png" id="1_u7n8c"]
+[ext_resource type="Script" uid="uid://b0lnoiqp37lif" path="res://scripts/ui/scrolls.gd" id="2_f5cxw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5cxw"]
+atlas = ExtResource("1_u7n8c")
+region = Rect2(145, 188, 45, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7n8c"]
+atlas = ExtResource("1_u7n8c")
+region = Rect2(0, 0, 68, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aac20"]
+atlas = ExtResource("1_u7n8c")
+region = Rect2(110, 0, 14, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vp6q"]
+atlas = ExtResource("1_u7n8c")
+region = Rect2(166, 0, 14, 73)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g5kmx"]
+atlas = ExtResource("1_u7n8c")
+region = Rect2(96, 0, 14, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jcn1r"]
+atlas = ExtResource("1_u7n8c")
+region = Rect2(152, 0, 14, 73)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dwhk"]
+atlas = ExtResource("1_u7n8c")
+region = Rect2(82, 0, 14, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uegxj"]
+atlas = ExtResource("1_u7n8c")
+region = Rect2(138, 0, 14, 73)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pfayw"]
+atlas = ExtResource("1_u7n8c")
+region = Rect2(68, 0, 14, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y220t"]
+atlas = ExtResource("1_u7n8c")
+region = Rect2(124, 0, 14, 73)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kltc"]
+atlas = ExtResource("1_u7n8c")
+region = Rect2(0, 193, 78, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hl07w"]
+atlas = ExtResource("1_u7n8c")
+region = Rect2(0, 246, 57, 29)
+
+[node name="ui" type="CanvasLayer"]
+
+[node name="Twich" type="TextureRect" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -45.0
+offset_top = -43.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(3, 3)
+pivot_offset = Vector2(45, 43)
+texture = SubResource("AtlasTexture_f5cxw")
+
+[node name="URCorner" type="VBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -68.0
+offset_bottom = 56.0
+grow_horizontal = 0
+scale = Vector2(3, 3)
+pivot_offset = Vector2(68, 0)
+theme_override_constants/separation = -3
+
+[node name="Map" type="TextureRect" parent="URCorner"]
+layout_mode = 2
+texture = SubResource("AtlasTexture_u7n8c")
+
+[node name="Scrolls" type="HBoxContainer" parent="URCorner"]
+layout_direction = 3
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 0
+script = ExtResource("2_f5cxw")
+
+[node name="Spacer" type="Control" parent="URCorner/Scrolls"]
+custom_minimum_size = Vector2(3, 0)
+layout_mode = 2
+
+[node name="Skeleton" type="TextureButton" parent="URCorner/Scrolls"]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_aac20")
+
+[node name="SkeletonScrolls" type="TextureRect" parent="URCorner/Scrolls/Skeleton"]
+visible = false
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 73.0
+texture = SubResource("AtlasTexture_7vp6q")
+
+[node name="Golem" type="TextureButton" parent="URCorner/Scrolls"]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_g5kmx")
+
+[node name="GolemScrolls" type="TextureRect" parent="URCorner/Scrolls/Golem"]
+visible = false
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 73.0
+texture = SubResource("AtlasTexture_jcn1r")
+
+[node name="Armor" type="TextureButton" parent="URCorner/Scrolls"]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_0dwhk")
+
+[node name="ArmorScrolls" type="TextureRect" parent="URCorner/Scrolls/Armor"]
+visible = false
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 73.0
+texture = SubResource("AtlasTexture_uegxj")
+
+[node name="Plant" type="TextureButton" parent="URCorner/Scrolls"]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_pfayw")
+
+[node name="PlantScrolls" type="TextureRect" parent="URCorner/Scrolls/Plant"]
+visible = false
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 73.0
+texture = SubResource("AtlasTexture_y220t")
+
+[node name="Rock" type="TextureRect" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+offset_right = 78.0
+offset_bottom = -40.0
+grow_vertical = 0
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_4kltc")
+stretch_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+offset_left = 394.5
+offset_top = 453.0
+offset_right = 434.5
+offset_bottom = 493.0
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer"]
+layout_mode = 2
+texture = SubResource("AtlasTexture_hl07w")
+
+[connection signal="pressed" from="URCorner/Scrolls/Skeleton" to="URCorner/Scrolls" method="_on_skeleton_pressed"]
+[connection signal="pressed" from="URCorner/Scrolls/Golem" to="URCorner/Scrolls" method="_on_golem_pressed"]
+[connection signal="pressed" from="URCorner/Scrolls/Armor" to="URCorner/Scrolls" method="_on_armor_pressed"]
+[connection signal="pressed" from="URCorner/Scrolls/Plant" to="URCorner/Scrolls" method="_on_plant_pressed"]

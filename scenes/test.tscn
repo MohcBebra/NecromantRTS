@@ -39,7 +39,7 @@ z_as_relative = false
 y_sort_enabled = true
 
 [node name="RedSquad" parent="RedSquads" instance=ExtResource("4_j5jx5")]
-position = Vector2(-74, -47)
+position = Vector2(-80, -50)
 
 [node name="BlueSquads" type="Node2D" parent="."]
 z_as_relative = false
