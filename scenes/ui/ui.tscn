@@ -1,7 +1,8 @@
-[gd_scene load_steps=15 format=3 uid="uid://cnylm4ca0xb5c"]
+[gd_scene load_steps=18 format=3 uid="uid://cnylm4ca0xb5c"]
 
 [ext_resource type="Texture2D" uid="uid://7jp4c6kij74f" path="res://sprites/ui/interfeis.png" id="1_u7n8c"]
 [ext_resource type="Script" uid="uid://b0lnoiqp37lif" path="res://scripts/ui/scrolls.gd" id="2_f5cxw"]
+[ext_resource type="Script" uid="uid://cfjx84qmw3a2" path="res://scripts/ui/attitude.gd" id="3_aac20"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f5cxw"]
 atlas = ExtResource("1_u7n8c")
@@ -46,6 +47,12 @@ region = Rect2(124, 0, 14, 73)
 [sub_resource type="AtlasTexture" id="AtlasTexture_4kltc"]
 atlas = ExtResource("1_u7n8c")
 region = Rect2(0, 193, 78, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swkix"]
+atlas = ExtResource("1_u7n8c")
+region = Rect2(57, 264, 57, 11)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hc5d0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hl07w"]
 atlas = ExtResource("1_u7n8c")
@@ -149,13 +156,38 @@ scale = Vector2(3, 3)
 texture = SubResource("AtlasTexture_4kltc")
 stretch_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
-offset_left = 394.5
-offset_top = 453.0
-offset_right = 434.5
-offset_bottom = 493.0
+[node name="DCCorner" type="VBoxContainer" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -28.5
+offset_top = -40.0
+offset_right = 28.5
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(3, 3)
+pivot_offset = Vector2(28.5, 40)
+theme_override_constants/separation = 0
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer"]
+[node name="Attitude" type="TextureRect" parent="DCCorner"]
+layout_mode = 2
+texture = SubResource("AtlasTexture_swkix")
+script = ExtResource("3_aac20")
+
+[node name="HSlider" type="HSlider" parent="DCCorner/Attitude"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+offset_left = 1.16667
+offset_top = 1.66667
+offset_right = 83.1667
+offset_bottom = 17.6667
+scale = Vector2(0.5, 0.5)
+theme_override_styles/slider = SubResource("StyleBoxEmpty_hc5d0")
+max_value = 4.0
+
+[node name="UnitCommands" type="TextureRect" parent="DCCorner"]
 layout_mode = 2
 texture = SubResource("AtlasTexture_hl07w")
 
@@ -163,3 +195,4 @@ texture = SubResource("AtlasTexture_hl07w")
 [connection signal="pressed" from="URCorner/Scrolls/Golem" to="URCorner/Scrolls" method="_on_golem_pressed"]
 [connection signal="pressed" from="URCorner/Scrolls/Armor" to="URCorner/Scrolls" method="_on_armor_pressed"]
 [connection signal="pressed" from="URCorner/Scrolls/Plant" to="URCorner/Scrolls" method="_on_plant_pressed"]
+[connection signal="value_changed" from="DCCorner/Attitude/HSlider" to="DCCorner/Attitude" method="_on_h_slider_value_changed"]
