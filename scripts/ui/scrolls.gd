@@ -1,23 +1,15 @@
 extends HBoxContainer
 
-@onready var button_skeleton: TextureButton
-@onready var skeleton_scrolls: TextureRect
-@onready var button_golem: TextureButton
-@onready var golem_scrolls: TextureRect
-@onready var button_armor: TextureButton
-@onready var armor_scrolls: TextureRect
-@onready var button_plant: TextureButton
-@onready var plant_scrolls: TextureRect
+@onready var button_skeleton: TextureButton = $Skeleton
+@onready var skeleton_scrolls: TextureRect = $Skeleton/SkeletonScrolls
+@onready var button_armor: TextureButton = $Armor
+@onready var armor_scrolls: TextureRect = $Armor/ArmorScrolls
+@onready var button_plant: TextureButton = $Plant
+@onready var plant_scrolls: TextureRect = $Plant/PlantScrolls
+@onready var button_golem: TextureButton = $Golem
+@onready var golem_scrolls: TextureRect = $Golem/GolemScrolls
 
-func _ready() -> void:
-	button_skeleton = $Skeleton
-	skeleton_scrolls = $Skeleton/SkeletonScrolls
-	button_golem = $Golem
-	golem_scrolls = $Golem/GolemScrolls
-	button_armor = $Armor
-	armor_scrolls = $Armor/ArmorScrolls
-	button_plant = $Plant
-	plant_scrolls = $Plant/PlantScrolls
+
 
 
 func _on_skeleton_pressed() -> void:
@@ -43,3 +35,12 @@ func _on_plant_pressed() -> void:
 		plant_scrolls.visible = false
 	else:
 		plant_scrolls.visible = true
+
+
+func _on_texture_button_button_down() -> void:
+	#var button: TextureButton = get_node(button_path)
+	print($Golem/GolemScrolls/MarginContainer/ScrollContainer/VBoxContainer/TextureButton)
+	var button: TextureButton = $Golem/GolemScrolls/MarginContainer/ScrollContainer/VBoxContainer/TextureButton
+	var sprite_on_mouse: Sprite2D = get_parent().get_parent().get_node("SpriteOnMouse")
+	sprite_on_mouse.texture = button.texture_normal
+	print(button.texture_normal)
