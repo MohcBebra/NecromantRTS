@@ -1,9 +1,9 @@
-[gd_scene load_steps=21 format=3 uid="uid://cnylm4ca0xb5c"]
+[gd_scene load_steps=20 format=3 uid="uid://cnylm4ca0xb5c"]
 
-[ext_resource type="Script" uid="uid://dpgbv6hctoug2" path="res://scripts/ui/ui.gd" id="1_0dwhk"]
 [ext_resource type="Texture2D" uid="uid://7jp4c6kij74f" path="res://sprites/ui/interfeis.png" id="1_u7n8c"]
 [ext_resource type="Script" uid="uid://b0lnoiqp37lif" path="res://scripts/ui/scrolls.gd" id="2_f5cxw"]
 [ext_resource type="Script" uid="uid://cfjx84qmw3a2" path="res://scripts/ui/attitude.gd" id="3_aac20"]
+[ext_resource type="PackedScene" uid="uid://cr7dg5y6c7epn" path="res://scenes/ui/units_list.tscn" id="4_pfayw"]
 [ext_resource type="Script" uid="uid://ch31rkyqbdsr3" path="res://scripts/ui/sprite_on_mouse.gd" id="5_pfayw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f5cxw"]
@@ -29,10 +29,6 @@ region = Rect2(96, 0, 14, 15)
 [sub_resource type="AtlasTexture" id="AtlasTexture_jcn1r"]
 atlas = ExtResource("1_u7n8c")
 region = Rect2(152, 0, 14, 73)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hc5d0"]
-atlas = ExtResource("1_u7n8c")
-region = Rect2(104, 137, 11, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0dwhk"]
 atlas = ExtResource("1_u7n8c")
@@ -65,7 +61,6 @@ atlas = ExtResource("1_u7n8c")
 region = Rect2(0, 246, 57, 29)
 
 [node name="ui" type="CanvasLayer"]
-script = ExtResource("1_0dwhk")
 
 [node name="Twich" type="TextureRect" parent="."]
 anchors_preset = 3
@@ -118,41 +113,27 @@ offset_right = 14.0
 offset_bottom = 73.0
 texture = SubResource("AtlasTexture_7vp6q")
 
+[node name="UnitsList" parent="URCorner/Scrolls/Skeleton/SkeletonScrolls" instance=ExtResource("4_pfayw")]
+layout_mode = 1
+offset_right = 0.0
+offset_bottom = 0.0
+race = 1
+
 [node name="Golem" type="TextureButton" parent="URCorner/Scrolls"]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_g5kmx")
 
 [node name="GolemScrolls" type="TextureRect" parent="URCorner/Scrolls/Golem"]
+visible = false
 layout_mode = 0
 offset_right = 14.0
 offset_bottom = 73.0
 texture = SubResource("AtlasTexture_jcn1r")
 
-[node name="MarginContainer" type="MarginContainer" parent="URCorner/Scrolls/Golem/GolemScrolls"]
+[node name="UnitsList" parent="URCorner/Scrolls/Golem/GolemScrolls" instance=ExtResource("4_pfayw")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 1
-theme_override_constants/margin_top = 17
-theme_override_constants/margin_bottom = 3
-
-[node name="ScrollContainer" type="ScrollContainer" parent="URCorner/Scrolls/Golem/GolemScrolls/MarginContainer"]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="URCorner/Scrolls/Golem/GolemScrolls/MarginContainer/ScrollContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/separation = 2
-
-[node name="TextureButton" type="TextureButton" parent="URCorner/Scrolls/Golem/GolemScrolls/MarginContainer/ScrollContainer/VBoxContainer"]
-layout_mode = 2
-toggle_mode = true
-texture_normal = SubResource("AtlasTexture_hc5d0")
-stretch_mode = 3
+offset_right = 0.0
+offset_bottom = 0.0
 
 [node name="Armor" type="TextureButton" parent="URCorner/Scrolls"]
 layout_mode = 2
@@ -165,6 +146,12 @@ offset_right = 14.0
 offset_bottom = 73.0
 texture = SubResource("AtlasTexture_uegxj")
 
+[node name="UnitsList" parent="URCorner/Scrolls/Armor/ArmorScrolls" instance=ExtResource("4_pfayw")]
+layout_mode = 1
+offset_right = 0.0
+offset_bottom = 0.0
+race = 2
+
 [node name="Plant" type="TextureButton" parent="URCorner/Scrolls"]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_pfayw")
@@ -175,6 +162,12 @@ layout_mode = 0
 offset_right = 14.0
 offset_bottom = 73.0
 texture = SubResource("AtlasTexture_y220t")
+
+[node name="UnitsList" parent="URCorner/Scrolls/Plant/PlantScrolls" instance=ExtResource("4_pfayw")]
+layout_mode = 1
+offset_right = 0.0
+offset_bottom = 0.0
+race = 3
 
 [node name="Rock" type="TextureRect" parent="."]
 anchors_preset = 2
@@ -230,7 +223,6 @@ script = ExtResource("5_pfayw")
 
 [connection signal="pressed" from="URCorner/Scrolls/Skeleton" to="URCorner/Scrolls" method="_on_skeleton_pressed"]
 [connection signal="pressed" from="URCorner/Scrolls/Golem" to="URCorner/Scrolls" method="_on_golem_pressed"]
-[connection signal="button_down" from="URCorner/Scrolls/Golem/GolemScrolls/MarginContainer/ScrollContainer/VBoxContainer/TextureButton" to="URCorner/Scrolls" method="_on_texture_button_button_down"]
 [connection signal="pressed" from="URCorner/Scrolls/Armor" to="URCorner/Scrolls" method="_on_armor_pressed"]
 [connection signal="pressed" from="URCorner/Scrolls/Plant" to="URCorner/Scrolls" method="_on_plant_pressed"]
 [connection signal="value_changed" from="DCCorner/Attitude/HSlider" to="DCCorner/Attitude" method="_on_h_slider_value_changed"]
