@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://p8hvxg6e234a"]
+
+[ext_resource type="Texture2D" uid="uid://7jp4c6kij74f" path="res://sprites/ui/interfeis.png" id="1_comop"]
+
+[resource]
+atlas = ExtResource("1_comop")
+region = Rect2(0, 153, 77, 20)

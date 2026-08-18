@@ -17,7 +17,8 @@ func set_race(new_race: Race):
 	match race:
 		Race.GOLEM:
 			var units_sprites := [GOLEM_BUTTON]
-			add_buttons_to_container(units_sprites)
+			var units_ids := [0]
+			add_buttons_to_container(units_sprites, units_ids)
 		Race.SKELETON:
 			pass
 		Race.ARMOR:
@@ -25,10 +26,12 @@ func set_race(new_race: Race):
 		Race.PLANT:
 			pass
 
-func add_buttons_to_container(units_sprites: Array):
+func add_buttons_to_container(units_sprites: Array, units_ids: Array):
 	if v_box_container.get_children():
 		for c: Node2D in v_box_container.get_children():
 			c.queue_free()
+	
+	var i := 0
 	for sprite: Texture2D in units_sprites:
 		var texture_button := TextureButton.new()
 		texture_button.stretch_mode = TextureButton.STRETCH_KEEP_CENTERED
@@ -36,6 +39,7 @@ func add_buttons_to_container(units_sprites: Array):
 		texture_button.texture_normal = sprite
 		if is_instance_valid(get_parent().get_parent().get_parent()):
 			var scrolls: Control = get_parent().get_parent().get_parent()
-			texture_button.button_down.connect(scrolls._on_unit_button_down.bind(texture_button))
-			texture_button.button_up.connect(scrolls._on_unit_button_up)
+			texture_button.button_down.connect(scrolls._on_unit_button_down.bind(units_ids[i]))
+			texture_button.button_up.connect(scrolls._on_unit_button_up.bind(units_ids[i]))
 		v_box_container.add_child(texture_button)
+		i += 1
