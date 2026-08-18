@@ -1,8 +1,10 @@
-[gd_scene load_steps=20 format=3 uid="uid://cnylm4ca0xb5c"]
+[gd_scene load_steps=21 format=3 uid="uid://cnylm4ca0xb5c"]
 
 [ext_resource type="Texture2D" uid="uid://7jp4c6kij74f" path="res://sprites/ui/interfeis.png" id="1_u7n8c"]
 [ext_resource type="Script" uid="uid://b0lnoiqp37lif" path="res://scripts/ui/scrolls.gd" id="2_f5cxw"]
 [ext_resource type="Script" uid="uid://cfjx84qmw3a2" path="res://scripts/ui/attitude.gd" id="3_aac20"]
+[ext_resource type="Script" uid="uid://svo8h4jrwfid" path="res://scripts/ui/rock.gd" id="4_7vp6q"]
+[ext_resource type="Texture2D" uid="uid://cgt5lxd1sdcxu" path="res://resources/rock0.tres" id="4_jcn1r"]
 [ext_resource type="PackedScene" uid="uid://cr7dg5y6c7epn" path="res://scenes/ui/units_list.tscn" id="4_pfayw"]
 [ext_resource type="Script" uid="uid://ch31rkyqbdsr3" path="res://scripts/ui/sprite_on_mouse.gd" id="5_pfayw"]
 
@@ -45,10 +47,6 @@ region = Rect2(68, 0, 14, 15)
 [sub_resource type="AtlasTexture" id="AtlasTexture_y220t"]
 atlas = ExtResource("1_u7n8c")
 region = Rect2(124, 0, 14, 73)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4kltc"]
-atlas = ExtResource("1_u7n8c")
-region = Rect2(0, 193, 78, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_swkix"]
 atlas = ExtResource("1_u7n8c")
@@ -178,8 +176,18 @@ offset_right = 78.0
 offset_bottom = -40.0
 grow_vertical = 0
 scale = Vector2(3, 3)
-texture = SubResource("AtlasTexture_4kltc")
+texture = ExtResource("4_jcn1r")
 stretch_mode = 2
+script = ExtResource("4_7vp6q")
+
+[node name="DropZone" type="MarginContainer" parent="Rock"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 17
 
 [node name="DCCorner" type="VBoxContainer" parent="."]
 anchors_preset = 7
@@ -225,4 +233,6 @@ script = ExtResource("5_pfayw")
 [connection signal="pressed" from="URCorner/Scrolls/Golem" to="URCorner/Scrolls" method="_on_golem_pressed"]
 [connection signal="pressed" from="URCorner/Scrolls/Armor" to="URCorner/Scrolls" method="_on_armor_pressed"]
 [connection signal="pressed" from="URCorner/Scrolls/Plant" to="URCorner/Scrolls" method="_on_plant_pressed"]
+[connection signal="mouse_entered" from="Rock/DropZone" to="Rock" method="_on_drop_zone_mouse_entered"]
+[connection signal="mouse_exited" from="Rock/DropZone" to="Rock" method="_on_drop_zone_mouse_exited"]
 [connection signal="value_changed" from="DCCorner/Attitude/HSlider" to="DCCorner/Attitude" method="_on_h_slider_value_changed"]
