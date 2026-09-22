@@ -1,11 +1,11 @@
 extends GoapAction
 class_name MoveToSquadTarget
 
+func _start_set_own_priority():
+	priority = 3
+
 func get_conditions() -> Array:
 	return [["squad_has_target", true]]
-
-func get_priority() -> int:
-	return 2
 
 func one_perform():
 	ai_navigation_component.set_target_position(squad.get_squad_target().global_position)

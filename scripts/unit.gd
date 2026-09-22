@@ -16,11 +16,10 @@ signal ability_completed
 @onready var ai_navigation_component: AiNavigationComponent = $AiNavigationComponent
 @onready var stun_timer: Timer = $StunTimer
 @onready var ability_timer: Timer = $AbilityTimer
+@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var team_circle: Sprite2D = $team_circle
 var attack_in_area_component: AttackInAreaComponent = null
 var friend_detector: Area2D = null
-
-@onready var sprite: Sprite2D = $Sprite2D
-@onready var team_circle: Sprite2D = $team_circle
 
 var squad: Squad = null
 
@@ -33,12 +32,20 @@ var target_enemy: Unit = null
 enum UnitType {MELEE, RANGED}
 @export var unit_type: UnitType = UnitType.MELEE
 
+@export var aggression: int = 2:
+	set = set_agression
+
+func set_agression(new_agression: int):
+	aggression = new_agression
+	if sprite_2d:
+		sprite_2d.modulate = Color(new_agression / 2.0, 1.0, 1.0, 1.0)
+
 func _ready():
-	team_circle.scale.x = roundf(float(sprite.texture.get_width()) / float(sprite.hframes) / 20.0)
+	team_circle.scale.x = roundf(float(sprite_2d.texture.get_width()) / float(sprite_2d.hframes) / 20.0)
 	
 	if get_parent().get_parent() is Squad:
 		squad = get_parent().get_parent()
-		match squad.squad_team:
+		match squad.team:
 			0:
 				set_collision_layer_value(3, true)
 				hitbox_component.set_collision_layer_value(3, true)
@@ -68,12 +75,12 @@ func _physics_process(_delta: float):
 				velocity -= velocity.normalized() * 10 # * коэффициент трения * ускорение свободного падения
 	move_and_slide()
 	
-	additional_physics_peocess()
+	additional_physics_process()
 
-func additional_physics_peocess():
+func additional_physics_process():
 	pass
 
-func move_along_the_path(): #физически вызывается действиями чтоб юнит двигался
+func move_along_the_path(): ## физически вызывается действиями чтоб юнит двигался
 	if ai_navigation_component.is_navigation_finished():
 		velocity = Vector2.ZERO
 		physic_state = PhysicState.IDLE
@@ -167,7 +174,7 @@ func death():
 		call_deferred("queue_free")
 
 #################################### RETURN ####################################
-func get_actions() -> Array: #у каждого юнита свои действия
+func get_actions() -> Array: ## у каждого юнита свои действия
 	return []
 
 func get_hitbox() -> HitboxComponent:

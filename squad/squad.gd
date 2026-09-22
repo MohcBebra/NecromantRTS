@@ -6,10 +6,10 @@ signal squad_target_changed(squad_target: Node2D)
 signal squad_near_enemies_changed(near_enemies: Array)
 signal squad_old_enemies_coords_changed(old_enemies_coords: Dictionary)
 
-@onready var units: Array = $Units.get_children()
+@onready var units: Node2D = $Units
 
-enum SquadTeam {RED, BLUE}
-@export var squad_team := SquadTeam.RED
+enum TEAM {RED, BLUE}
+@export var team := TEAM.RED
 
 var squad_position: Vector2
 var squad_target: Node2D
@@ -17,15 +17,15 @@ var squad_target: Node2D
 var near_enemies: Array
 var old_enemies_coords: Dictionary[Vector2, int]
 
-var squad_is_active: bool = true
+var squad_is_active: bool = false
 
 func _ready(): #начальная настройка юнитов
-	for u: Unit in units:
-		var ed: Area2D = u.get_enemy_detector()
-		ed.body_entered.connect(Callable(unit_detect_enemy))
-		ed.body_exited.connect(Callable(unit_undetect_enemy))
-		
-		u.global_position += Vector2(randi_range(-10,10), randi_range(-10,10))
+	#for u: Unit in units.get_children():
+		#var ed: Area2D = u.get_enemy_detector()
+		#ed.body_entered.connect(Callable(unit_detect_enemy))
+		#ed.body_exited.connect(Callable(unit_undetect_enemy))
+		#
+		#u.global_position += Vector2(randi_range(-10,10), randi_range(-10,10))
 	
 	squad_position = self.global_position
 
@@ -39,6 +39,17 @@ func  _physics_process(_delta: float):
 		if squad_target.is_queued_for_deletion() or squad_target.physic_state == PhysicState.DEATH:
 			squad_target = null
 			emit_signal("squad_target_changed", squad_target)
+
+func add_unit(unit_id: int):
+	var unit_scene: PackedScene = load(Constants.UNIT_SCENES.get(unit_id))
+	var unit: Unit = unit_scene.instantiate()
+	
+	unit.global_position += Vector2(randi_range(-10,10), 30.0)
+	units.add_child(unit)
+	
+	var ed: Area2D = unit.get_enemy_detector()
+	ed.body_entered.connect(Callable(unit_detect_enemy))
+	ed.body_exited.connect(Callable(unit_undetect_enemy))
 
 ################################### CHANGES ####################################
 func change_squad_position(coords: Vector2): #движение отряда
@@ -73,8 +84,8 @@ func unit_undetect_enemy(body: Unit):
 	old_enemies_coords[body.global_position] = 100
 	emit_signal("squad_old_enemies_coords_changed", old_enemies_coords)
 
-func unit_died(dead_unit: Unit):
-	units.erase(dead_unit)
+func unit_died(_dead_unit: Unit):
+	#units.erase(dead_unit)
 	if units.is_empty():
 		squad_is_active = false
 		$squad_target.visible = false
@@ -83,7 +94,7 @@ func unit_died(dead_unit: Unit):
 
 #################################### RETURN ####################################
 func get_units() -> Array:
-	return units
+	return units.get_children()
 
 func get_squad_position() -> Vector2:
 	return squad_position
@@ -93,6 +104,3 @@ func get_squad_target() -> Node2D:
 
 func get_near_enemies() -> Array:
 	return near_enemies
-
-func is_squad_active() -> bool:
-	return squad_is_active

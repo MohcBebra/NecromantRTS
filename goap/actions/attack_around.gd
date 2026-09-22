@@ -1,11 +1,11 @@
 extends GoapAction
 class_name AttackAround
 
+func _start_set_own_priority():
+	priority = 4
+
 func get_conditions() -> Array:
 	return [["enemy_in_attack_area", true]]
-
-func get_priority() -> int:
-	return 4
 
 var best_enemy: Unit
 

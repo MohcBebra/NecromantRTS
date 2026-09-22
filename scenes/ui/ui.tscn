@@ -1,16 +1,13 @@
-[gd_scene load_steps=21 format=3 uid="uid://cnylm4ca0xb5c"]
+[gd_scene load_steps=23 format=3 uid="uid://cnylm4ca0xb5c"]
 
+[ext_resource type="Script" uid="uid://4hhwxtwouk1d" path="res://scripts/ui/ui.gd" id="1_jcn1r"]
 [ext_resource type="Texture2D" uid="uid://7jp4c6kij74f" path="res://sprites/ui/interfeis.png" id="1_u7n8c"]
 [ext_resource type="Script" uid="uid://b0lnoiqp37lif" path="res://scripts/ui/scrolls.gd" id="2_f5cxw"]
-[ext_resource type="Script" uid="uid://cfjx84qmw3a2" path="res://scripts/ui/attitude.gd" id="3_aac20"]
-[ext_resource type="Script" uid="uid://svo8h4jrwfid" path="res://scripts/ui/rock.gd" id="4_7vp6q"]
-[ext_resource type="Texture2D" uid="uid://cgt5lxd1sdcxu" path="res://resources/rock0.tres" id="4_jcn1r"]
+[ext_resource type="Script" uid="uid://cfjx84qmw3a2" path="res://scripts/ui/agression.gd" id="3_aac20"]
 [ext_resource type="PackedScene" uid="uid://cr7dg5y6c7epn" path="res://scenes/ui/units_list.tscn" id="4_pfayw"]
+[ext_resource type="PackedScene" uid="uid://ciutb0pb8rgfn" path="res://scenes/ui/rock.tscn" id="5_7vp6q"]
 [ext_resource type="Script" uid="uid://ch31rkyqbdsr3" path="res://scripts/ui/sprite_on_mouse.gd" id="5_pfayw"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f5cxw"]
-atlas = ExtResource("1_u7n8c")
-region = Rect2(145, 188, 45, 43)
+[ext_resource type="Texture2D" uid="uid://12wv3c6lo1e7" path="res://resources/agression_res/agression2.tres" id="6_jcn1r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u7n8c"]
 atlas = ExtResource("1_u7n8c")
@@ -48,9 +45,9 @@ region = Rect2(68, 0, 14, 15)
 atlas = ExtResource("1_u7n8c")
 region = Rect2(124, 0, 14, 73)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_swkix"]
-atlas = ExtResource("1_u7n8c")
-region = Rect2(57, 264, 57, 11)
+[sub_resource type="CanvasTexture" id="CanvasTexture_pfayw"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_7vp6q"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hc5d0"]
 
@@ -58,28 +55,19 @@ region = Rect2(57, 264, 57, 11)
 atlas = ExtResource("1_u7n8c")
 region = Rect2(0, 246, 57, 29)
 
-[node name="ui" type="CanvasLayer"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5cxw"]
+atlas = ExtResource("1_u7n8c")
+region = Rect2(145, 188, 45, 43)
 
-[node name="Twich" type="TextureRect" parent="."]
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -45.0
-offset_top = -43.0
-grow_horizontal = 0
-grow_vertical = 0
-scale = Vector2(3, 3)
-pivot_offset = Vector2(45, 43)
-texture = SubResource("AtlasTexture_f5cxw")
+[node name="ui" type="CanvasLayer" groups=["ui"]]
+script = ExtResource("1_jcn1r")
 
 [node name="URCorner" type="VBoxContainer" parent="."]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -68.0
-offset_bottom = 56.0
+offset_bottom = 68.0
 grow_horizontal = 0
 scale = Vector2(3, 3)
 pivot_offset = Vector2(68, 0)
@@ -167,29 +155,40 @@ offset_right = 0.0
 offset_bottom = 0.0
 race = 3
 
-[node name="Rock" type="TextureRect" parent="."]
+[node name="RockContainer" type="VBoxContainer" parent="."]
+visible = false
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -60.0
-offset_right = 78.0
-offset_bottom = -40.0
 grow_vertical = 0
 scale = Vector2(3, 3)
-texture = ExtResource("4_jcn1r")
-stretch_mode = 2
-script = ExtResource("4_7vp6q")
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 2
 
-[node name="DropZone" type="MarginContainer" parent="Rock"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 17
+[node name="RockButtons" type="HSplitContainer" parent="RockContainer"]
+layout_mode = 2
+split_offset = 100
+dragging_enabled = false
 
-[node name="DCCorner" type="VBoxContainer" parent="."]
+[node name="AddRockButton" type="TextureButton" parent="RockContainer/RockButtons"]
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+texture_normal = SubResource("CanvasTexture_pfayw")
+stretch_mode = 4
+
+[node name="DelRockButton" type="TextureButton" parent="RockContainer/RockButtons"]
+self_modulate = Color(1, 0.202845, 0.232398, 1)
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+texture_normal = SubResource("CanvasTexture_7vp6q")
+stretch_mode = 4
+
+[node name="Rock" parent="RockContainer" instance=ExtResource("5_7vp6q")]
+layout_mode = 2
+
+[node name="UnitSettings" type="VBoxContainer" parent="."]
+visible = false
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -204,12 +203,12 @@ scale = Vector2(3, 3)
 pivot_offset = Vector2(28.5, 40)
 theme_override_constants/separation = 0
 
-[node name="Attitude" type="TextureRect" parent="DCCorner"]
+[node name="Aggression" type="TextureRect" parent="UnitSettings"]
 layout_mode = 2
-texture = SubResource("AtlasTexture_swkix")
+texture = ExtResource("6_jcn1r")
 script = ExtResource("3_aac20")
 
-[node name="HSlider" type="HSlider" parent="DCCorner/Attitude"]
+[node name="HSlider" type="HSlider" parent="UnitSettings/Aggression"]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 offset_left = 1.16667
@@ -219,20 +218,38 @@ offset_bottom = 17.6667
 scale = Vector2(0.5, 0.5)
 theme_override_styles/slider = SubResource("StyleBoxEmpty_hc5d0")
 max_value = 4.0
+value = 2.0
 
-[node name="UnitCommands" type="TextureRect" parent="DCCorner"]
+[node name="UnitCommands" type="TextureRect" parent="UnitSettings"]
 layout_mode = 2
 texture = SubResource("AtlasTexture_hl07w")
 
 [node name="SpriteOnMouse" type="Sprite2D" parent="."]
-position = Vector2(792, 244)
 scale = Vector2(5, 5)
 script = ExtResource("5_pfayw")
+
+[node name="DRCorner" type="HBoxContainer" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -45.0
+offset_top = -43.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(3, 3)
+pivot_offset = Vector2(45, 43)
+alignment = 2
+
+[node name="Twich" type="TextureRect" parent="DRCorner"]
+layout_mode = 2
+texture = SubResource("AtlasTexture_f5cxw")
 
 [connection signal="pressed" from="URCorner/Scrolls/Skeleton" to="URCorner/Scrolls" method="_on_skeleton_pressed"]
 [connection signal="pressed" from="URCorner/Scrolls/Golem" to="URCorner/Scrolls" method="_on_golem_pressed"]
 [connection signal="pressed" from="URCorner/Scrolls/Armor" to="URCorner/Scrolls" method="_on_armor_pressed"]
 [connection signal="pressed" from="URCorner/Scrolls/Plant" to="URCorner/Scrolls" method="_on_plant_pressed"]
-[connection signal="mouse_entered" from="Rock/DropZone" to="Rock" method="_on_drop_zone_mouse_entered"]
-[connection signal="mouse_exited" from="Rock/DropZone" to="Rock" method="_on_drop_zone_mouse_exited"]
-[connection signal="value_changed" from="DCCorner/Attitude/HSlider" to="DCCorner/Attitude" method="_on_h_slider_value_changed"]
+[connection signal="button_down" from="RockContainer/RockButtons/AddRockButton" to="." method="_add_rock_button_button_down"]
+[connection signal="button_down" from="RockContainer/RockButtons/DelRockButton" to="." method="_del_rock_button_button_down"]
+[connection signal="value_changed" from="UnitSettings/Aggression/HSlider" to="UnitSettings/Aggression" method="_on_h_slider_value_changed"]

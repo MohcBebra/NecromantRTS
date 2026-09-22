@@ -22,21 +22,3 @@ func _on_armor_pressed() -> void:
 func _on_plant_pressed() -> void:
 	if plant_scrolls.visible == true: plant_scrolls.visible = false
 	else: plant_scrolls.visible = true
-
-
-func _on_unit_button_down(unit_id: int) -> void:
-	var sprite_on_mouse: Sprite2D = get_parent().get_parent().get_node("SpriteOnMouse")
-	var rock: TextureRect = get_parent().get_parent().get_node("Rock")
-	sprite_on_mouse.texture = UnitsID.units_id.get(unit_id)[1]
-	rock.modulate = Color(1.5, 1.5, 1.5)
-
-func _on_unit_button_up(unit_id: int) -> void:
-	var sprite_on_mouse: Sprite2D = get_parent().get_parent().get_node("SpriteOnMouse")
-	var rock: TextureRect = get_parent().get_parent().get_node("Rock")
-	
-	if rock.m_inside_drop_zone:
-		print(sprite_on_mouse.texture)
-		rock.add_unit(unit_id: int)
-	
-	sprite_on_mouse.texture = null
-	rock.modulate = Color(1.0, 1.0, 1.0)

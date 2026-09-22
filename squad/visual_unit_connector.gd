@@ -4,12 +4,10 @@ extends Line2D
 
 func _ready():
 	squad = get_parent()
-	if squad.squad_team == 0:
-		texture.gradient.colors[1] = Color(1, 0.3, 0.3, 1)
-		texture.gradient.colors[2] = Color(1, 0.3, 0.3, 0)
+	if squad.team == 0:
+		default_color = Color(1, 0.3, 0.3, 0.5)
 	else:
-		texture.gradient.colors[1] = Color(0.3, 0.3, 1, 1)
-		texture.gradient.colors[2] = Color(0.3, 0.3, 1, 0)
+		default_color = Color(0.3, 0.3, 1, 0.5)
 
 func _process(_delta: float):
 	var units: Array = squad.get_units().duplicate(true)

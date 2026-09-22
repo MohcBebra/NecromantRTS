@@ -18,7 +18,7 @@ func onready():
 	$AttackInAreaComponent/CollisionShape2D.disabled = true
 	if squad == null:
 		return
-	match squad.squad_team:
+	match squad.team:
 		0:
 			attack_in_area_component.set_collision_mask_value(4, true)
 			$CloseEnemyDetector.set_collision_mask_value(4, true)
@@ -28,7 +28,7 @@ func onready():
 			$CloseEnemyDetector.set_collision_mask_value(3, true)
 			friend_detector.set_collision_mask_value(4, true)
 
-func additional_physics_peocess():
+func additional_physics_process():
 	if is_instance_valid(target_enemy) and $FriendDetector/CollisionShape2D.disabled == false:
 		friend_detector.position = enemy_detector.position + (target_enemy.global_position.direction_to(global_position) * $FriendDetector/CollisionShape2D.shape.radius)
 
@@ -81,37 +81,27 @@ func _process(_delta: float):
 			if enemy_for_ability != null:
 				anim_tree["parameters/ability/blend_position"] = global_position.direction_to(enemy_for_ability.global_position).x
 
+
 func _close_enemy_detector_area_shape_entered(_area_rid: RID, area: HitboxComponent, _area_shape_index: int, _local_shape_index: int):
 	if not is_instance_valid(area): return
-	
 	close_enemies.append(area.get_parent())
 	ai_navigation_component.set_condition(["enemy_is_close", true])
-	
-	var melee_count: int = 0
-	for f: Unit in friends_behind:
-		if f.unit_type == 0:
-			melee_count += 1
-	if melee_count > (len(friends_behind) - melee_count):
-		ai_navigation_component.set_action_priority(4, 4)
-	else:
-		if len(near_enemies) > 1:
-			ai_navigation_component.set_action_priority(4, 4)
-		else:
-			ai_navigation_component.set_action_priority(4, 3)
-	
+	change_golem_ability_priority()
 	ai_navigation_component.choose_action()
 func _close_enemy_detector_area_shape_exited(_area_rid: RID, area: HitboxComponent, _area_shape_index: int, _local_shape_index: int):
 	if not is_instance_valid(area): return
 	close_enemies.erase(area.get_parent())
 	if close_enemies.is_empty():
 		ai_navigation_component.set_condition(["enemy_is_close", false])
-	
+	change_golem_ability_priority()
+
+func change_golem_ability_priority():
 	var melee_count: int = 0
 	for f: Unit in friends_behind:
 		if f.unit_type == 0:
 			melee_count += 1
 	if melee_count > (len(friends_behind) - melee_count):
-		ai_navigation_component.set_action_priority(4, 4)
+		ai_navigation_component.set_action_priority(4, 5)
 	else:
 		if len(near_enemies) > 1:
 			ai_navigation_component.set_action_priority(4, 4)

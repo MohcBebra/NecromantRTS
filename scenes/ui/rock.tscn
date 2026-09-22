@@ -1,0 +1,42 @@
+[gd_scene load_steps=4 format=3 uid="uid://ciutb0pb8rgfn"]
+
+[ext_resource type="Texture2D" uid="uid://dgsdu65owpne7" path="res://resources/rocks_res/rock2.tres" id="1_f7c5v"]
+[ext_resource type="Script" uid="uid://svo8h4jrwfid" path="res://scripts/ui/rock.gd" id="2_f7c5v"]
+[ext_resource type="Texture2D" uid="uid://yx77racjwd62" path="res://resources/golem_button.tres" id="3_f7c5v"]
+
+[node name="Rock" type="TextureRect"]
+offset_right = 77.0
+offset_bottom = 20.0
+texture = ExtResource("1_f7c5v")
+stretch_mode = 2
+script = ExtResource("2_f7c5v")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 17
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 1
+columns = 4
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/GridContainer"]
+layout_mode = 2
+texture = ExtResource("3_f7c5v")
+
+[node name="TextureRect2" type="TextureRect" parent="MarginContainer/GridContainer"]
+layout_mode = 2
+texture = ExtResource("3_f7c5v")
+
+[node name="TextureRect3" type="TextureRect" parent="MarginContainer/GridContainer"]
+layout_mode = 2
+texture = ExtResource("3_f7c5v")
+
+[node name="TextureRect4" type="TextureRect" parent="MarginContainer/GridContainer"]
+layout_mode = 2
+texture = ExtResource("3_f7c5v")

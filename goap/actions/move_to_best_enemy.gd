@@ -1,11 +1,11 @@
 extends GoapAction
 class_name MoveToBestEnemy
 
+func _start_set_own_priority():
+	priority = 3
+
 func get_conditions() -> Array:
 	return [["enemy_is_near", true]]
-
-func get_priority() -> int:
-	return 3
 
 var best_enemy: Unit
 

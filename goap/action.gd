@@ -7,8 +7,8 @@ var squad: Squad
 
 var priority: int = 1
 
-func _start_set_own_priority():
-	pass
+func _start_set_own_priority(): ## для начального приоритета действия
+	priority = 1
 
 func _enter(ai: AiNavigationComponent, a: Unit, s: Squad):
 	ai_navigation_component = ai
