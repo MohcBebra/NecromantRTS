@@ -23,7 +23,7 @@ func _physics_process(_delta: float):
 
 ############################## ДЕЙСТВИЯ #################################
 func choose_action():
-	if not squad.squad_is_active:
+	if not squad.is_active:
 		return
 	
 	if current_action != null:

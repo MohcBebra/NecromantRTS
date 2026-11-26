@@ -16,5 +16,9 @@ func add_squad(squad: Squad):
 			#squad.team = 1
 	squads.add_child(squad)
 
-func delete_squad(squad: Squad):
+func activate_all_squads():
+	for s: Squad in squads.get_children():
+		s.is_active = true
+
+func delete_squad(_squad: Squad): ## пока не придумал
 	pass

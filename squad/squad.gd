@@ -6,7 +6,8 @@ signal squad_target_changed(squad_target: Node2D)
 signal squad_near_enemies_changed(near_enemies: Array)
 signal squad_old_enemies_coords_changed(old_enemies_coords: Dictionary)
 
-@onready var units: Node2D = $Units
+@onready var units := $Units
+@onready var squad_ai: SquadAi = $SquadAi
 
 enum TEAM {RED, BLUE}
 @export var team := TEAM.RED
@@ -17,20 +18,20 @@ var squad_target: Node2D
 var near_enemies: Array
 var old_enemies_coords: Dictionary[Vector2, int]
 
-var squad_is_active: bool = false
+var is_active: bool = false:
+	set = set_is_active
 
-func _ready(): #начальная настройка юнитов
-	#for u: Unit in units.get_children():
-		#var ed: Area2D = u.get_enemy_detector()
-		#ed.body_entered.connect(Callable(unit_detect_enemy))
-		#ed.body_exited.connect(Callable(unit_undetect_enemy))
-		#
-		#u.global_position += Vector2(randi_range(-10,10), randi_range(-10,10))
-	
+func _ready():
 	squad_position = self.global_position
 
+func set_is_active(new_value: bool):
+	is_active = new_value
+	squad_ai.choose_action()
+	for u: Unit in units.get_children():
+		u.get_node("AiNavigationComponent").choose_action()
+
 func  _physics_process(_delta: float):
-	if not squad_is_active:
+	if not is_active:
 		return
 	
 	if is_instance_valid(squad_target):
@@ -86,8 +87,8 @@ func unit_undetect_enemy(body: Unit):
 
 func unit_died(_dead_unit: Unit):
 	#units.erase(dead_unit)
-	if units.is_empty():
-		squad_is_active = false
+	if units.get_child_count() == 0:
+		is_active = false
 		$squad_target.visible = false
 		$squad_pos.visible = false
 		print_debug("All units died. The SQUAD (", name, ") stops working from now.")

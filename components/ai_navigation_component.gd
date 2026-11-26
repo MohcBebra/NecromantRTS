@@ -40,6 +40,8 @@ func _physics_process(_delta: float):
 
 ############################## ДЕЙСТВИЯ #################################
 func choose_action():
+	if not squad.is_active:
+		return
 	if not is_instance_valid(agent) or actions.is_empty():
 		return
 	if agent.physic_state == PhysicState.STUN or agent.physic_state == PhysicState.DEATH or agent.physic_state == PhysicState.ABILITY:

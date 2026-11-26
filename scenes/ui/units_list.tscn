@@ -6,12 +6,12 @@
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -946.0
-offset_bottom = -467.0
+offset_right = -1279.0
+offset_bottom = -700.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 1
-theme_override_constants/margin_top = 17
+theme_override_constants/margin_top = 45
 theme_override_constants/margin_bottom = 3
 script = ExtResource("1_tbv83")
 

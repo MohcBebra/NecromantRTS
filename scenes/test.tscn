@@ -41,7 +41,8 @@ z_as_relative = false
 y_sort_enabled = true
 
 [node name="UndeadSpawner" parent="." instance=ExtResource("8_jcd4p")]
-position = Vector2(-49, 60)
+position = Vector2(-18, 32)
 
 [node name="UndeadSpawner2" parent="." instance=ExtResource("8_jcd4p")]
-position = Vector2(159, -4)
+position = Vector2(51, 33)
+team = 1

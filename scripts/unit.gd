@@ -169,9 +169,7 @@ func death():
 	velocity = Vector2.ZERO
 	if anim_tree.tree_root != null:
 		await death_complete
-		call_deferred("queue_free")
-	else:
-		call_deferred("queue_free")
+	call_deferred("queue_free")
 
 #################################### RETURN ####################################
 func get_actions() -> Array: ## у каждого юнита свои действия

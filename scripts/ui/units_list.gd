@@ -30,12 +30,13 @@ func add_buttons_to_container(units_ids: Array):
 	var i := 0
 	for idx: int in units_ids:
 		var texture_button := TextureButton.new()
-		texture_button.stretch_mode = TextureButton.STRETCH_KEEP_CENTERED
+		texture_button.custom_minimum_size = Vector2(33, 24)
+		texture_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 		texture_button.toggle_mode = true
 		texture_button.texture_normal = load(Constants.UNIT_BUTTON_TEXTURES[idx])
 		if is_instance_valid(get_parent().get_parent().get_parent()):
 			var ui: CanvasLayer = get_parent().get_parent().get_parent().get_parent().get_parent()
-			texture_button.button_down.connect(ui._on_unit_button_down.bind(units_ids[i]))
-			texture_button.button_up.connect(ui._on_unit_button_up.bind(units_ids[i]))
+			texture_button.button_down.connect(ui._on_unit_button_down.bind(units_ids[i], texture_button))
+			texture_button.button_up.connect(ui._on_unit_button_up.bind(units_ids[i], texture_button))
 		v_box_container.add_child(texture_button)
 		i += 1

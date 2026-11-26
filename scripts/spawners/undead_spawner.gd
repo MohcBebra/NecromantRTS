@@ -6,6 +6,7 @@ extends StaticBody2D
 @export var energy := 0:
 	set = set_energy
 @export var rocks: Array[Rock] = []
+@export var team = Squad.TEAM.RED
 
 func _ready() -> void:
 	energy = 500
