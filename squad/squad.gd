@@ -12,6 +12,8 @@ signal squad_old_enemies_coords_changed(old_enemies_coords: Dictionary)
 enum TEAM {RED, BLUE}
 @export var team := TEAM.RED
 
+@export var pre_units: Array[PreUnitMeta] ## сюда ресурсы юнитов сувать
+
 var squad_position: Vector2
 var squad_target: Node2D
 
@@ -23,6 +25,11 @@ var is_active: bool = false:
 
 func _ready():
 	squad_position = self.global_position
+	## если големы уже в скваде в дереве то добавить в реальных юнитов сквада, это для удобства тестов
+	#for child in get_children(): ## ДОБАВИТЬ КОД ДЛЯ СОЗДАНИЯ ЮНИТОВ ИЗ ЭКСПОРТНОЙ КАТЕГОРИИ
+		#if is_instance_of(child, Unit):
+			#var unit_id: int = 
+			#add_unit()
 
 func set_is_active(new_value: bool):
 	is_active = new_value

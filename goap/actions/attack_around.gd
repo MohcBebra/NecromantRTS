@@ -1,8 +1,9 @@
 extends GoapAction
 class_name AttackAround
 
-func _start_set_own_priority():
+func _set_own_parameters():
 	priority = 4
+	k_agression = 0.0
 
 func get_conditions() -> Array:
 	return [["enemy_in_attack_area", true]]

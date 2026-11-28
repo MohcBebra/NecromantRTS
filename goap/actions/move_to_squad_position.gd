@@ -1,8 +1,9 @@
 extends GoapAction
 class_name MoveToSquadPosition
 
-func _start_set_own_priority():
+func _set_own_parameters():
 	priority = 1
+	k_agression = -0.5
 
 func get_conditions() -> Array:
 	return []

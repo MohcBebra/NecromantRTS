@@ -1,8 +1,9 @@
 extends GoapAction
 class_name MoveToBestEnemy
 
-func _start_set_own_priority():
+func _set_own_parameters():
 	priority = 3
+	k_agression = 1.0
 
 func get_conditions() -> Array:
 	return [["enemy_is_near", true]]

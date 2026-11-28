@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://degkp2y61hy8l"]
+[gd_scene format=3 uid="uid://degkp2y61hy8l"]
 
 [ext_resource type="Script" uid="uid://4n3h8cy4nodm" path="res://squad/squad.gd" id="1_fkluq"]
 [ext_resource type="Script" uid="uid://bym4hfqdvj885" path="res://squad/squad_ai.gd" id="2_0l76q"]
@@ -20,28 +20,29 @@ colors = PackedColorArray(1, 0, 0, 0.196078)
 gradient = SubResource("Gradient_0l76q")
 width = 1
 
-[node name="Squad" type="Node2D"]
+[node name="Squad" type="Node2D" unique_id=1858135231]
 z_as_relative = false
 y_sort_enabled = true
 script = ExtResource("1_fkluq")
+team = null
 
-[node name="SquadAi" type="Node2D" parent="."]
+[node name="SquadAi" type="Node2D" parent="." unique_id=1902892047]
 script = ExtResource("2_0l76q")
 
-[node name="TimerNewWanderAround" type="Timer" parent="SquadAi"]
+[node name="TimerNewWanderAround" type="Timer" parent="SquadAi" unique_id=2104225658]
 process_callback = 0
 wait_time = 3.0
 one_shot = true
 
-[node name="TimerSquadChangeTarget" type="Timer" parent="SquadAi"]
+[node name="TimerSquadChangeTarget" type="Timer" parent="SquadAi" unique_id=594403551]
 process_callback = 0
 one_shot = true
 
-[node name="Units" type="Node2D" parent="."]
+[node name="Units" type="Node2D" parent="." unique_id=534030752]
 z_as_relative = false
 y_sort_enabled = true
 
-[node name="VisualUnitConnector" type="Line2D" parent="."]
+[node name="VisualUnitConnector" type="Line2D" parent="." unique_id=1924740710]
 z_index = 3
 z_as_relative = false
 closed = true
@@ -49,12 +50,12 @@ width = 2.0
 joint_mode = 2
 script = ExtResource("3_0l76q")
 
-[node name="squad_pos" type="Sprite2D" parent="."]
+[node name="squad_pos" type="Sprite2D" parent="." unique_id=472401460]
 z_index = 10
 scale = Vector2(5.47656, 5.47656)
 texture = SubResource("GradientTexture1D_0l76q")
 
-[node name="squad_target" type="Sprite2D" parent="."]
+[node name="squad_target" type="Sprite2D" parent="." unique_id=898283383]
 z_index = 10
 scale = Vector2(19.375, 19.375)
 texture = SubResource("GradientTexture1D_cxdap")

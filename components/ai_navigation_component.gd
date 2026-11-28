@@ -65,7 +65,7 @@ func choose_best_action() -> GoapAction:
 		return null
 	var highest_priority_action: GoapAction = priority_list[0]
 	for a: GoapAction in priority_list:
-		if a.get_priority() > highest_priority_action.get_priority():
+		if (float(a.priority) + (agent.aggression * a.k_agression)) > (float(highest_priority_action.priority) + (agent.aggression * a.k_agression)):
 			highest_priority_action = a
 	return highest_priority_action
 
@@ -101,7 +101,7 @@ func set_condition(cond: Array):
 	conditions[cond[0]] = cond[1]
 
 func set_action_priority(i: int, new_priority: int):
-	actions[i].set_priority(new_priority)
+	actions[i].priority = new_priority
 
 ################################### СИГНАЛЫ ####################################
 func near_enemies_changed(near_enemies: Array):

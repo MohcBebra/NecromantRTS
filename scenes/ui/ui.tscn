@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://cnylm4ca0xb5c"]
+[gd_scene format=3 uid="uid://cnylm4ca0xb5c"]
 
 [ext_resource type="Script" uid="uid://4hhwxtwouk1d" path="res://scripts/ui/ui.gd" id="1_jcn1r"]
 [ext_resource type="Texture2D" uid="uid://7jp4c6kij74f" path="res://sprites/ui/interfeis.png" id="1_u7n8c"]
@@ -58,10 +58,10 @@ region = Rect2(0, 246, 57, 29)
 atlas = ExtResource("1_u7n8c")
 region = Rect2(145, 188, 45, 43)
 
-[node name="ui" type="CanvasLayer" groups=["ui"]]
+[node name="ui" type="CanvasLayer" unique_id=362864241 groups=["ui"]]
 script = ExtResource("1_jcn1r")
 
-[node name="URCorner" type="VBoxContainer" parent="."]
+[node name="URCorner" type="VBoxContainer" parent="." unique_id=2064196684]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -71,29 +71,29 @@ grow_horizontal = 0
 pivot_offset = Vector2(68, 0)
 theme_override_constants/separation = -3
 
-[node name="Map" type="TextureRect" parent="URCorner"]
+[node name="Map" type="TextureRect" parent="URCorner" unique_id=173448348]
 custom_minimum_size = Vector2(204, 168)
 layout_mode = 2
 texture = SubResource("AtlasTexture_u7n8c")
 
-[node name="Scrolls" type="HBoxContainer" parent="URCorner"]
-layout_direction = 3
+[node name="Scrolls" type="HBoxContainer" parent="URCorner" unique_id=1006151375]
 layout_mode = 2
 size_flags_horizontal = 8
+layout_direction = 3
 theme_override_constants/separation = 0
 script = ExtResource("2_f5cxw")
 
-[node name="Spacer" type="Control" parent="URCorner/Scrolls"]
+[node name="Spacer" type="Control" parent="URCorner/Scrolls" unique_id=1339327239]
 custom_minimum_size = Vector2(3, 0)
 layout_mode = 2
 
-[node name="Skeleton" type="TextureButton" parent="URCorner/Scrolls"]
+[node name="Skeleton" type="TextureButton" parent="URCorner/Scrolls" unique_id=323664253]
 custom_minimum_size = Vector2(42, 45)
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_aac20")
 stretch_mode = 0
 
-[node name="SkeletonScrolls" type="TextureRect" parent="URCorner/Scrolls/Skeleton"]
+[node name="SkeletonScrolls" type="TextureRect" parent="URCorner/Scrolls/Skeleton" unique_id=1263497140]
 visible = false
 custom_minimum_size = Vector2(42, 219)
 layout_mode = 0
@@ -101,19 +101,19 @@ offset_right = 14.0
 offset_bottom = 73.0
 texture = SubResource("AtlasTexture_7vp6q")
 
-[node name="UnitsList" parent="URCorner/Scrolls/Skeleton/SkeletonScrolls" instance=ExtResource("4_pfayw")]
+[node name="UnitsList" parent="URCorner/Scrolls/Skeleton/SkeletonScrolls" unique_id=728879548 instance=ExtResource("4_pfayw")]
 layout_mode = 1
 offset_right = 0.0
 offset_bottom = 0.0
 race = 1
 
-[node name="Golem" type="TextureButton" parent="URCorner/Scrolls"]
+[node name="Golem" type="TextureButton" parent="URCorner/Scrolls" unique_id=736839350]
 custom_minimum_size = Vector2(42, 45)
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_g5kmx")
 stretch_mode = 0
 
-[node name="GolemScrolls" type="TextureRect" parent="URCorner/Scrolls/Golem"]
+[node name="GolemScrolls" type="TextureRect" parent="URCorner/Scrolls/Golem" unique_id=1720094853]
 visible = false
 custom_minimum_size = Vector2(42, 219)
 layout_mode = 0
@@ -121,18 +121,18 @@ offset_right = 14.0
 offset_bottom = 73.0
 texture = SubResource("AtlasTexture_jcn1r")
 
-[node name="UnitsList" parent="URCorner/Scrolls/Golem/GolemScrolls" instance=ExtResource("4_pfayw")]
+[node name="UnitsList" parent="URCorner/Scrolls/Golem/GolemScrolls" unique_id=703392784 instance=ExtResource("4_pfayw")]
 layout_mode = 1
 offset_right = 0.0
 offset_bottom = 0.0
 
-[node name="Armor" type="TextureButton" parent="URCorner/Scrolls"]
+[node name="Armor" type="TextureButton" parent="URCorner/Scrolls" unique_id=696957995]
 custom_minimum_size = Vector2(42, 45)
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_0dwhk")
 stretch_mode = 0
 
-[node name="ArmorScrolls" type="TextureRect" parent="URCorner/Scrolls/Armor"]
+[node name="ArmorScrolls" type="TextureRect" parent="URCorner/Scrolls/Armor" unique_id=838133036]
 visible = false
 custom_minimum_size = Vector2(42, 219)
 layout_mode = 0
@@ -140,19 +140,19 @@ offset_right = 14.0
 offset_bottom = 73.0
 texture = SubResource("AtlasTexture_uegxj")
 
-[node name="UnitsList" parent="URCorner/Scrolls/Armor/ArmorScrolls" instance=ExtResource("4_pfayw")]
+[node name="UnitsList" parent="URCorner/Scrolls/Armor/ArmorScrolls" unique_id=1960520389 instance=ExtResource("4_pfayw")]
 layout_mode = 1
 offset_right = 0.0
 offset_bottom = 0.0
 race = 2
 
-[node name="Plant" type="TextureButton" parent="URCorner/Scrolls"]
+[node name="Plant" type="TextureButton" parent="URCorner/Scrolls" unique_id=256892601]
 custom_minimum_size = Vector2(42, 45)
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_pfayw")
 stretch_mode = 0
 
-[node name="PlantScrolls" type="TextureRect" parent="URCorner/Scrolls/Plant"]
+[node name="PlantScrolls" type="TextureRect" parent="URCorner/Scrolls/Plant" unique_id=1906533255]
 visible = false
 custom_minimum_size = Vector2(42, 219)
 layout_mode = 0
@@ -160,13 +160,13 @@ offset_right = 14.0
 offset_bottom = 73.0
 texture = SubResource("AtlasTexture_y220t")
 
-[node name="UnitsList" parent="URCorner/Scrolls/Plant/PlantScrolls" instance=ExtResource("4_pfayw")]
+[node name="UnitsList" parent="URCorner/Scrolls/Plant/PlantScrolls" unique_id=727892995 instance=ExtResource("4_pfayw")]
 layout_mode = 1
 offset_right = 0.0
 offset_bottom = 0.0
 race = 3
 
-[node name="RockContainer" type="VBoxContainer" parent="."]
+[node name="RockContainer" type="VBoxContainer" parent="." unique_id=327149560]
 visible = false
 anchors_preset = 2
 anchor_top = 1.0
@@ -176,25 +176,26 @@ mouse_filter = 2
 theme_override_constants/separation = 0
 alignment = 2
 
-[node name="RockButtons" type="HSplitContainer" parent="RockContainer"]
+[node name="RockButtons" type="HSplitContainer" parent="RockContainer" unique_id=1447473156]
 layout_mode = 2
-split_offset = 100
+split_offsets = PackedInt32Array(100)
 dragging_enabled = false
+split_offset = 100
 
-[node name="AddRockButton" type="TextureButton" parent="RockContainer/RockButtons"]
+[node name="AddRockButton" type="TextureButton" parent="RockContainer/RockButtons" unique_id=463996156]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 texture_normal = SubResource("CanvasTexture_pfayw")
 stretch_mode = 4
 
-[node name="DelRockButton" type="TextureButton" parent="RockContainer/RockButtons"]
+[node name="DelRockButton" type="TextureButton" parent="RockContainer/RockButtons" unique_id=1884892702]
 self_modulate = Color(1, 0.202845, 0.232398, 1)
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 texture_normal = SubResource("CanvasTexture_7vp6q")
 stretch_mode = 4
 
-[node name="UnitSettings" type="VBoxContainer" parent="."]
+[node name="UnitSettings" type="VBoxContainer" parent="." unique_id=1249011026]
 visible = false
 anchors_preset = 7
 anchor_left = 0.5
@@ -208,34 +209,34 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 0
 
-[node name="Aggression" type="TextureRect" parent="UnitSettings"]
+[node name="Aggression" type="TextureRect" parent="UnitSettings" unique_id=1584804003]
 custom_minimum_size = Vector2(171, 33)
 layout_mode = 2
 texture = ExtResource("6_jcn1r")
 script = ExtResource("3_aac20")
 
-[node name="HSlider" type="HSlider" parent="UnitSettings/Aggression"]
+[node name="HSlider" type="HSlider" parent="UnitSettings/Aggression" unique_id=1343053593]
 modulate = Color(1, 1, 1, 0)
-layout_mode = 2
+layout_mode = 0
 offset_left = 3.0
 offset_top = 6.0
 offset_right = 251.0
 offset_bottom = 48.0
 scale = Vector2(0.5, 0.5)
 theme_override_styles/slider = SubResource("StyleBoxEmpty_hc5d0")
-max_value = 4.0
-value = 2.0
+min_value = -2.0
+max_value = 2.0
 
-[node name="UnitCommands" type="TextureRect" parent="UnitSettings"]
+[node name="UnitCommands" type="TextureRect" parent="UnitSettings" unique_id=2043610295]
 custom_minimum_size = Vector2(171, 87)
 layout_mode = 2
 texture = SubResource("AtlasTexture_hl07w")
 
-[node name="SpriteOnMouse" type="Sprite2D" parent="."]
+[node name="SpriteOnMouse" type="Sprite2D" parent="." unique_id=2030228707]
 scale = Vector2(5, 5)
 script = ExtResource("5_pfayw")
 
-[node name="DRCorner" type="VBoxContainer" parent="."]
+[node name="DRCorner" type="VBoxContainer" parent="." unique_id=1523330846]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -247,11 +248,11 @@ grow_horizontal = 0
 grow_vertical = 0
 alignment = 2
 
-[node name="StartButton" type="Button" parent="DRCorner"]
+[node name="StartButton" type="Button" parent="DRCorner" unique_id=1909231855]
 layout_mode = 2
 text = "START"
 
-[node name="Twich" type="TextureRect" parent="DRCorner"]
+[node name="Twich" type="TextureRect" parent="DRCorner" unique_id=1074033459]
 custom_minimum_size = Vector2(135, 129)
 layout_mode = 2
 texture = SubResource("AtlasTexture_f5cxw")

@@ -32,7 +32,7 @@ var target_enemy: Unit = null
 enum UnitType {MELEE, RANGED}
 @export var unit_type: UnitType = UnitType.MELEE
 
-@export var aggression: int = 2:
+@export var aggression: int = 0:
 	set = set_agression
 
 func set_agression(new_agression: int):
@@ -52,6 +52,7 @@ func _ready():
 				enemy_detector.set_collision_mask_value(4, true)
 				attack_area.set_collision_mask_value(4, true)
 				team_circle.modulate = Color(1, 0.3, 0.3, 1)
+				print("smth")
 			1:
 				set_collision_layer_value(4, true)
 				hitbox_component.set_collision_layer_value(4, true)

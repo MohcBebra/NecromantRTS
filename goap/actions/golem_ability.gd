@@ -1,8 +1,9 @@
 extends GoapAction
 class_name GolemAbility
 
-func _start_set_own_priority():
+func _set_own_parameters():
 	priority = 3 ## скачет от 3 - 5
+	k_agression = 1.0
 
 func get_conditions() -> Array:
 	return [["ability_is_ready", true], ["enemy_is_close", true]]
