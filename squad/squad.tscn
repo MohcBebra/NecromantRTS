@@ -24,7 +24,6 @@ width = 1
 z_as_relative = false
 y_sort_enabled = true
 script = ExtResource("1_fkluq")
-team = null
 
 [node name="SquadAi" type="Node2D" parent="." unique_id=1902892047]
 script = ExtResource("2_0l76q")

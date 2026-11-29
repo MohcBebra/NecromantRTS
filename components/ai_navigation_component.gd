@@ -25,7 +25,7 @@ func _ready():
 		return
 	actions = agent.get_actions()
 	for a: GoapAction in actions:
-		a._start_set_own_priority()
+		a._set_own_parameters()
 	
 	squad = agent.get_parent().get_parent()
 	squad.squad_target_changed.connect(Callable(squad_target_changed))
@@ -63,9 +63,15 @@ func choose_best_action() -> GoapAction:
 			priority_list.append(a)
 	if priority_list.is_empty():
 		return null
+	var availables_actions_info: Dictionary[GoapAction, float] ## для info label
 	var highest_priority_action: GoapAction = priority_list[0]
 	for a: GoapAction in priority_list:
-		if (float(a.priority) + (agent.aggression * a.k_agression)) > (float(highest_priority_action.priority) + (agent.aggression * a.k_agression)):
+		#var real_priority: float = float(a.priority) + (agent.aggression * a.k_agression)
+		availables_actions_info[a] = a.priority ## для info label
+		set_info_label(availables_actions_info) ## для info label
+		#if real_priority > (float(highest_priority_action.priority) + (agent.aggression * a.k_agression)):
+		#	highest_priority_action = a
+		if a.priority > highest_priority_action.priority:
 			highest_priority_action = a
 	return highest_priority_action
 
@@ -102,6 +108,23 @@ func set_condition(cond: Array):
 
 func set_action_priority(i: int, new_priority: int):
 	actions[i].priority = new_priority
+
+func set_info_label(dict: Dictionary): ## лейбл с инфом про действия
+	var keys := dict.keys()
+	keys.sort_custom(func(a, b): return dict[a] > dict[b])
+	var sort_dict: Dictionary[GoapAction, float]
+	for key in keys:
+		sort_dict[key] = dict[key]
+	var result_text: String = ""
+	var i: int = 0
+	for key in sort_dict:
+		var key_name: String = str(key.get_script().get_global_name())
+		if i:
+			result_text += "[p]" + key_name + ": " + str(dict[key]) + "[/p]"
+		else:
+			result_text += "[p][color=#00d5ff]" + key_name + ": " + str(dict[key]) + "[/color][/p]"
+		i += 1
+	agent.info_label.text = result_text
 
 ################################### СИГНАЛЫ ####################################
 func near_enemies_changed(near_enemies: Array):

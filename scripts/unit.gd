@@ -18,6 +18,7 @@ signal ability_completed
 @onready var ability_timer: Timer = $AbilityTimer
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var team_circle: Sprite2D = $team_circle
+@onready var info_label: RichTextLabel = $InfoLabel
 var attack_in_area_component: AttackInAreaComponent = null
 var friend_detector: Area2D = null
 
@@ -31,6 +32,7 @@ var target_enemy: Unit = null
 
 enum UnitType {MELEE, RANGED}
 @export var unit_type: UnitType = UnitType.MELEE
+@export var has_aoe: bool = false
 
 @export var aggression: int = 0:
 	set = set_agression
@@ -38,7 +40,7 @@ enum UnitType {MELEE, RANGED}
 func set_agression(new_agression: int):
 	aggression = new_agression
 	if sprite_2d:
-		sprite_2d.modulate = Color(new_agression / 2.0, 1.0, 1.0, 1.0)
+		sprite_2d.modulate = Color(new_agression / 2. + 1., 1.0, 1.0, 1.0)
 
 func _ready():
 	team_circle.scale.x = roundf(float(sprite_2d.texture.get_width()) / float(sprite_2d.hframes) / 20.0)
@@ -52,7 +54,6 @@ func _ready():
 				enemy_detector.set_collision_mask_value(4, true)
 				attack_area.set_collision_mask_value(4, true)
 				team_circle.modulate = Color(1, 0.3, 0.3, 1)
-				print("smth")
 			1:
 				set_collision_layer_value(4, true)
 				hitbox_component.set_collision_layer_value(4, true)

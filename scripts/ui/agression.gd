@@ -15,13 +15,13 @@ func _on_h_slider_value_changed(value: float):
 	if ui.selected_unit:
 		ui.selected_unit.aggression = int(value)
 	match value:
-		0.0:
+		-2.:
 			texture = res_agression0
-		1.0:
+		-1.:
 			texture = res_agression1
-		2.0:
+		0.:
 			texture = res_agression2
-		3.0:
+		1.:
 			texture = res_agression3
-		4.0:
+		2.:
 			texture = res_agression4

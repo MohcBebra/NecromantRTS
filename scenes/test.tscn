@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cnylm4ca0xb5c" path="res://scenes/ui/ui.tscn" id="5_at5dv"]
 [ext_resource type="PackedScene" uid="uid://bd2aiohgw4edh" path="res://scenes/fps.tscn" id="5_j5jx5"]
 [ext_resource type="PackedScene" uid="uid://degkp2y61hy8l" path="res://squad/squad.tscn" id="6_jcd4p"]
+[ext_resource type="Script" uid="uid://bgspse6nimjvo" path="res://utilities/pre_unit_meta.gd" id="7_jcd4p"]
 [ext_resource type="PackedScene" uid="uid://hjkk84vs7ema" path="res://scenes/spawners/undead_spawner.tscn" id="8_jcd4p"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_iyx0m"]
@@ -14,6 +15,28 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(
 outlines = Array[PackedVector2Array]([PackedVector2Array(-389, -312, -379, 248, 388, 249, 395, -311)])
 sample_partition_type = 1
 parsed_geometry_type = 1
+
+[sub_resource type="Resource" id="Resource_jcd4p"]
+script = ExtResource("7_jcd4p")
+position = Vector2(0, 20)
+metadata/_custom_type_script = "uid://bgspse6nimjvo"
+
+[sub_resource type="Resource" id="Resource_yk7ts"]
+script = ExtResource("7_jcd4p")
+position = Vector2(0, -20)
+metadata/_custom_type_script = "uid://bgspse6nimjvo"
+
+[sub_resource type="Resource" id="Resource_at5dv"]
+script = ExtResource("7_jcd4p")
+agression = 2
+position = Vector2(0, 20)
+metadata/_custom_type_script = "uid://bgspse6nimjvo"
+
+[sub_resource type="Resource" id="Resource_uacia"]
+script = ExtResource("7_jcd4p")
+agression = -2
+position = Vector2(0, -20)
+metadata/_custom_type_script = "uid://bgspse6nimjvo"
 
 [node name="test" type="Node2D" unique_id=1816904624 groups=["main_scene"]]
 z_as_relative = false
@@ -41,12 +64,18 @@ offset_right = 59.0
 z_as_relative = false
 y_sort_enabled = true
 
-[node name="Squad3" parent="Squads" unique_id=1858135231 instance=ExtResource("6_jcd4p")]
-team = null
+[node name="Squad" parent="Squads" unique_id=1858135231 instance=ExtResource("6_jcd4p")]
+position = Vector2(50, 0)
+team = 1
+pre_units = Array[ExtResource("7_jcd4p")]([SubResource("Resource_jcd4p"), SubResource("Resource_yk7ts")])
+
+[node name="Squad3" parent="Squads" unique_id=743829257 instance=ExtResource("6_jcd4p")]
+position = Vector2(-50, 0)
+pre_units = Array[ExtResource("7_jcd4p")]([SubResource("Resource_at5dv"), SubResource("Resource_uacia")])
 
 [node name="UndeadSpawner" parent="." unique_id=13159330 instance=ExtResource("8_jcd4p")]
-position = Vector2(97, -36)
+position = Vector2(-35, -115)
 
 [node name="UndeadSpawner2" parent="." unique_id=1367472750 instance=ExtResource("8_jcd4p")]
-position = Vector2(166, -35)
+position = Vector2(34, -114)
 team = 1

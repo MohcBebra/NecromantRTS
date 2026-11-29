@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=3 uid="uid://dxkpb5e8exjie"]
+[gd_scene format=3 uid="uid://dxkpb5e8exjie"]
 
 [ext_resource type="PackedScene" uid="uid://bcn72qka7i8ua" path="res://goap/unit.tscn" id="1_dt1xs"]
 [ext_resource type="Texture2D" uid="uid://gt430xfl05il" path="res://sprites/units/golem.png" id="2_4yald"]
@@ -251,12 +251,14 @@ animation = &"l_ability"
 animation = &"r_ability"
 
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_siwob"]
+blend_mode = 1
+sync_mode = 1
 blend_point_0/node = SubResource("AnimationNodeAnimation_0xtvw")
 blend_point_0/pos = -0.1
+blend_point_0/name = &"0"
 blend_point_1/node = SubResource("AnimationNodeAnimation_yx0h7")
 blend_point_1/pos = 0.1
-blend_mode = 1
-sync = true
+blend_point_1/name = &"1"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fyu0h"]
 animation = &"attack"
@@ -277,12 +279,14 @@ animation = &"l_walk"
 animation = &"r_walk"
 
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_fyu0h"]
+blend_mode = 1
+sync_mode = 1
 blend_point_0/node = SubResource("AnimationNodeAnimation_ck2e0")
 blend_point_0/pos = -0.1
+blend_point_0/name = &"0"
 blend_point_1/node = SubResource("AnimationNodeAnimation_8seu2")
 blend_point_1/pos = 0.1
-blend_mode = 1
-sync = true
+blend_point_1/name = &"1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ftlvg"]
 advance_mode = 2
@@ -384,7 +388,7 @@ radius = 8.0
 height = 16.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ck2e0"]
-radius = 78.0
+radius = 100.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xtvw"]
 radius = 18.0278
@@ -398,28 +402,27 @@ radius = 28.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_yx0h7"]
 radius = 39.0128
 
-[node name="Golem" instance=ExtResource("1_dt1xs")]
+[node name="Golem" unique_id=2127713129 instance=ExtResource("1_dt1xs")]
 collision_mask = 15
 script = ExtResource("2_ck2e0")
+has_aoe = true
 
-[node name="Sprite2D" parent="." index="0"]
+[node name="Sprite2D" parent="." index="0" unique_id=1939979181]
 texture = ExtResource("2_4yald")
 offset = Vector2(0, -10)
 hframes = 12
 vframes = 8
 frame = 25
 
-[node name="CollisionShape2D" parent="." index="2"]
+[node name="CollisionShape2D" parent="." index="2" unique_id=1749150089]
 position = Vector2(0, -2)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_8seu2")
 
-[node name="AnimationPlayer" parent="." index="3"]
-libraries = {
-&"": SubResource("AnimationLibrary_ftlvg")
-}
+[node name="AnimationPlayer" parent="." index="3" unique_id=1074092055]
+libraries/ = SubResource("AnimationLibrary_ftlvg")
 
-[node name="AnimationTree" parent="." index="4"]
+[node name="AnimationTree" parent="." index="4" unique_id=2140759801]
 tree_root = SubResource("AnimationNodeStateMachine_siwob")
 anim_player = NodePath("../AnimationPlayer")
 parameters/conditions/is_ability = false
@@ -429,63 +432,66 @@ parameters/conditions/is_idle = false
 parameters/conditions/is_stun = false
 parameters/conditions/is_walk = false
 parameters/ability/blend_position = -0.00768048
-parameters/walk/blend_position = 0
+parameters/walk/blend_position = 0.0
 
-[node name="HealthComponent" parent="." index="5"]
+[node name="HealthComponent" parent="." index="5" unique_id=1737891229]
 max_health = 5.0
 
-[node name="SpeedComponent" parent="." index="6"]
+[node name="SpeedComponent" parent="." index="6" unique_id=1246756489]
 speed = 40.0
 
-[node name="HitboxComponent" parent="." index="7"]
+[node name="HitboxComponent" parent="." index="7" unique_id=12859837]
 position = Vector2(0, -8)
 
-[node name="CollisionShape2D" parent="HitboxComponent" index="0"]
+[node name="CollisionShape2D" parent="HitboxComponent" index="0" unique_id=2085124351]
 shape = SubResource("CapsuleShape2D_ck2e0")
 debug_color = Color(1, 1, 0, 0.419608)
 
-[node name="EnemyDetector" parent="." index="8"]
+[node name="EnemyDetector" parent="." index="8" unique_id=1735545960]
 position = Vector2(0, -8)
 
-[node name="CollisionShape2D" parent="EnemyDetector" index="0"]
+[node name="CollisionShape2D" parent="EnemyDetector" index="0" unique_id=1173535054]
 shape = SubResource("CircleShape2D_ck2e0")
+debug_color = Color(1, 1, 1, 0.019607844)
 
-[node name="AttackArea" parent="." index="9"]
+[node name="AttackArea" parent="." index="9" unique_id=371047017]
 position = Vector2(0, -8)
 
-[node name="CollisionShape2D" parent="AttackArea" index="0"]
+[node name="CollisionShape2D" parent="AttackArea" index="0" unique_id=2003035925]
 shape = SubResource("CircleShape2D_0xtvw")
 
-[node name="AiNavigationComponent" parent="." index="10"]
+[node name="AiNavigationComponent" parent="." index="10" unique_id=39583629]
 debug_enabled = false
 
-[node name="AttackInAreaComponent" parent="." index="13" instance=ExtResource("4_fyu0h")]
+[node name="AttackInAreaComponent" parent="." index="13" unique_id=2009538576 instance=ExtResource("4_fyu0h")]
 position = Vector2(0, -8)
 knockback_force = 100.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackInAreaComponent" index="0"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackInAreaComponent" index="0" unique_id=1000224509]
 shape = SubResource("CircleShape2D_fyu0h")
 disabled = true
 debug_color = Color(1, 0, 0, 0.196078)
 
-[node name="CloseEnemyDetector" parent="." index="14" instance=ExtResource("5_fyu0h")]
+[node name="CloseEnemyDetector" parent="." index="14" unique_id=1354060157 instance=ExtResource("5_fyu0h")]
 position = Vector2(0, -8)
 collision_layer = 0
 collision_mask = 0
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CloseEnemyDetector" index="0"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CloseEnemyDetector" index="0" unique_id=2131557293]
 shape = SubResource("CircleShape2D_ftlvg")
 debug_color = Color(1, 0, 1, 0.196078)
 
-[node name="FriendDetector" parent="." index="15" instance=ExtResource("6_ftlvg")]
+[node name="FriendDetector" parent="." index="15" unique_id=1440898486 instance=ExtResource("6_ftlvg")]
 position = Vector2(0, -8)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FriendDetector" index="0"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FriendDetector" index="0" unique_id=504598891]
 shape = SubResource("CircleShape2D_yx0h7")
 disabled = true
 debug_color = Color(0, 1, 0, 0.196078)
 
+[connection signal="near_enemies_changed" from="." to="AiNavigationComponent" method="near_enemies_changed"]
+[connection signal="death" from="HealthComponent" to="." method="death"]
 [connection signal="death" from="HealthComponent" to="AiNavigationComponent" method="death"]
 [connection signal="area_shape_entered" from="CloseEnemyDetector" to="." method="_close_enemy_detector_area_shape_entered"]
 [connection signal="area_shape_exited" from="CloseEnemyDetector" to="." method="_close_enemy_detector_area_shape_exited"]

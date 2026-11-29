@@ -25,11 +25,9 @@ var is_active: bool = false:
 
 func _ready():
 	squad_position = self.global_position
-	## если големы уже в скваде в дереве то добавить в реальных юнитов сквада, это для удобства тестов
-	#for child in get_children(): ## ДОБАВИТЬ КОД ДЛЯ СОЗДАНИЯ ЮНИТОВ ИЗ ЭКСПОРТНОЙ КАТЕГОРИИ
-		#if is_instance_of(child, Unit):
-			#var unit_id: int = 
-			#add_unit()
+	## если есть пре_юниты то добавить в реальных юнитов сквада, это для удобства тестов
+	for unit_meta: PreUnitMeta in pre_units:
+		add_unit(unit_meta.unit_id, unit_meta.agression, unit_meta.position)
 
 func set_is_active(new_value: bool):
 	is_active = new_value
@@ -48,12 +46,17 @@ func  _physics_process(_delta: float):
 			squad_target = null
 			emit_signal("squad_target_changed", squad_target)
 
-func add_unit(unit_id: int):
+func add_unit(unit_id: int, agression: int = 0, pos: Vector2 = Vector2.ZERO):
 	var unit_scene: PackedScene = load(Constants.UNIT_SCENES.get(unit_id))
 	var unit: Unit = unit_scene.instantiate()
 	
-	unit.global_position += Vector2(randi_range(-10,10), 30.0)
+	if pos:
+		unit.global_position += pos
+	else:
+		unit.global_position += Vector2(randi_range(-10,10), 30.0)
 	units.add_child(unit)
+	if agression:
+		unit.aggression = agression
 	
 	var ed: Area2D = unit.get_enemy_detector()
 	ed.body_entered.connect(Callable(unit_detect_enemy))
