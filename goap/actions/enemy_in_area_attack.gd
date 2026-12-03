@@ -1,5 +1,5 @@
 extends GoapAction
-class_name AttackAround
+class_name EnemyInAreaAttack
 
 func _set_own_parameters():
 	priority = 4

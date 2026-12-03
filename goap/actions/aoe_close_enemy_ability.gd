@@ -1,5 +1,5 @@
 extends GoapAction
-class_name GolemAbility
+class_name AOECloseEnemyAbility
 
 func _set_own_parameters():
 	priority = 3 ## скачет от 3 - 5

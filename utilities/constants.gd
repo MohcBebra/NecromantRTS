@@ -8,7 +8,7 @@ enum Units {
 
 const UNIT_SCENES: Dictionary[Units, String] = {
 	Units.GOLEM: "uid://dxkpb5e8exjie",
-	Units.SKELETON: "",
+	Units.SKELETON: "uid://b62kqsf27g1j6",
 	Units.DUMMY: "uid://bvcwdfkqunnpr",
 }
 

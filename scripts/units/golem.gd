@@ -9,7 +9,7 @@ var enemy_for_ability: Unit = null
 var friends_behind: Array
 
 func get_actions() -> Array:
-	return [MoveToSquadPosition.new(), MoveToBestEnemy.new(), AttackAround.new(), MoveToSquadTarget.new(), GolemAbility.new()]
+	return [MoveToSquadPosition.new(), MoveToBestEnemy.new(), EnemyInAreaAttack.new(), MoveToSquadTarget.new(), AOECloseEnemyAbility.new()]
 
 func onready():
 	ai_navigation_component.add_condition("enemy_is_close")

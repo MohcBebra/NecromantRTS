@@ -490,8 +490,6 @@ shape = SubResource("CircleShape2D_yx0h7")
 disabled = true
 debug_color = Color(0, 1, 0, 0.196078)
 
-[connection signal="near_enemies_changed" from="." to="AiNavigationComponent" method="near_enemies_changed"]
-[connection signal="death" from="HealthComponent" to="." method="death"]
 [connection signal="death" from="HealthComponent" to="AiNavigationComponent" method="death"]
 [connection signal="area_shape_entered" from="CloseEnemyDetector" to="." method="_close_enemy_detector_area_shape_entered"]
 [connection signal="area_shape_exited" from="CloseEnemyDetector" to="." method="_close_enemy_detector_area_shape_exited"]
