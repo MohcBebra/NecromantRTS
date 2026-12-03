@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://buo5etgbsq878"]
+[gd_scene format=3 uid="uid://buo5etgbsq878"]
 
 [ext_resource type="Texture2D" uid="uid://crdbt3x346uyn" path="res://sprites/tilemaps/grass_worldlayer.png" id="1_s5lql"]
 [ext_resource type="Script" uid="uid://cdgdel1agc33n" path="res://scripts/world_layer.gd" id="2_jiaie"]
@@ -118,18 +118,18 @@ physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_jiaie")
 
-[node name="WorldLayer" type="TileMapLayer"]
+[node name="WorldLayer" type="TileMapLayer" unique_id=1898257298]
 tile_set = SubResource("TileSet_3kunl")
 script = ExtResource("2_jiaie")
 
-[node name="LGrassLayer" type="TileMapLayer" parent="."]
+[node name="LGrassLayer" type="TileMapLayer" parent="." unique_id=1563382889]
 position = Vector2(-12.5, -12.5)
 tile_set = SubResource("TileSet_jiaie")
 
-[node name="MGrassLayer" type="TileMapLayer" parent="."]
+[node name="MGrassLayer" type="TileMapLayer" parent="." unique_id=591733815]
 position = Vector2(-12.5, -12.5)
 tile_set = SubResource("TileSet_3h7tx")
 
-[node name="HGrassLayer" type="TileMapLayer" parent="."]
+[node name="HGrassLayer" type="TileMapLayer" parent="." unique_id=597796579]
 position = Vector2(-12.5, -25)
 tile_set = SubResource("TileSet_j3yku")

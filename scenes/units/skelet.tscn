@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b62kqsf27g1j6"]
+
+[ext_resource type="PackedScene" uid="uid://bcn72qka7i8ua" path="res://goap/unit.tscn" id="1_621qk"]
+[ext_resource type="Texture2D" uid="uid://dwciydi3k5eeb" path="res://sprites/units/skelet.png" id="2_6tkkx"]
+
+[node name="Skelet" unique_id=841474793 instance=ExtResource("1_621qk")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=1939979181]
+texture = ExtResource("2_6tkkx")
+offset = Vector2(0, -12)
+hframes = 20
+vframes = 11
+frame = 22

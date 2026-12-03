@@ -3,20 +3,20 @@ extends TileMapLayer
 @onready var visual_layers: Array[Node] = self.get_children()
 
 @onready var corners_to_tile_source: Dictionary[Array, Vector2i] = {[0,1,0,0] : Vector2i(0,0),
-												[0,0,1,1] : Vector2i(1,0),
-												[1,1,0,1] : Vector2i(2,0),
-												[0,1,0,1] : Vector2i(3,0),
-												[1,0,0,1] : Vector2i(0,1),
-												[0,1,1,1] : Vector2i(1,1),
-												[1,1,1,1] : Vector2i(2,1),
-												[1,1,1,0] : Vector2i(3,1),
-												[0,0,1,0] : Vector2i(0,2),
-												[1,0,1,0] : Vector2i(1,2),
-												[1,0,1,1] : Vector2i(2,2),
-												[1,1,0,0] : Vector2i(3,2),
-												[0,0,0,1] : Vector2i(1,3),
-												[0,1,1,0] : Vector2i(2,3),
-												[1,0,0,0] : Vector2i(3,3),}
+																	[0,0,1,1] : Vector2i(1,0),
+																	[1,1,0,1] : Vector2i(2,0),
+																	[0,1,0,1] : Vector2i(3,0),
+																	[1,0,0,1] : Vector2i(0,1),
+																	[0,1,1,1] : Vector2i(1,1),
+																	[1,1,1,1] : Vector2i(2,1),
+																	[1,1,1,0] : Vector2i(3,1),
+																	[0,0,1,0] : Vector2i(0,2),
+																	[1,0,1,0] : Vector2i(1,2),
+																	[1,0,1,1] : Vector2i(2,2),
+																	[1,1,0,0] : Vector2i(3,2),
+																	[0,0,0,1] : Vector2i(1,3),
+																	[0,1,1,0] : Vector2i(2,3),
+																	[1,0,0,0] : Vector2i(3,3),}
 
 func _ready():
 	var world_tiles_data: Array[Array]
