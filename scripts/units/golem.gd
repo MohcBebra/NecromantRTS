@@ -9,22 +9,18 @@ var enemy_for_ability: Unit = null
 var friends_behind: Array
 
 func get_actions() -> Array:
-	return [MoveToSquadPosition.new(), MoveToBestEnemy.new(), EnemyInAreaAttack.new(), MoveToSquadTarget.new(), AOECloseEnemyAbility.new()]
+	return [MoveToSquadPosition.new(), MoveToBestEnemy.new(), EnemyInAreaBlindAttack.new(), MoveToSquadTarget.new(), GolemAbility.new()]
 
 func onready():
 	ai_navigation_component.add_condition("enemy_is_close")
-	attack_in_area_component = $AttackInAreaComponent
 	friend_detector = $FriendDetector
-	$AttackInAreaComponent/CollisionShape2D.disabled = true
 	if squad == null:
 		return
 	match squad.team:
 		0:
-			attack_in_area_component.set_collision_mask_value(4, true)
 			$CloseEnemyDetector.set_collision_mask_value(4, true)
 			friend_detector.set_collision_mask_value(3, true)
 		1:
-			attack_in_area_component.set_collision_mask_value(3, true)
 			$CloseEnemyDetector.set_collision_mask_value(3, true)
 			friend_detector.set_collision_mask_value(4, true)
 
@@ -127,5 +123,5 @@ func grab_enemy_up():
 func pull_enemy():
 	emit_signal("pull_the_enemy")
 
-func set_enemy_for_ability(en: Unit):
-	enemy_for_ability = en
+func set_enemy_for_ability(enemy: Unit):
+	enemy_for_ability = enemy

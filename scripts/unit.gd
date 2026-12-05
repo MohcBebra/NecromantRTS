@@ -19,7 +19,7 @@ signal ability_completed
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var team_circle: Sprite2D = $team_circle
 @onready var info_label: RichTextLabel = $InfoLabel
-var attack_in_area_component: AttackInAreaComponent = null
+@onready var attack_in_area_component: AttackInAreaComponent = $AttackInAreaComponent
 var friend_detector: Area2D = null
 
 var squad: Squad = null
@@ -53,12 +53,14 @@ func _ready():
 				hitbox_component.set_collision_layer_value(3, true)
 				enemy_detector.set_collision_mask_value(4, true)
 				attack_area.set_collision_mask_value(4, true)
+				attack_in_area_component.set_collision_mask_value(4, true)
 				team_circle.modulate = Color(1, 0.3, 0.3, 1)
 			1:
 				set_collision_layer_value(4, true)
 				hitbox_component.set_collision_layer_value(4, true)
 				enemy_detector.set_collision_mask_value(3, true)
 				attack_area.set_collision_mask_value(3, true)
+				attack_in_area_component.set_collision_mask_value(3, true)
 				team_circle.modulate = Color(0.3, 0.3, 1, 1)
 	
 	ai_navigation_component.max_speed = speed_component.speed
@@ -69,9 +71,10 @@ func onready():
 	pass
 
 func _physics_process(_delta: float):
-	if physic_state == PhysicState.STUN or physic_state == PhysicState.DEATH or physic_state == PhysicState.ATTACK or physic_state == PhysicState.ABILITY:
+	## скольжение при состояниях
+	if physic_state != PhysicState.MOVE:
 		if velocity != Vector2.ZERO:
-			if (velocity.x < 10 and velocity.x > -10) and (velocity.y < 10 and velocity.y > -10):
+			if (velocity.x < 5. and velocity.x > -5.) and (velocity.y < 5. and velocity.y > -5.):
 				velocity = Vector2.ZERO
 			else:
 				velocity -= velocity.normalized() * 10 # * коэффициент трения * ускорение свободного падения
@@ -98,11 +101,10 @@ func move_along_the_path(): ## физически вызывается дейс�
 ################################### CHANGES ####################################
 func change_state(state):
 	physic_state = state
-	if attack_in_area_component != null:
-		if physic_state == PhysicState.ATTACK:
-			attack_in_area_component.get_child(0).call_deferred("set_disabled", false)
-		else:
-			attack_in_area_component.get_child(0).call_deferred("set_disabled", true)
+	if physic_state == PhysicState.ATTACK:
+		attack_in_area_component.get_child(0).call_deferred("set_disabled", false)
+	else:
+		attack_in_area_component.get_child(0).call_deferred("set_disabled", true)
 
 func stun():
 	physic_state = PhysicState.STUN
@@ -112,7 +114,7 @@ func unstun():
 	await get_tree().physics_frame
 	ai_navigation_component.choose_action()
 
-func set_target_enemy(en: Unit):
+func set_target_enemy(en: Unit): ## можно переопределить
 	target_enemy = en
 
 ################################### СИГНАЛЫ ####################################
@@ -156,19 +158,21 @@ func _stun_timer_timeout():
 
 func death_animation_complete():
 	emit_signal("death_complete")
-func attack_animation_complete():#не общий
+func attack_animation_complete(): ## не общий
+	attack_in_area_component.hitted_hitboxes.clear()
 	emit_signal("attack_completed")
-func ability_animation_complete():#не общий
+func ability_animation_complete(): ## не общий
 	emit_signal("ability_completed")
 
 func death():
+	physic_state = PhysicState.DEATH
+	velocity = Vector2.ZERO
+	attack_in_area_component.get_child(0).call_deferred("set_disabled", true)
+	hitbox_component.get_child(0).call_deferred("set_disabled", true)
 	if ai_navigation_component.current_action != null:
 		ai_navigation_component.current_action = null
 	if squad != null:
 		squad.unit_died(self)
-	hitbox_component.get_child(0).call_deferred("set_disabled", true)
-	physic_state = PhysicState.DEATH
-	velocity = Vector2.ZERO
 	if anim_tree.tree_root != null:
 		await death_complete
 	call_deferred("queue_free")
@@ -192,6 +196,30 @@ func get_speed() -> float:
 	return speed_component.speed
 func get_near_enemies() -> Array:
 	return near_enemies
+
+func get_best_enemy() -> Unit: ## для получения наилучшего врага из других скриптов
+	if near_enemies.is_empty():
+		return null
+	
+	var low_hp_enemy: Unit = near_enemies[0]
+	for enemy: Unit in near_enemies:
+		if enemy.get_health() < low_hp_enemy.get_health():
+			low_hp_enemy = enemy
+	if low_hp_enemy.get_speed() < get_speed():
+		return low_hp_enemy
+	
+	var nearest_enemy: Unit = near_enemies[0]
+	for enemy: Unit in near_enemies:
+		if global_position.distance_to(enemy.global_position) < global_position.distance_to(nearest_enemy.global_position):
+			nearest_enemy = enemy
+	
+	if get_health() < nearest_enemy.get_health():
+		return nearest_enemy
+	if is_instance_valid(squad.get_squad_target()):
+		if near_enemies.has(squad.get_squad_target()):
+			return squad.get_squad_target()
+	
+	return nearest_enemy
 
 func navigation_is_valid() -> bool:
 	if NavigationServer2D.map_get_iteration_id(ai_navigation_component.get_navigation_map()) == 0:

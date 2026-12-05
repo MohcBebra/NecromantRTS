@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://bcn72qka7i8ua" path="res://goap/unit.tscn" id="1_621qk"]
 [ext_resource type="Texture2D" uid="uid://dwciydi3k5eeb" path="res://sprites/units/skelet.png" id="2_6tkkx"]
 [ext_resource type="Script" uid="uid://bwxkp8gpal13u" path="res://scripts/units/skelet.gd" id="2_nn6g2"]
-[ext_resource type="PackedScene" uid="uid://b2fsxrfgdyylq" path="res://components/attack_in_area_component.tscn" id="3_dd48g"]
 
 [sub_resource type="Animation" id="Animation_6tkkx"]
 length = 0.001
@@ -84,6 +83,20 @@ tracks/0/keys = {
 "update": 1,
 "values": [Vector2i(0, 6), Vector2i(1, 6), Vector2i(2, 6), Vector2i(3, 6), Vector2i(4, 6), Vector2i(5, 6), Vector2i(6, 6), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 6), Vector2i(10, 6), Vector2i(11, 6), Vector2i(12, 6), Vector2i(13, 6), Vector2i(14, 6), Vector2i(15, 6), Vector2i(16, 6), Vector2i(17, 6), Vector2i(18, 6), Vector2i(19, 6)]
 }
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"death_animation_complete"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_dd48g"]
 resource_name = "idle"
@@ -120,7 +133,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_nn6g2"]
 resource_name = "l_attack"
-length = 0.6
+length = 0.8
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -128,10 +141,24 @@ tracks/0/path = NodePath("Sprite2D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [Vector2i(0, 4), Vector2i(1, 4), Vector2i(2, 4), Vector2i(3, 4), Vector2i(4, 4), Vector2i(5, 4)]
+"values": [Vector2i(0, 4), Vector2i(1, 4), Vector2i(2, 4), Vector2i(3, 4), Vector2i(4, 4), Vector2i(5, 4), Vector2i(6, 4), Vector2i(7, 4)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"attack_animation_complete"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_hl28b"]
@@ -170,7 +197,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_52cv8"]
 resource_name = "r_attack"
-length = 0.6
+length = 0.8
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -179,10 +206,24 @@ tracks/0/path = NodePath("Sprite2D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.099999994, 0.2, 0.3, 0.4, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.099999994, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [Vector2i(0, 3), Vector2i(1, 3), Vector2i(2, 3), Vector2i(3, 3), Vector2i(4, 3), Vector2i(5, 3)]
+"values": [Vector2i(0, 3), Vector2i(1, 3), Vector2i(2, 3), Vector2i(3, 3), Vector2i(4, 3), Vector2i(5, 3), Vector2i(6, 3), Vector2i(7, 3)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"attack_animation_complete"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_qy4gl"]
@@ -441,7 +482,7 @@ states/stun/position = Vector2(473, 2)
 states/walk/node = SubResource("AnimationNodeBlendSpace1D_1g58c")
 states/walk/position = Vector2(587, 100)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_jt3x4"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_1vjl8"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_emhxp"), "idle", "stun", SubResource("AnimationNodeStateMachineTransition_fsgyr"), "walk", "stun", SubResource("AnimationNodeStateMachineTransition_ypi1r"), "stun", "idle", SubResource("AnimationNodeStateMachineTransition_6i0m2"), "stun", "walk", SubResource("AnimationNodeStateMachineTransition_d0r8i"), "idle", "attack", SubResource("AnimationNodeStateMachineTransition_2sbih"), "walk", "attack", SubResource("AnimationNodeStateMachineTransition_ctcai"), "attack", "stun", SubResource("AnimationNodeStateMachineTransition_6tkkx"), "attack", "idle", SubResource("AnimationNodeStateMachineTransition_dd48g"), "idle", "ability_start", SubResource("AnimationNodeStateMachineTransition_to7ed"), "walk", "ability_start", SubResource("AnimationNodeStateMachineTransition_mkq6s"), "attack", "ability_start", SubResource("AnimationNodeStateMachineTransition_mwxk6"), "stun", "ability_start", SubResource("AnimationNodeStateMachineTransition_g0j3x"), "ability_start", "ability_walk", SubResource("AnimationNodeStateMachineTransition_qkfuy"), "ability_start", "ability_idle", SubResource("AnimationNodeStateMachineTransition_l6prt"), "ability_walk", "ability_idle", SubResource("AnimationNodeStateMachineTransition_jdnyj"), "ability_idle", "ability_walk", SubResource("AnimationNodeStateMachineTransition_wghuk"), "ability_walk", "ability_end", SubResource("AnimationNodeStateMachineTransition_4fppw"), "ability_idle", "ability_end", SubResource("AnimationNodeStateMachineTransition_8k120"), "ability_end", "idle", SubResource("AnimationNodeStateMachineTransition_aj5wy"), "idle", "death", SubResource("AnimationNodeStateMachineTransition_nn6g2"), "stun", "death", SubResource("AnimationNodeStateMachineTransition_hl28b"), "attack", "death", SubResource("AnimationNodeStateMachineTransition_qy4gl"), "ability_start", "death", SubResource("AnimationNodeStateMachineTransition_52cv8"), "walk", "death", SubResource("AnimationNodeStateMachineTransition_1g58c"), "ability_idle", "death", SubResource("AnimationNodeStateMachineTransition_3nh2y"), "ability_walk", "death", SubResource("AnimationNodeStateMachineTransition_cijdo"), "ability_end", "death", SubResource("AnimationNodeStateMachineTransition_rlrqt")]
-graph_offset = Vector2(116, 116.6035)
+graph_offset = Vector2(38, 52.6035)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_52cv8"]
 radius = 9.0
@@ -450,17 +491,17 @@ radius = 9.0
 radius = 100.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nn6g2"]
-radius = 22.203604
+radius = 27.0
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_hl28b"]
-points = PackedVector2Array(0, -22, 0, 22, 11, 19, 19, 11, 22, 0, 19, -11, 11, -19)
+points = PackedVector2Array(0, -27, 0, 27, 14, 23, 23, 14, 27, 0, 23, -14, 14, -23)
 
 [node name="Skelet" unique_id=841474793 instance=ExtResource("1_621qk")]
 script = ExtResource("2_nn6g2")
 
 [node name="Sprite2D" parent="." index="0" unique_id=1939979181]
 texture = ExtResource("2_6tkkx")
-offset = Vector2(0, -12)
+offset = Vector2(0, -13)
 hframes = 20
 vframes = 12
 frame = 1
@@ -485,13 +526,15 @@ parameters/attack/blend_position = -0.2555641
 parameters/walk/blend_position = -0.0007674694
 
 [node name="HealthComponent" parent="." index="5" unique_id=1737891229]
-max_health = 10.0
+max_health = 4.0
 
 [node name="SpeedComponent" parent="." index="6" unique_id=1246756489]
 speed = 60.0
 
-[node name="CollisionShape2D" parent="HitboxComponent" parent_id_path=PackedInt32Array(12859837) index="0" unique_id=2085124351]
+[node name="HitboxComponent" parent="." index="7" unique_id=12859837]
 position = Vector2(0, -10)
+
+[node name="CollisionShape2D" parent="HitboxComponent" index="0" unique_id=2085124351]
 shape = SubResource("CircleShape2D_52cv8")
 
 [node name="EnemyDetector" parent="." index="8" unique_id=1735545960]
@@ -500,17 +543,18 @@ position = Vector2(0, -10)
 [node name="CollisionShape2D" parent="EnemyDetector" index="0" unique_id=1173535054]
 shape = SubResource("CircleShape2D_dd48g")
 
-[node name="CollisionShape2D" parent="AttackArea" parent_id_path=PackedInt32Array(371047017) index="0" unique_id=2003035925]
-position = Vector2(0, -10)
+[node name="AttackArea" parent="." index="9" unique_id=371047017]
+position = Vector2(0, -12)
+
+[node name="CollisionShape2D" parent="AttackArea" index="0" unique_id=2003035925]
 shape = SubResource("CircleShape2D_nn6g2")
 
-[node name="AbilityTimer" parent="." index="12" unique_id=1781184729]
-wait_time = 10.0
+[node name="AttackInAreaComponent" parent="." index="10" unique_id=1084483780]
+position = Vector2(0, -12)
 
-[node name="AttackInAreaComponent" parent="." index="14" unique_id=1334019429 instance=ExtResource("3_dd48g")]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackInAreaComponent" index="0" unique_id=950292114]
-position = Vector2(0, -10)
+[node name="CollisionShape2D" parent="AttackInAreaComponent" index="0" unique_id=153806753]
 shape = SubResource("ConvexPolygonShape2D_hl28b")
-disabled = true
 debug_color = Color(1, 0, 0, 0.19607843)
+
+[node name="AbilityTimer" parent="." index="13" unique_id=1781184729]
+wait_time = 10.0

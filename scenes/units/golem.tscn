@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://bcn72qka7i8ua" path="res://goap/unit.tscn" id="1_dt1xs"]
 [ext_resource type="Texture2D" uid="uid://gt430xfl05il" path="res://sprites/units/golem.png" id="2_4yald"]
 [ext_resource type="Script" uid="uid://dfsmbq75ch321" path="res://scripts/units/golem.gd" id="2_ck2e0"]
-[ext_resource type="PackedScene" uid="uid://b2fsxrfgdyylq" path="res://components/attack_in_area_component.tscn" id="4_fyu0h"]
 [ext_resource type="PackedScene" uid="uid://bhij827s40gvo" path="res://components/close_enemy_detector.tscn" id="5_fyu0h"]
 [ext_resource type="PackedScene" uid="uid://c0uy8e5dsx5j7" path="res://components/friend_detector.tscn" id="6_ftlvg"]
 
@@ -393,7 +392,7 @@ radius = 100.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xtvw"]
 radius = 18.0278
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_fyu0h"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_oknxm"]
 radius = 18.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ftlvg"]
@@ -460,19 +459,20 @@ position = Vector2(0, -8)
 [node name="CollisionShape2D" parent="AttackArea" index="0" unique_id=2003035925]
 shape = SubResource("CircleShape2D_0xtvw")
 
-[node name="AiNavigationComponent" parent="." index="10" unique_id=39583629]
-debug_enabled = false
-
-[node name="AttackInAreaComponent" parent="." index="13" unique_id=2009538576 instance=ExtResource("4_fyu0h")]
+[node name="AttackInAreaComponent" parent="." index="10" unique_id=1084483780]
 position = Vector2(0, -8)
 knockback_force = 100.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackInAreaComponent" index="0" unique_id=1000224509]
-shape = SubResource("CircleShape2D_fyu0h")
-disabled = true
-debug_color = Color(1, 0, 0, 0.196078)
+[node name="CollisionShape2D" parent="AttackInAreaComponent" index="0" unique_id=153806753]
+z_index = 10
+z_as_relative = false
+shape = SubResource("CircleShape2D_oknxm")
+debug_color = Color(1, 0, 0, 0.19607843)
 
-[node name="CloseEnemyDetector" parent="." index="14" unique_id=1354060157 instance=ExtResource("5_fyu0h")]
+[node name="AiNavigationComponent" parent="." index="11" unique_id=39583629]
+debug_enabled = false
+
+[node name="CloseEnemyDetector" parent="." index="13" unique_id=1354060157 instance=ExtResource("5_fyu0h")]
 position = Vector2(0, -8)
 collision_layer = 0
 collision_mask = 0
@@ -482,7 +482,7 @@ monitorable = false
 shape = SubResource("CircleShape2D_ftlvg")
 debug_color = Color(1, 0, 1, 0.196078)
 
-[node name="FriendDetector" parent="." index="15" unique_id=1440898486 instance=ExtResource("6_ftlvg")]
+[node name="FriendDetector" parent="." index="14" unique_id=1440898486 instance=ExtResource("6_ftlvg")]
 position = Vector2(0, -8)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FriendDetector" index="0" unique_id=504598891]

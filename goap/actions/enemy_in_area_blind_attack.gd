@@ -1,5 +1,5 @@
 extends GoapAction
-class_name EnemyInAreaAttack
+class_name EnemyInAreaBlindAttack
 
 func _set_own_parameters():
 	priority = 4
@@ -8,9 +8,9 @@ func _set_own_parameters():
 func get_conditions() -> Array:
 	return [["enemy_in_attack_area", true]]
 
-var best_enemy: Unit
-
 func one_perform():
+	if agent.physic_state == PhysicState.ATTACK:
+		return
 	agent.change_state(PhysicState.ATTACK)
 	await agent.attack_completed
 	if not is_instance_valid(agent): return

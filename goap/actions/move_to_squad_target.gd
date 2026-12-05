@@ -13,9 +13,11 @@ func one_perform():
 	ai_navigation_component.target_desired_distance = 20
 
 func perform():
+	agent.set_target_enemy(squad.get_squad_target())
+	
 	if not agent.navigation_is_valid():
 		return
 	agent.move_along_the_path()
 	
-	if agent.physic_state == 0 or squad.get_squad_target() == null:
+	if agent.physic_state == PhysicState.IDLE or squad.get_squad_target() == null:
 		_complete()

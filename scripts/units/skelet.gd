@@ -1,19 +1,13 @@
 extends Unit
 
+var target_enemy_x_dir: float = 1.
 
 func get_actions() -> Array:
-	return [MoveToSquadPosition.new(), MoveToBestEnemy.new(), MoveToSquadTarget.new(), EnemyInAreaAttack.new()]
+	return [MoveToSquadPosition.new(), MoveToBestEnemy.new(), MoveToSquadTarget.new(), EnemyInAreaTargetAttack.new()]
 
 func onready():
-	attack_in_area_component = $AttackInAreaComponent
-	$AttackInAreaComponent/CollisionShape2D.disabled = true
 	if squad == null:
 		return
-	match squad.team:
-		0:
-			attack_in_area_component.set_collision_mask_value(4, true)
-		1:
-			attack_in_area_component.set_collision_mask_value(3, true)
 
 func additional_physics_process():
 	pass
@@ -52,7 +46,7 @@ func _process(_delta: float) -> void:
 			anim_tree["parameters/conditions/is_idle"] = false
 			anim_tree["parameters/conditions/is_stun"] = false
 			anim_tree["parameters/conditions/is_walk"] = false
-			#anim_tree["parameters/attack/blend_position"] = ## x до врага
+			anim_tree["parameters/attack/blend_position"] = target_enemy_x_dir
 		PhysicState.STUN:
 			anim_tree["parameters/conditions/is_ability_end"] = false
 			anim_tree["parameters/conditions/is_ability_idle"] = false
@@ -83,3 +77,14 @@ func _process(_delta: float) -> void:
 			anim_tree["parameters/conditions/is_idle"] = false
 			anim_tree["parameters/conditions/is_stun"] = false
 			anim_tree["parameters/conditions/is_walk"] = false
+
+func set_target_enemy(en: Unit): ## переопределен
+	if not is_instance_valid(en): return
+	target_enemy = en
+	var direction: Vector2 = global_position.direction_to(target_enemy.global_position)
+	target_enemy_x_dir = sign(direction.x)
+	if target_enemy_x_dir == -1.:
+		attack_in_area_component.get_child(0).rotation = PI
+	else:
+		attack_in_area_component.get_child(0).rotation = 0.
+	
