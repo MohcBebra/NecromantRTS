@@ -19,6 +19,17 @@ extends TileMapLayer
 																	[1,0,0,0] : Vector2i(3,3),}
 
 func _ready():
+	var noise_tex := NoiseTexture2D.new()
+	noise_tex.seamless = true
+	var noise := FastNoiseLite.new()
+	noise.fractal_lacunarity = 2.81
+	noise.fractal_gain = 0.605
+	noise.fractal_weighted_strength = 0.17
+	noise.seed = randi()
+	noise_tex.noise = noise
+	
+	$GrassLayer.material.set_shader_parameter("noise_texture1", noise_tex)
+	
 	var world_tiles_data: Array[Array]
 	for i: int in len(visual_layers):
 		world_tiles_data.append([Vector2i(i,0), visual_layers[i]])
@@ -29,7 +40,8 @@ func _ready():
 			for cell_coord in world_cells:
 				place_visual_tile(cell_coord, world_tile[0], world_tile[1])
 	
-	self.clear()
+	
+	#self.clear()
 
 func place_visual_tile(cell_coords: Vector2i, world_tile_atlas_coords: Vector2i, visual_layer: TileMapLayer):
 	for x: int in range(2):

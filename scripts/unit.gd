@@ -169,6 +169,8 @@ func death():
 	velocity = Vector2.ZERO
 	attack_in_area_component.get_child(0).call_deferred("set_disabled", true)
 	hitbox_component.get_child(0).call_deferred("set_disabled", true)
+	team_circle.visible = false
+	info_label.visible = false
 	if ai_navigation_component.current_action != null:
 		ai_navigation_component.current_action = null
 	if squad != null:
