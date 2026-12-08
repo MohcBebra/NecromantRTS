@@ -1,34 +1,8 @@
-[gd_scene format=4 uid="uid://buo5etgbsq878"]
+[gd_scene format=3 uid="uid://buo5etgbsq878"]
 
 [ext_resource type="Texture2D" uid="uid://crdbt3x346uyn" path="res://sprites/tilemaps/grass_worldlayer.png" id="1_s5lql"]
 [ext_resource type="Script" uid="uid://cdgdel1agc33n" path="res://scripts/tilemaps/world_layer.gd" id="2_jiaie"]
 [ext_resource type="Texture2D" uid="uid://beoe714d7o3vg" path="res://sprites/tilemaps/h_grass.png" id="3_3h7tx"]
-[ext_resource type="Shader" uid="uid://b60whc85yxi77" path="res://shaders/world_layer.gdshader" id="3_jiaie"]
-[ext_resource type="Script" uid="uid://cet7n8qb4cm7t" path="res://scripts/tilemaps/grass_layer.gd" id="5_dlfmh"]
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_3w3qm"]
-seed = 60
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jiaie"]
-noise = SubResource("FastNoiseLite_3w3qm")
-seamless = true
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_vwpcf"]
-seed = 45
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dlfmh"]
-noise = SubResource("FastNoiseLite_vwpcf")
-seamless = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dlfmh"]
-shader = ExtResource("3_jiaie")
-shader_parameter/target_color = Color(0.27058825, 0.5411765, 0.34901962, 1)
-shader_parameter/noise_texture1 = SubResource("NoiseTexture2D_jiaie")
-shader_parameter/noise_treshold1 = 0.5
-shader_parameter/noise_texture2 = SubResource("NoiseTexture2D_dlfmh")
-shader_parameter/noise_treshold2 = 0.5
-shader_parameter/grass_color1 = Color(0.3647059, 0.654902, 0.3647059, 1)
-shader_parameter/grass_color2 = Color(0.23512831, 0.48188555, 0.35984454, 1)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j3yku"]
 texture = ExtResource("1_s5lql")
@@ -38,38 +12,6 @@ texture_region_size = Vector2i(24, 24)
 [sub_resource type="TileSet" id="TileSet_3kunl"]
 tile_size = Vector2i(24, 24)
 sources/0 = SubResource("TileSetAtlasSource_j3yku")
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_dlfmh"]
-seed = 24
-fractal_lacunarity = 2.81
-fractal_gain = 0.605
-fractal_weighted_strength = 0.17
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vwpcf"]
-noise = SubResource("FastNoiseLite_dlfmh")
-seamless = true
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_0fyc2"]
-noise_type = 0
-seed = 66
-frequency = 0.0072
-fractal_lacunarity = 2.96
-fractal_gain = 0.52
-fractal_weighted_strength = 0.08
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3w3qm"]
-noise = SubResource("FastNoiseLite_0fyc2")
-seamless = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_3w3qm"]
-shader = ExtResource("3_jiaie")
-shader_parameter/target_color = Color(0.27058825, 0.5411765, 0.34901962, 1)
-shader_parameter/noise_texture1 = SubResource("NoiseTexture2D_vwpcf")
-shader_parameter/noise_treshold1 = 0.40000000596048
-shader_parameter/noise_texture2 = SubResource("NoiseTexture2D_3w3qm")
-shader_parameter/noise_treshold2 = 0.2500000037253
-shader_parameter/grass_color1 = Color(0.3446115, 0.5883611, 0.37157843, 1)
-shader_parameter/grass_color2 = Color(0.23377246, 0.5074528, 0.35716274, 1)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jiaie"]
 texture = ExtResource("3_3h7tx")
@@ -108,13 +50,10 @@ physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_jiaie")
 
 [node name="WorldLayer" type="TileMapLayer" unique_id=1898257298]
-material = SubResource("ShaderMaterial_dlfmh")
 tile_set = SubResource("TileSet_3kunl")
 script = ExtResource("2_jiaie")
 
 [node name="GrassLayer" type="TileMapLayer" parent="." unique_id=597796579]
-material = SubResource("ShaderMaterial_3w3qm")
+self_modulate = Color(1, 0, 1, 1)
 position = Vector2(-12, -12)
-tile_map_data = PackedByteArray("AAAOABMAAAACAAEAAAAOABQAAAACAAEAAAAOABUAAAACAAEAAAAOABYAAAACAAEAAAAOABcAAAACAAEAAAAOABgAAAACAAEAAAAOABkAAAACAAEAAAAOABoAAAACAAEAAAAOABsAAAACAAEAAAAPABMAAAACAAEAAAAPABQAAAACAAEAAAAPABUAAAACAAEAAAAPABYAAAACAAEAAAAPABcAAAACAAEAAAAPABgAAAACAAEAAAAPABkAAAACAAEAAAAPABoAAAACAAEAAAAPABsAAAACAAEAAAAQABMAAAACAAEAAAAQABQAAAACAAEAAAAQABUAAAACAAEAAAAQABYAAAACAAEAAAAQABcAAAACAAEAAAAQABgAAAACAAEAAAAQABkAAAACAAEAAAAQABoAAAACAAEAAAAQABsAAAACAAEAAAARABMAAAACAAEAAAARABQAAAACAAEAAAARABUAAAACAAEAAAARABYAAAACAAEAAAARABcAAAACAAEAAAARABgAAAACAAEAAAARABkAAAACAAEAAAARABoAAAACAAEAAAARABsAAAACAAEAAAASABMAAAACAAEAAAASABQAAAACAAEAAAASABUAAAACAAEAAAASABYAAAACAAEAAAASABcAAAACAAEAAAASABgAAAACAAEAAAASABkAAAACAAEAAAASABoAAAACAAEAAAASABsAAAACAAEAAAATABMAAAACAAEAAAATABQAAAACAAEAAAATABUAAAACAAEAAAATABYAAAACAAEAAAATABcAAAACAAEAAAATABgAAAACAAEAAAATABkAAAACAAEAAAATABoAAAACAAEAAAATABsAAAACAAEAAAAUABMAAAACAAEAAAAUABQAAAACAAEAAAAUABUAAAACAAEAAAAUABYAAAACAAEAAAAUABcAAAACAAEAAAAUABgAAAACAAEAAAAUABkAAAACAAEAAAAUABoAAAACAAEAAAAUABsAAAACAAEAAAAVABMAAAACAAEAAAAVABQAAAACAAEAAAAVABUAAAACAAEAAAAVABYAAAACAAEAAAAVABcAAAACAAEAAAAVABgAAAACAAEAAAAVABkAAAACAAEAAAAVABoAAAACAAEAAAAVABsAAAACAAEAAAAWABMAAAACAAEAAAAWABQAAAACAAEAAAAWABUAAAACAAEAAAAWABYAAAACAAEAAAAWABcAAAACAAEAAAAWABgAAAACAAEAAAAWABkAAAACAAEAAAAWABoAAAACAAEAAAAWABsAAAACAAEAAAAXABMAAAACAAEAAAAXABQAAAACAAEAAAAXABUAAAACAAEAAAAXABYAAAACAAEAAAAXABcAAAACAAEAAAAXABgAAAACAAEAAAAXABkAAAACAAEAAAAXABoAAAACAAEAAAAXABsAAAACAAEAAAAYABMAAAACAAEAAAAYABQAAAACAAEAAAAYABUAAAACAAEAAAAYABYAAAACAAEAAAAYABcAAAACAAEAAAAYABgAAAACAAEAAAAYABkAAAACAAEAAAAYABoAAAACAAEAAAAYABsAAAACAAEAAAAZABMAAAACAAEAAAAZABQAAAACAAEAAAAZABUAAAACAAEAAAAZABYAAAACAAEAAAAZABcAAAACAAEAAAAZABgAAAACAAEAAAAZABkAAAACAAEAAAAZABoAAAACAAEAAAAZABsAAAACAAEAAAAaABMAAAACAAEAAAAaABQAAAACAAEAAAAaABUAAAACAAEAAAAaABYAAAACAAEAAAAaABcAAAACAAEAAAAaABgAAAACAAEAAAAaABkAAAACAAEAAAAaABoAAAACAAEAAAAaABsAAAACAAEAAAAbABMAAAACAAEAAAAbABQAAAACAAEAAAAbABUAAAACAAEAAAAbABYAAAACAAEAAAAbABcAAAACAAEAAAAbABgAAAACAAEAAAAbABkAAAACAAEAAAAbABoAAAACAAEAAAAbABsAAAACAAEAAAA=")
 tile_set = SubResource("TileSet_j3yku")
-script = ExtResource("5_dlfmh")
