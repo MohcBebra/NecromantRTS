@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://hjkk84vs7ema"]
+[gd_scene format=3 uid="uid://hjkk84vs7ema"]
 
 [ext_resource type="Texture2D" uid="uid://ct28by1sf35d5" path="res://sprites/Undead_spawner.png" id="1_2oy50"]
 [ext_resource type="Script" uid="uid://bc4v1ketrmsww" path="res://scripts/spawners/undead_spawner.gd" id="1_xnufg"]
@@ -7,14 +7,14 @@
 radius = 6.0
 height = 68.0
 
-[node name="UndeadSpawner" type="StaticBody2D"]
+[node name="UndeadSpawner" type="StaticBody2D" unique_id=758661194]
 z_as_relative = false
 y_sort_enabled = true
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_xnufg")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=113888631]
 z_index = 2
 z_as_relative = false
 y_sort_enabled = true
@@ -23,19 +23,21 @@ offset = Vector2(1, -35)
 hframes = 6
 vframes = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=200932136]
 z_index = 3
 z_as_relative = false
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_xnufg")
 
-[node name="SelectArea" type="Area2D" parent="."]
+[node name="SelectArea" type="Area2D" parent="." unique_id=1573674899]
 monitorable = false
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SelectArea"]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SelectArea" unique_id=1685214697]
 polygon = PackedVector2Array(15, -77.5, 15, -75.5, -5.4, -68, -8.5, -68, -11.1, -59.6, -18, -68.7, -18, -72.1, -38.4, -63, -42.2, -63, -39, -56.6, -39, -53.7, -29.7, -55, -29, -55, -29, -29.3, -30.5, -30, -33.1, -30, -35.1, -27, -37.1, -27, -35.9, 4, 34.8, 4, 37, -12.9, 37, -16.2, 43, -22.2, 43, -25.6, 38, -33.7, 38, -42.1, 35, -44.1, 35, -46.4, 27.6, -45, 29.5, -53, 30.3, -53, 31.4, -55.5, 29, -57.9, 29, -58.9, 32, -60.9, 32, -73.6)
 
-[node name="LabelEnergy" type="Label" parent="."]
+[node name="LabelEnergy" type="Label" parent="." unique_id=1574870857]
+z_index = 10
+z_as_relative = false
 offset_left = -40.0
 offset_top = -100.0
 offset_right = 40.0

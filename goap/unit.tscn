@@ -23,7 +23,6 @@ y_sort_enabled = true
 
 [node name="team_circle" type="Sprite2D" parent="." unique_id=666783657]
 z_index = 1
-z_as_relative = false
 y_sort_enabled = true
 texture = ExtResource("2_uhbcc")
 
