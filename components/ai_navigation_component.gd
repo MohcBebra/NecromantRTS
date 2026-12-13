@@ -4,7 +4,7 @@ class_name AiNavigationComponent
 @onready var agent: Unit
 @onready var squad: Squad = null
 
-var actions: Array
+var actions: Array[GoapAction]
 var current_action: GoapAction = null
 
 var conditions: Dictionary[String, bool] = {
@@ -21,11 +21,11 @@ func _ready():
 	if agent.get_parent().get_parent() is not Squad:
 		squad = null
 		return
-	if agent.get_actions().is_empty():
-		return
-	actions = agent.get_actions()
-	for a: GoapAction in actions:
-		a._set_own_parameters()
+	#if agent.get_actions().is_empty():
+		#return
+	#actions = agent.get_actions()
+	#for a: GoapAction in actions:
+		#a._set_own_parameters()
 	
 	squad = agent.get_parent().get_parent()
 	squad.squad_target_changed.connect(Callable(squad_target_changed))
@@ -97,6 +97,7 @@ func action_complete():
 	choose_action()
 func action_failed():
 	current_action = null
+	agent.info_label.text = ""
 
 ################################### CHANGES ####################################
 func add_condition(cond: String):
@@ -125,6 +126,9 @@ func set_info_label(dict: Dictionary): ## лейбл с инфом про дей
 			result_text += "[p][color=#00d5ff]" + key_name + ": " + str(dict[key]) + "[/color][/p]"
 		i += 1
 	agent.info_label.text = result_text
+	if sort_dict.size() > 3:
+		agent.info_label.size.y = 70. + (sort_dict.size() - 3) * 8.
+		agent.info_label.position.y = -55. - (sort_dict.size() - 3) * 8.
 
 ################################### СИГНАЛЫ ####################################
 func near_enemies_changed(near_enemies: Array):

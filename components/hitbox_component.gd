@@ -5,6 +5,10 @@ class_name HitboxComponent
 @export var agent_is_pushes_away: bool = true
 
 func take_attack(attack: Attack):
+	if attack.type == Attack.AttackType.DIRECTED:
+		if not get_parent().is_direct_damagable:
+			return
+	
 	if health_component:
 		health_component.decrease_health(attack)
 	

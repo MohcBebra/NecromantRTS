@@ -434,7 +434,7 @@ parameters/ability/blend_position = -0.00768048
 parameters/walk/blend_position = 0.0
 
 [node name="HealthComponent" parent="." index="5" unique_id=1737891229]
-max_health = 5.0
+max_health = 200
 
 [node name="SpeedComponent" parent="." index="6" unique_id=1246756489]
 speed = 40.0
@@ -461,6 +461,7 @@ shape = SubResource("CircleShape2D_0xtvw")
 
 [node name="AttackInAreaComponent" parent="." index="10" unique_id=1084483780]
 position = Vector2(0, -8)
+damage = 50
 knockback_force = 100.0
 
 [node name="CollisionShape2D" parent="AttackInAreaComponent" index="0" unique_id=153806753]
@@ -480,7 +481,7 @@ monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CloseEnemyDetector" index="0" unique_id=2131557293]
 shape = SubResource("CircleShape2D_ftlvg")
-debug_color = Color(1, 0, 1, 0.196078)
+debug_color = Color(1, 0, 1, 0.067)
 
 [node name="FriendDetector" parent="." index="14" unique_id=1440898486 instance=ExtResource("6_ftlvg")]
 position = Vector2(0, -8)
@@ -493,7 +494,5 @@ debug_color = Color(0, 1, 0, 0.196078)
 [connection signal="death" from="HealthComponent" to="AiNavigationComponent" method="death"]
 [connection signal="area_shape_entered" from="CloseEnemyDetector" to="." method="_close_enemy_detector_area_shape_entered"]
 [connection signal="area_shape_exited" from="CloseEnemyDetector" to="." method="_close_enemy_detector_area_shape_exited"]
-[connection signal="body_entered" from="CloseEnemyDetector" to="." method="_close_enemy_detector_body_entered"]
-[connection signal="body_exited" from="CloseEnemyDetector" to="." method="_close_enemy_detector_body_exited"]
 [connection signal="area_shape_entered" from="FriendDetector" to="." method="_friend_detector_area_shape_entered"]
 [connection signal="area_shape_exited" from="FriendDetector" to="." method="_friend_detector_area_shape_exited"]

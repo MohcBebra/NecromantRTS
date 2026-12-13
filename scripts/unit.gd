@@ -24,6 +24,9 @@ var friend_detector: Area2D = null
 
 var squad: Squad = null
 
+var actions: Array[GoapAction]:
+	set = set_actions
+
 @export var physic_state = PhysicState.IDLE
 
 var near_enemies: Array
@@ -31,11 +34,20 @@ var enemies_in_attack_area: Array
 var target_enemy: Unit = null
 
 enum UnitType {MELEE, RANGED}
+@export_group("species")
 @export var unit_type: UnitType = UnitType.MELEE
 @export var has_aoe: bool = false
+@export var is_targetable: bool = true
+@export var is_direct_damagable: bool = true
 
 @export var aggression: int = 0:
 	set = set_agression
+
+func set_actions(new_actions: Array[GoapAction]):
+	actions = new_actions
+	ai_navigation_component.actions = actions
+	for a: GoapAction in ai_navigation_component.actions:
+		a._set_own_parameters()
 
 func set_agression(new_agression: int):
 	aggression = new_agression
@@ -124,14 +136,12 @@ func _ai_navigation_component_velocity_computed(safe_velocity: Vector2):
 			velocity = safe_velocity
 
 func _enemy_detector_area_shape_entered(_area_rid: RID, area: HitboxComponent, _area_shape_index: int, _local_shape_index: int):
-	if not is_instance_valid(area): return
 	near_enemies.append(area.get_parent())
 	emit_signal("near_enemies_changed", near_enemies)
 	if friend_detector != null:
 		friend_detector.get_child(0).call_deferred("set_disabled", false)
 		friend_detector.position = Vector2.ZERO
 func _enemy_detector_area_shape_exited(_area_rid: RID, area: HitboxComponent, _area_shape_index: int, _local_shape_index: int):
-	if not is_instance_valid(area): return
 	near_enemies.erase(area.get_parent())
 	emit_signal("near_enemies_changed", near_enemies)
 	if friend_detector != null:
@@ -139,11 +149,9 @@ func _enemy_detector_area_shape_exited(_area_rid: RID, area: HitboxComponent, _a
 			friend_detector.get_child(0).call_deferred("set_disabled", true)
 
 func _attack_area_area_shape_entered(_area_rid: RID, area: HitboxComponent, _area_shape_index: int, _local_shape_index: int):
-	if not is_instance_valid(area): return
 	enemies_in_attack_area.append(area.get_parent())
 	emit_signal("enemies_in_attack_area_changed", enemies_in_attack_area)
 func _attack_area_area_shape_exited(_area_rid: RID, area: HitboxComponent, _area_shape_index: int, _local_shape_index: int):
-	if not is_instance_valid(area): return
 	enemies_in_attack_area.erase(area.get_parent())
 	emit_signal("enemies_in_attack_area_changed", enemies_in_attack_area)
 
@@ -181,7 +189,7 @@ func death():
 
 #################################### RETURN ####################################
 func get_actions() -> Array: ## у каждого юнита свои действия
-	return []
+	return actions
 
 func get_hitbox() -> HitboxComponent:
 	return hitbox_component
@@ -221,6 +229,14 @@ func get_best_enemy() -> Unit: ## для получения наилучшего
 		if near_enemies.has(squad.get_squad_target()):
 			return squad.get_squad_target()
 	
+	return nearest_enemy
+
+func get_closest_enemy() -> Unit:
+	if near_enemies.is_empty(): return null
+	var nearest_enemy: Unit = near_enemies[0]
+	for enemy: Unit in near_enemies:
+		if global_position.distance_to(enemy.global_position) < global_position.distance_to(nearest_enemy.global_position):
+			nearest_enemy = enemy
 	return nearest_enemy
 
 func navigation_is_valid() -> bool:

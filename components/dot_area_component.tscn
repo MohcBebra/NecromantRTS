@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cap07twuptn58"]
+
+[ext_resource type="Script" uid="uid://6d4c7ctvxmt4" path="res://components/dot_area_component.gd" id="1_pi2kg"]
+
+[node name="DOTAreaComponent" type="Area2D" unique_id=1360728778]
+collision_layer = 0
+collision_mask = 0
+monitorable = false
+script = ExtResource("1_pi2kg")
+
+[node name="Timer" type="Timer" parent="." unique_id=1513849423]
+process_callback = 0
+
+[connection signal="area_shape_entered" from="." to="." method="_on_area_shape_entered"]
+[connection signal="area_shape_exited" from="." to="." method="_on_area_shape_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

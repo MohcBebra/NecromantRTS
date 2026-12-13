@@ -8,6 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://bdsyb3cwjc2cj" path="res://components/ai_navigation_component.tscn" id="5_e2ryt"]
 [ext_resource type="PackedScene" uid="uid://b2fsxrfgdyylq" path="res://components/attack_in_area_component.tscn" id="6_uhbcc"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_ynfmh"]
+font_size = 7
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
 [node name="Unit" type="CharacterBody2D" unique_id=841474793]
 z_as_relative = false
 y_sort_enabled = true
@@ -34,7 +39,8 @@ debug_color = Color(0, 0.6, 0.701961, 0.196078)
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=2140759801]
 
-[node name="HealthComponent" parent="." unique_id=1737891229 instance=ExtResource("2_ey3e0")]
+[node name="HealthComponent" parent="." unique_id=1737891229 node_paths=PackedStringArray("health_label") instance=ExtResource("2_ey3e0")]
+health_label = NodePath("../HealthLabel")
 
 [node name="SpeedComponent" parent="." unique_id=1246756489 instance=ExtResource("4_oknxm")]
 
@@ -87,6 +93,7 @@ wait_time = 5.0
 one_shot = true
 
 [node name="InfoLabel" type="RichTextLabel" parent="." unique_id=728771410]
+visible = false
 modulate = Color(1, 1, 1, 0.5882353)
 z_index = 10
 z_as_relative = false
@@ -110,6 +117,17 @@ theme_override_font_sizes/italics_font_size = 7
 theme_override_font_sizes/mono_font_size = 7
 bbcode_enabled = true
 scroll_active = false
+
+[node name="HealthLabel" type="Label" parent="." unique_id=1828645846]
+z_index = 10
+z_as_relative = false
+offset_left = -13.0
+offset_top = 6.0
+offset_right = 15.0
+offset_bottom = 13.0
+text = "0"
+label_settings = SubResource("LabelSettings_ynfmh")
+horizontal_alignment = 1
 
 [connection signal="enemies_in_attack_area_changed" from="." to="AiNavigationComponent" method="_unit_enemies_in_attack_area_changed"]
 [connection signal="near_enemies_changed" from="." to="AiNavigationComponent" method="near_enemies_changed"]

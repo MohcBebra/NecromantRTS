@@ -11,15 +11,13 @@ func get_conditions() -> Array:
 var best_enemy: Unit
 
 func one_perform():
-	var close_enemies: Array = agent.get_close_enemies()
-	
 	ai_navigation_component.set_condition(["ability_is_ready", false])
 	var timer: Timer = agent.get_ability_timer()
 	if not timer.is_stopped():
 		timer.stop()
 	timer.start()
 	
-	best_enemy = get_best_enemy(close_enemies)
+	best_enemy = agent.get_best_enemy()
 	agent.set_enemy_for_ability(best_enemy)
 	agent.change_state(PhysicState.ABILITY)
 	
@@ -93,17 +91,6 @@ func one_perform():
 	agent.change_state(PhysicState.IDLE)
 	best_enemy.stun_with_timer()
 	_complete()
-
-func get_best_enemy(close_enemies: Array) -> Unit:
-	if is_instance_valid(squad.get_squad_target()):
-		if close_enemies.has(squad.get_squad_target()):
-			return squad.get_squad_target()
-	
-	var low_hp_enemy: Unit = close_enemies[0]
-	for enemy: Unit in close_enemies:
-		if enemy.get_health() < low_hp_enemy.get_health():
-			low_hp_enemy = enemy
-	return low_hp_enemy
 
 func perform():
 	pass

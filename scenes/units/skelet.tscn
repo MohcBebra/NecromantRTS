@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://bcn72qka7i8ua" path="res://goap/unit.tscn" id="1_621qk"]
 [ext_resource type="Texture2D" uid="uid://dwciydi3k5eeb" path="res://sprites/units/skelet.png" id="2_6tkkx"]
 [ext_resource type="Script" uid="uid://bwxkp8gpal13u" path="res://scripts/units/skelet.gd" id="2_nn6g2"]
+[ext_resource type="PackedScene" uid="uid://bhij827s40gvo" path="res://components/close_enemy_detector.tscn" id="4_nn6g2"]
+[ext_resource type="PackedScene" uid="uid://cap07twuptn58" path="res://components/dot_area_component.tscn" id="5_hl28b"]
 
 [sub_resource type="Animation" id="Animation_6tkkx"]
 length = 0.001
@@ -29,10 +31,24 @@ tracks/0/path = NodePath("Sprite2D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
+"times": PackedFloat32Array(0, 0.099999994),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [Vector2i(1, 7), Vector2i(0, 7)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_on_ability_end_animation_ended"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_jt3x4"]
@@ -66,6 +82,20 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [Vector2i(0, 7), Vector2i(1, 7)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"ability_animation_complete"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_3nh2y"]
@@ -418,18 +448,6 @@ advance_condition = &"is_ability_idle"
 advance_mode = 2
 advance_condition = &"is_ability_walk"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4fppw"]
-advance_mode = 2
-advance_condition = &"is_ability_end"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8k120"]
-advance_mode = 2
-advance_condition = &"is_ability_end"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_aj5wy"]
-advance_mode = 2
-advance_condition = &"is_idle"
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nn6g2"]
 advance_mode = 2
 advance_condition = &"is_death"
@@ -458,13 +476,37 @@ advance_condition = &"is_death"
 advance_mode = 2
 advance_condition = &"is_death"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4fppw"]
+advance_mode = 2
+advance_condition = &"is_ability_end"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8k120"]
+advance_mode = 2
+advance_condition = &"is_ability_end"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_aj5wy"]
+advance_mode = 2
+advance_condition = &"is_idle"
+
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rlrqt"]
+advance_mode = 2
+advance_condition = &"is_attack"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hbe4t"]
+advance_mode = 2
+advance_condition = &"is_walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_skf4j"]
+advance_mode = 2
+advance_condition = &"is_stun"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_17t4e"]
 advance_mode = 2
 advance_condition = &"is_death"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_6tkkx"]
 states/ability_end/node = SubResource("AnimationNodeAnimation_cijdo")
-states/ability_end/position = Vector2(587, 391.08728)
+states/ability_end/position = Vector2(587, 391.60352)
 states/ability_idle/node = SubResource("AnimationNodeAnimation_ypi1r")
 states/ability_idle/position = Vector2(501, 291.60352)
 states/ability_start/node = SubResource("AnimationNodeAnimation_6tkkx")
@@ -481,8 +523,8 @@ states/stun/node = SubResource("AnimationNodeAnimation_hl28b")
 states/stun/position = Vector2(473, 2)
 states/walk/node = SubResource("AnimationNodeBlendSpace1D_1g58c")
 states/walk/position = Vector2(587, 100)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_jt3x4"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_1vjl8"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_emhxp"), "idle", "stun", SubResource("AnimationNodeStateMachineTransition_fsgyr"), "walk", "stun", SubResource("AnimationNodeStateMachineTransition_ypi1r"), "stun", "idle", SubResource("AnimationNodeStateMachineTransition_6i0m2"), "stun", "walk", SubResource("AnimationNodeStateMachineTransition_d0r8i"), "idle", "attack", SubResource("AnimationNodeStateMachineTransition_2sbih"), "walk", "attack", SubResource("AnimationNodeStateMachineTransition_ctcai"), "attack", "stun", SubResource("AnimationNodeStateMachineTransition_6tkkx"), "attack", "idle", SubResource("AnimationNodeStateMachineTransition_dd48g"), "idle", "ability_start", SubResource("AnimationNodeStateMachineTransition_to7ed"), "walk", "ability_start", SubResource("AnimationNodeStateMachineTransition_mkq6s"), "attack", "ability_start", SubResource("AnimationNodeStateMachineTransition_mwxk6"), "stun", "ability_start", SubResource("AnimationNodeStateMachineTransition_g0j3x"), "ability_start", "ability_walk", SubResource("AnimationNodeStateMachineTransition_qkfuy"), "ability_start", "ability_idle", SubResource("AnimationNodeStateMachineTransition_l6prt"), "ability_walk", "ability_idle", SubResource("AnimationNodeStateMachineTransition_jdnyj"), "ability_idle", "ability_walk", SubResource("AnimationNodeStateMachineTransition_wghuk"), "ability_walk", "ability_end", SubResource("AnimationNodeStateMachineTransition_4fppw"), "ability_idle", "ability_end", SubResource("AnimationNodeStateMachineTransition_8k120"), "ability_end", "idle", SubResource("AnimationNodeStateMachineTransition_aj5wy"), "idle", "death", SubResource("AnimationNodeStateMachineTransition_nn6g2"), "stun", "death", SubResource("AnimationNodeStateMachineTransition_hl28b"), "attack", "death", SubResource("AnimationNodeStateMachineTransition_qy4gl"), "ability_start", "death", SubResource("AnimationNodeStateMachineTransition_52cv8"), "walk", "death", SubResource("AnimationNodeStateMachineTransition_1g58c"), "ability_idle", "death", SubResource("AnimationNodeStateMachineTransition_3nh2y"), "ability_walk", "death", SubResource("AnimationNodeStateMachineTransition_cijdo"), "ability_end", "death", SubResource("AnimationNodeStateMachineTransition_rlrqt")]
-graph_offset = Vector2(38, 52.6035)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_jt3x4"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_1vjl8"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_emhxp"), "idle", "stun", SubResource("AnimationNodeStateMachineTransition_fsgyr"), "walk", "stun", SubResource("AnimationNodeStateMachineTransition_ypi1r"), "stun", "idle", SubResource("AnimationNodeStateMachineTransition_6i0m2"), "stun", "walk", SubResource("AnimationNodeStateMachineTransition_d0r8i"), "idle", "attack", SubResource("AnimationNodeStateMachineTransition_2sbih"), "walk", "attack", SubResource("AnimationNodeStateMachineTransition_ctcai"), "attack", "stun", SubResource("AnimationNodeStateMachineTransition_6tkkx"), "attack", "idle", SubResource("AnimationNodeStateMachineTransition_dd48g"), "idle", "ability_start", SubResource("AnimationNodeStateMachineTransition_to7ed"), "walk", "ability_start", SubResource("AnimationNodeStateMachineTransition_mkq6s"), "attack", "ability_start", SubResource("AnimationNodeStateMachineTransition_mwxk6"), "stun", "ability_start", SubResource("AnimationNodeStateMachineTransition_g0j3x"), "ability_start", "ability_walk", SubResource("AnimationNodeStateMachineTransition_qkfuy"), "ability_start", "ability_idle", SubResource("AnimationNodeStateMachineTransition_l6prt"), "ability_walk", "ability_idle", SubResource("AnimationNodeStateMachineTransition_jdnyj"), "ability_idle", "ability_walk", SubResource("AnimationNodeStateMachineTransition_wghuk"), "idle", "death", SubResource("AnimationNodeStateMachineTransition_nn6g2"), "stun", "death", SubResource("AnimationNodeStateMachineTransition_hl28b"), "attack", "death", SubResource("AnimationNodeStateMachineTransition_qy4gl"), "ability_start", "death", SubResource("AnimationNodeStateMachineTransition_52cv8"), "walk", "death", SubResource("AnimationNodeStateMachineTransition_1g58c"), "ability_idle", "death", SubResource("AnimationNodeStateMachineTransition_3nh2y"), "ability_walk", "death", SubResource("AnimationNodeStateMachineTransition_cijdo"), "ability_walk", "ability_end", SubResource("AnimationNodeStateMachineTransition_4fppw"), "ability_idle", "ability_end", SubResource("AnimationNodeStateMachineTransition_8k120"), "ability_end", "idle", SubResource("AnimationNodeStateMachineTransition_aj5wy"), "ability_end", "attack", SubResource("AnimationNodeStateMachineTransition_rlrqt"), "ability_end", "walk", SubResource("AnimationNodeStateMachineTransition_hbe4t"), "ability_end", "stun", SubResource("AnimationNodeStateMachineTransition_skf4j"), "ability_end", "death", SubResource("AnimationNodeStateMachineTransition_17t4e")]
+graph_offset = Vector2(66, 166.6035)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_52cv8"]
 radius = 9.0
@@ -495,6 +537,55 @@ radius = 27.0
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_hl28b"]
 points = PackedVector2Array(0, -27, 0, 27, 14, 23, 23, 14, 27, 0, 23, -14, 14, -23)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ynfmh"]
+radius = 56.008926
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nn6g2"]
+atlas = ExtResource("2_6tkkx")
+region = Rect2(0, 506, 46, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hl28b"]
+atlas = ExtResource("2_6tkkx")
+region = Rect2(46, 506, 46, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qy4gl"]
+atlas = ExtResource("2_6tkkx")
+region = Rect2(92, 506, 46, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52cv8"]
+atlas = ExtResource("2_6tkkx")
+region = Rect2(138, 506, 46, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1g58c"]
+atlas = ExtResource("2_6tkkx")
+region = Rect2(184, 506, 46, 46)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ynfmh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nn6g2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hl28b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qy4gl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52cv8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1g58c")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wkg77"]
+radius = 20.0
 
 [node name="Skelet" unique_id=841474793 instance=ExtResource("1_621qk")]
 script = ExtResource("2_nn6g2")
@@ -521,12 +612,12 @@ parameters/conditions/is_death = false
 parameters/conditions/is_idle = false
 parameters/conditions/is_stun = false
 parameters/conditions/is_walk = false
-parameters/ability_walk/blend_position = 0.0
+parameters/ability_walk/blend_position = 0.012583256
 parameters/attack/blend_position = -0.2555641
 parameters/walk/blend_position = -0.0007674694
 
 [node name="HealthComponent" parent="." index="5" unique_id=1737891229]
-max_health = 4.0
+max_health = 180
 
 [node name="SpeedComponent" parent="." index="6" unique_id=1246756489]
 speed = 60.0
@@ -551,10 +642,50 @@ shape = SubResource("CircleShape2D_nn6g2")
 
 [node name="AttackInAreaComponent" parent="." index="10" unique_id=1084483780]
 position = Vector2(0, -12)
+damage = 50
 
 [node name="CollisionShape2D" parent="AttackInAreaComponent" index="0" unique_id=153806753]
 shape = SubResource("ConvexPolygonShape2D_hl28b")
 debug_color = Color(1, 0, 0, 0.19607843)
 
 [node name="AbilityTimer" parent="." index="13" unique_id=1781184729]
-wait_time = 10.0
+wait_time = 6.0
+
+[node name="CloseEnemyDetector" parent="." index="15" unique_id=757722535 instance=ExtResource("4_nn6g2")]
+position = Vector2(0, -10)
+collision_layer = 0
+collision_mask = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CloseEnemyDetector" index="0" unique_id=1113010953]
+shape = SubResource("CircleShape2D_ynfmh")
+debug_color = Color(1, 0, 1, 0.043)
+
+[node name="AbilityDurationTimer" type="Timer" parent="." index="16" unique_id=181813782]
+process_callback = 0
+wait_time = 3.0
+one_shot = true
+
+[node name="AbilitySprite" type="AnimatedSprite2D" parent="." index="17" unique_id=2099547494]
+visible = false
+z_index = 2
+z_as_relative = false
+y_sort_enabled = true
+position = Vector2(0, -13)
+sprite_frames = SubResource("SpriteFrames_ynfmh")
+frame_progress = 0.0497852
+speed_scale = 2.0
+
+[node name="DOTAreaComponent" parent="." index="18" unique_id=1360728778 instance=ExtResource("5_hl28b")]
+position = Vector2(0, -11)
+damage = 6
+cycle_duration = 0.1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DOTAreaComponent" index="1" unique_id=1944390013]
+shape = SubResource("CircleShape2D_wkg77")
+disabled = true
+debug_color = Color(1, 0, 0, 0.19900002)
+
+[connection signal="area_shape_entered" from="CloseEnemyDetector" to="." method="_close_enemy_detector_area_shape_entered"]
+[connection signal="area_shape_exited" from="CloseEnemyDetector" to="." method="_close_enemy_detector_area_shape_exited"]
+[connection signal="timeout" from="AbilityDurationTimer" to="." method="_on_ability_duration_timer_timeout"]
