@@ -678,7 +678,7 @@ speed_scale = 2.0
 
 [node name="DOTAreaComponent" parent="." index="18" unique_id=1360728778 instance=ExtResource("5_hl28b")]
 position = Vector2(0, -11)
-damage = 6
+damage = 7
 cycle_duration = 0.1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DOTAreaComponent" index="1" unique_id=1944390013]
@@ -686,6 +686,8 @@ shape = SubResource("CircleShape2D_wkg77")
 disabled = true
 debug_color = Color(1, 0, 0, 0.19900002)
 
+[connection signal="near_enemies_changed" from="." to="AiNavigationComponent" method="near_enemies_changed"]
+[connection signal="death" from="HealthComponent" to="." method="death"]
 [connection signal="area_shape_entered" from="CloseEnemyDetector" to="." method="_close_enemy_detector_area_shape_entered"]
 [connection signal="area_shape_exited" from="CloseEnemyDetector" to="." method="_close_enemy_detector_area_shape_exited"]
 [connection signal="timeout" from="AbilityDurationTimer" to="." method="_on_ability_duration_timer_timeout"]
