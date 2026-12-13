@@ -46,4 +46,7 @@ text = "0"
 horizontal_alignment = 1
 clip_text = true
 
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1118439594]
+vertices = PackedVector2Array(-32, 6, -35, 0, -32, -6, 31, -6, 35, 0, 32, 6)
+
 [connection signal="input_event" from="SelectArea" to="." method="_on_select_area_input_event"]

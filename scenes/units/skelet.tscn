@@ -530,7 +530,7 @@ graph_offset = Vector2(66, 166.6035)
 radius = 9.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dd48g"]
-radius = 100.0
+radius = 180.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nn6g2"]
 radius = 27.0
