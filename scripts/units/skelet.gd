@@ -112,6 +112,7 @@ func _close_enemy_detector_area_shape_exited(_area_rid: RID, area: Area2D, _area
 		change_skelet_ability_priority()
 
 func change_skelet_ability_priority():
+	if near_enemies.is_empty(): return
 	if (len(close_enemies) > 1) or (get_closest_enemy().get_health() > get_health()):
 		ai_navigation_component.set_action_priority(4, 5)
 	else:

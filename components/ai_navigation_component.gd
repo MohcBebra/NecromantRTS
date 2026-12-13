@@ -17,6 +17,8 @@ var conditions: Dictionary[String, bool] = {
 
 func _ready():
 	agent = get_parent()
+	agent.near_enemies_changed.connect(near_enemies_changed)
+	agent.enemies_in_attack_area_changed.connect(_unit_enemies_in_attack_area_changed)
 	
 	if agent.get_parent().get_parent() is not Squad:
 		squad = null
@@ -28,8 +30,8 @@ func _ready():
 		#a._set_own_parameters()
 	
 	squad = agent.get_parent().get_parent()
-	squad.squad_target_changed.connect(Callable(squad_target_changed))
-	squad.squad_near_enemies_changed.connect(Callable(squad_near_enemies_changed))
+	squad.squad_target_changed.connect(squad_target_changed)
+	squad.squad_near_enemies_changed.connect(squad_near_enemies_changed)
 	
 	await get_tree().physics_frame
 	choose_action()

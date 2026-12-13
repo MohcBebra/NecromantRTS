@@ -20,7 +20,9 @@ signal ability_completed
 @onready var team_circle: Sprite2D = $team_circle
 @onready var info_label: RichTextLabel = $InfoLabel
 @onready var attack_in_area_component: AttackInAreaComponent = $AttackInAreaComponent
+@onready var health_label: Label = $HealthLabel
 var friend_detector: Area2D = null
+
 
 var squad: Squad = null
 
@@ -177,8 +179,10 @@ func death():
 	velocity = Vector2.ZERO
 	attack_in_area_component.get_child(0).call_deferred("set_disabled", true)
 	hitbox_component.get_child(0).call_deferred("set_disabled", true)
-	team_circle.visible = false
-	info_label.visible = false
+	team_circle.hide()
+	info_label.hide()
+	health_label.hide()
+	
 	if ai_navigation_component.current_action != null:
 		ai_navigation_component.current_action = null
 	if squad != null:
@@ -208,8 +212,7 @@ func get_near_enemies() -> Array:
 	return near_enemies
 
 func get_best_enemy() -> Unit: ## для получения наилучшего врага из других скриптов
-	if near_enemies.is_empty():
-		return null
+	if near_enemies.is_empty(): return null
 	
 	var low_hp_enemy: Unit = near_enemies[0]
 	for enemy: Unit in near_enemies:

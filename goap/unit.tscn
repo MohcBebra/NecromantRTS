@@ -129,8 +129,6 @@ text = "0"
 label_settings = SubResource("LabelSettings_ynfmh")
 horizontal_alignment = 1
 
-[connection signal="enemies_in_attack_area_changed" from="." to="AiNavigationComponent" method="_unit_enemies_in_attack_area_changed"]
-[connection signal="near_enemies_changed" from="." to="AiNavigationComponent" method="near_enemies_changed"]
 [connection signal="death" from="HealthComponent" to="." method="death"]
 [connection signal="stun" from="HealthComponent" to="." method="stun_with_timer"]
 [connection signal="area_shape_entered" from="EnemyDetector" to="." method="_enemy_detector_area_shape_entered"]

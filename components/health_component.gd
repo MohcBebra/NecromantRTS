@@ -20,7 +20,6 @@ func decrease_health(attack: Attack):
 	health -= attack.damage
 	if health <= 0:
 		emit_signal("death")
-		health_label.hide()
 		return
 	if attack.is_stunning:
 		emit_signal("stun")
