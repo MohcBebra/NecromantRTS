@@ -387,7 +387,7 @@ radius = 8.0
 height = 16.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ck2e0"]
-radius = 100.0
+radius = 180.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xtvw"]
 radius = 18.0278
@@ -469,9 +469,6 @@ z_index = 10
 z_as_relative = false
 shape = SubResource("CircleShape2D_oknxm")
 debug_color = Color(1, 0, 0, 0.19607843)
-
-[node name="AiNavigationComponent" parent="." index="11" unique_id=39583629]
-debug_enabled = false
 
 [node name="CloseEnemyDetector" parent="." index="13" unique_id=1354060157 instance=ExtResource("5_fyu0h")]
 position = Vector2(0, -8)

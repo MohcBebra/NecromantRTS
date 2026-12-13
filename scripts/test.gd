@@ -4,6 +4,7 @@ extends Node2D
 @onready var squads: Node2D = $Squads
 
 func _ready():
+	
 	navigation_region.bake_navigation_polygon()
 
 func add_squad(squad: Squad):

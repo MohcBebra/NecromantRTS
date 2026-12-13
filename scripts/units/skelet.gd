@@ -116,6 +116,7 @@ func change_skelet_ability_priority():
 	if (len(close_enemies) > 1) or (get_closest_enemy().get_health() > get_health()):
 		ai_navigation_component.set_action_priority(4, 5)
 	else:
+		
 		ai_navigation_component.set_action_priority(4, 4)
 
 func _on_ability_duration_timer_timeout() -> void:

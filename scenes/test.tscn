@@ -66,11 +66,11 @@ z_as_relative = false
 y_sort_enabled = true
 
 [node name="Squad3" parent="Squads" unique_id=743829257 instance=ExtResource("6_jcd4p")]
-position = Vector2(-50, 0)
+position = Vector2(-122, 64)
 pre_units = Array[ExtResource("7_jcd4p")]([SubResource("Resource_at5dv"), SubResource("Resource_hl28b"), SubResource("Resource_uacia")])
 
 [node name="Squad" parent="Squads" unique_id=1858135231 instance=ExtResource("6_jcd4p")]
-position = Vector2(50, 0)
+position = Vector2(71, 66)
 team = 1
 pre_units = Array[ExtResource("7_jcd4p")]([SubResource("Resource_yk7ts")])
 

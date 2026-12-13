@@ -92,6 +92,8 @@ process_callback = 0
 wait_time = 5.0
 one_shot = true
 
+[node name="UpdateLastAttackTimer" type="Timer" parent="." unique_id=1129212210]
+
 [node name="InfoLabel" type="RichTextLabel" parent="." unique_id=728771410]
 visible = false
 modulate = Color(1, 1, 1, 0.5882353)
@@ -131,6 +133,7 @@ horizontal_alignment = 1
 
 [connection signal="death" from="HealthComponent" to="." method="death"]
 [connection signal="stun" from="HealthComponent" to="." method="stun_with_timer"]
+[connection signal="taked_attack" from="HitboxComponent" to="." method="_hitbox_component_taked_attack"]
 [connection signal="area_shape_entered" from="EnemyDetector" to="." method="_enemy_detector_area_shape_entered"]
 [connection signal="area_shape_exited" from="EnemyDetector" to="." method="_enemy_detector_area_shape_exited"]
 [connection signal="area_shape_entered" from="AttackArea" to="." method="_attack_area_area_shape_entered"]
