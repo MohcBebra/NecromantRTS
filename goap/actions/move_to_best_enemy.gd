@@ -12,6 +12,9 @@ var best_enemy: Unit
 
 func one_perform():
 	best_enemy = agent.get_best_enemy()
+	if not best_enemy:
+		_complete()
+		return
 	
 	var desired_distance: float = best_enemy.get_hitbox().get_child(0).shape.radius + agent.get_attack_area().get_child(0).shape.radius - 1.
 	ai_navigation_component.target_desired_distance = desired_distance

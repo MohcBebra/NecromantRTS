@@ -11,7 +11,11 @@ func get_conditions() -> Array:
 func one_perform():
 	if agent.physic_state == PhysicState.ATTACK:
 		return
-	agent.set_target_enemy(agent.get_best_enemy())
+	var best_enemy: Unit = agent.get_best_enemy()
+	if not best_enemy:
+		_complete()
+		return
+	agent.set_target_enemy(best_enemy)
 	agent.change_state(PhysicState.ATTACK)
 	await agent.attack_completed
 	if not is_instance_valid(agent): return

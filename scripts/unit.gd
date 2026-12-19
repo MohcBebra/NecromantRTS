@@ -141,15 +141,9 @@ func _ai_navigation_component_velocity_computed(safe_velocity: Vector2):
 func _enemy_detector_area_shape_entered(_area_rid: RID, area: HitboxComponent, _area_shape_index: int, _local_shape_index: int):
 	near_enemies.append(area.get_parent())
 	emit_signal("near_enemies_changed", near_enemies)
-	if friend_detector != null:
-		friend_detector.get_child(0).call_deferred("set_disabled", false)
-		friend_detector.position = Vector2.ZERO
 func _enemy_detector_area_shape_exited(_area_rid: RID, area: HitboxComponent, _area_shape_index: int, _local_shape_index: int):
 	near_enemies.erase(area.get_parent())
 	emit_signal("near_enemies_changed", near_enemies)
-	if friend_detector != null:
-		if near_enemies.is_empty():
-			friend_detector.get_child(0).call_deferred("set_disabled", true)
 
 func _attack_area_area_shape_entered(_area_rid: RID, area: HitboxComponent, _area_shape_index: int, _local_shape_index: int):
 	enemies_in_attack_area.append(area.get_parent())
@@ -216,24 +210,32 @@ func get_near_enemies() -> Array:
 	return near_enemies
 
 func get_best_enemy() -> Unit: ## для получения наилучшего врага из других скриптов
-	if near_enemies.is_empty(): return null
+	var near_enemies1 := near_enemies.duplicate()
+	if attack_in_area_component.type == Attack.AttackType.DIRECTED:
+		for enemy: Unit in near_enemies1:
+			if not enemy.is_direct_damagable:
+				near_enemies1.erase(enemy)
 	
-	var low_hp_enemy: Unit = near_enemies[0]
-	for enemy: Unit in near_enemies:
+	if near_enemies1.is_empty(): return null
+	if near_enemies1.size() == 1:
+		return near_enemies1[0]
+	
+	var low_hp_enemy: Unit = near_enemies1[0]
+	for enemy: Unit in near_enemies1:
 		if enemy.get_health() < low_hp_enemy.get_health():
 			low_hp_enemy = enemy
 	if low_hp_enemy.get_speed() < get_speed():
 		return low_hp_enemy
 	
-	var nearest_enemy: Unit = near_enemies[0]
-	for enemy: Unit in near_enemies:
+	var nearest_enemy: Unit = near_enemies1[0]
+	for enemy: Unit in near_enemies1:
 		if global_position.distance_to(enemy.global_position) < global_position.distance_to(nearest_enemy.global_position):
 			nearest_enemy = enemy
 	
 	if get_health() < nearest_enemy.get_health():
 		return nearest_enemy
 	if is_instance_valid(squad.get_squad_target()):
-		if near_enemies.has(squad.get_squad_target()):
+		if near_enemies1.has(squad.get_squad_target()):
 			return squad.get_squad_target()
 	
 	return nearest_enemy

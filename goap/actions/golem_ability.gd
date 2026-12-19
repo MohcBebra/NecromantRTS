@@ -17,7 +17,7 @@ func one_perform():
 		timer.stop()
 	timer.start()
 	
-	best_enemy = agent.get_best_enemy()
+	best_enemy = agent.get_best_closest_enemy()
 	agent.set_enemy_for_ability(best_enemy)
 	agent.change_state(PhysicState.ABILITY)
 	

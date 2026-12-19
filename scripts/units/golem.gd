@@ -75,13 +75,28 @@ func _process(_delta: float):
 			if enemy_for_ability != null:
 				anim_tree["parameters/ability/blend_position"] = global_position.direction_to(enemy_for_ability.global_position).x
 
+## переопределил из-за френд детектора
+func _enemy_detector_area_shape_entered(_area_rid: RID, area: HitboxComponent, _area_shape_index: int, _local_shape_index: int):
+	near_enemies.append(area.get_parent())
+	emit_signal("near_enemies_changed", near_enemies)
+	
+	friend_detector.get_child(0).call_deferred("set_disabled", false)
+	friend_detector.position = Vector2.ZERO
+func _enemy_detector_area_shape_exited(_area_rid: RID, area: HitboxComponent, _area_shape_index: int, _local_shape_index: int):
+	near_enemies.erase(area.get_parent())
+	emit_signal("near_enemies_changed", near_enemies)
+	
+	if near_enemies.is_empty():
+		friend_detector.get_child(0).call_deferred("set_disabled", true)
 
 func _close_enemy_detector_area_shape_entered(_area_rid: RID, area: HitboxComponent, _area_shape_index: int, _local_shape_index: int):
+	if area.get_parent().is_targetable == false: return
 	close_enemies.append(area.get_parent())
 	ai_navigation_component.set_condition(["enemy_is_close", true])
 	change_golem_ability_priority()
 	ai_navigation_component.choose_action()
 func _close_enemy_detector_area_shape_exited(_area_rid: RID, area: HitboxComponent, _area_shape_index: int, _local_shape_index: int):
+	if area.get_parent().is_targetable == false: return
 	close_enemies.erase(area.get_parent())
 	if close_enemies.is_empty():
 		ai_navigation_component.set_condition(["enemy_is_close", false])
@@ -121,3 +136,28 @@ func pull_enemy():
 
 func set_enemy_for_ability(enemy: Unit):
 	enemy_for_ability = enemy
+
+func get_best_closest_enemy():
+	if close_enemies.is_empty(): return null
+	if close_enemies.size() == 2:
+		return close_enemies[0]
+	
+	var low_hp_enemy: Unit = close_enemies[0]
+	for enemy: Unit in close_enemies:
+		if enemy.get_health() < low_hp_enemy.get_health():
+			low_hp_enemy = enemy
+	if low_hp_enemy.get_speed() < get_speed():
+		return low_hp_enemy
+	
+	var nearest_enemy: Unit = close_enemies[0]
+	for enemy: Unit in close_enemies:
+		if global_position.distance_to(enemy.global_position) < global_position.distance_to(nearest_enemy.global_position):
+			nearest_enemy = enemy
+	
+	if get_health() < nearest_enemy.get_health():
+		return nearest_enemy
+	if is_instance_valid(squad.get_squad_target()):
+		if close_enemies.has(squad.get_squad_target()):
+			return squad.get_squad_target()
+	
+	return nearest_enemy
