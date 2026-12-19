@@ -34,6 +34,7 @@ var actions: Array[GoapAction]:
 var near_enemies: Array
 var enemies_in_attack_area: Array
 var target_enemy: Unit = null
+var last_attack_position: Vector2
 
 enum UnitType {MELEE, RANGED}
 @export_group("species")
@@ -190,6 +191,9 @@ func death():
 	if anim_tree.tree_root != null:
 		await death_complete
 	call_deferred("queue_free")
+
+func _hitbox_component_taked_attack(attack: Attack) -> void: ## считываем атаку
+	last_attack_position = attack.attack_position
 
 #################################### RETURN ####################################
 func get_actions() -> Array: ## у каждого юнита свои действия

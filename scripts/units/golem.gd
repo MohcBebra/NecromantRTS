@@ -9,7 +9,7 @@ var enemy_for_ability: Unit = null
 var friends_behind: Array
 
 func onready():
-	actions = [MoveToSquadPosition.new(), MoveToBestEnemy.new(), EnemyInAreaBlindAttack.new(), MoveToSquadTarget.new(), GolemAbility.new()]
+	actions = [MoveToSquadPosition.new(), MoveToBestEnemy.new(), EnemyInAreaBlindAttack.new(), MoveToSquadTarget.new(), MoveAwayFromEnemy.new(), GolemAbility.new()]
 	ai_navigation_component.add_condition("enemy_is_close")
 	friend_detector = $FriendDetector
 	if squad == null:
@@ -93,12 +93,12 @@ func change_golem_ability_priority():
 		if f.unit_type == 0:
 			melee_count += 1
 	if melee_count > (len(friends_behind) - melee_count):
-		ai_navigation_component.set_action_priority(4, 5)
+		ai_navigation_component.set_action_priority(5, 5)
 	else:
 		if len(near_enemies) > 1:
-			ai_navigation_component.set_action_priority(4, 4)
+			ai_navigation_component.set_action_priority(5, 4)
 		else:
-			ai_navigation_component.set_action_priority(4, 3)
+			ai_navigation_component.set_action_priority(5, 3)
 
 func _friend_detector_area_shape_entered(_area_rid: RID, area: HitboxComponent, _area_shape_index: int, _local_shape_index: int):
 	if not is_instance_valid(area): return
