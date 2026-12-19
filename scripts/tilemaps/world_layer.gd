@@ -24,8 +24,10 @@ func _ready():
 		world_tiles_data.append([Vector2i(i,0), visual_layers[i]])
 	
 	for world_tile in world_tiles_data:
-		var world_cells := self.get_used_cells_by_id(0, world_tile[0], 0)
+		var world_cells := get_used_cells_by_id(0, world_tile[0])
+		
 		if not world_cells.is_empty():
+			
 			for cell_coord in world_cells:
 				place_visual_tile(cell_coord, world_tile[0], world_tile[1])
 	
@@ -36,7 +38,7 @@ func place_visual_tile(cell_coords: Vector2i, world_tile_atlas_coords: Vector2i,
 		for y: int in range(2):
 			var corners: Array = get_tile_corners(cell_coords + Vector2i(x,y), world_tile_atlas_coords)
 			var atlas_coords: Vector2i = corners_to_tile_source.get(corners)
-			visual_layer.set_cell(cell_coords + Vector2i(x,y), 0, atlas_coords, 0)
+			visual_layer.set_cell(cell_coords + Vector2i(x,y), 0, atlas_coords)
 
 func get_tile_corners(coords: Vector2i, world_tile_atlas_coords):
 	var corners := [0,0,0,0]
@@ -44,7 +46,7 @@ func get_tile_corners(coords: Vector2i, world_tile_atlas_coords):
 	for x: int in range(2):
 		for y: int in range(2):
 			var neighbor = self.get_cell_atlas_coords(coords - Vector2i(1,1) + Vector2i(x,y))
-			if (neighbor == world_tile_atlas_coords) or (neighbor == world_tile_atlas_coords + Vector2i(1,0)):
+			if (neighbor == world_tile_atlas_coords):
 				corners[i] = 1
 			else:
 				corners[i] = 0
